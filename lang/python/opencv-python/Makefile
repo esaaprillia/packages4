@@ -14,7 +14,7 @@ PKG_LICENSE_FILES:=LICENSE.txt
 CMAKE_BINARY_SUBDIR := _skbuild/linux-aarch64-3.14/cmake-build
 CMAKE_SOURCE_SUBDIR := opencv
 
-PKG_BUILD_DEPENDS:=python-scikit-build/host numpy/host python-packaging/host
+PKG_BUILD_DEPENDS:=python-scikit-build/host numpy/host python-packaging/host eigen
 
 include ../pypi.mk
 include $(INCLUDE_DIR)/package.mk
