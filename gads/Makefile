@@ -54,9 +54,11 @@ define Build/Compile
 	$(GO_GENERAL_BUILD_CONFIG_VARS) \
 	$(GO_PKG_BUILD_CONFIG_VARS) \
 	$(GO_PKG_VARS) \
-	go install github.com/swaggo/swag/cmd/swag@latest
-	swag init -g $(PKG_BUILD_DIR)/hub/hub.go -o docs
 	go get
+	cd $(PKG_BUILD_DIR); \
+	$(GO_GENERAL_BUILD_CONFIG_VARS) \
+	$(GO_PKG_BUILD_CONFIG_VARS) \
+	$(GO_PKG_VARS) \
 	go build -o gads $(GO_PKG_INSTALL_ARGS)
 endef
 
