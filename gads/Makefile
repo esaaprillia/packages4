@@ -19,9 +19,6 @@ PKG_BUILD_PARALLEL:=1
 PKG_USE_MIPS16:=0
 PKG_BUILD_FLAGS:=no-mips16
 
-#GO_PKG:=github.com/shamanec/GADS
-GO_PKG_TAGS:=ui
-
 include $(INCLUDE_DIR)/package.mk
 include $(TOPDIR)/feeds/packages/lang/golang/golang-package.mk
 
@@ -47,6 +44,8 @@ endef
 define Package/gads/description
   GADS is a free, open-source device farm platform that enables remote device control and Appium test execution on mobile devices (iOS/Android) and smart TVs (currently supporting Samsung Tizen OS, LG WebOS, Android TV and Roku).
 endef
+
+GO_PKG_TAGS:=ui
 
 define Build/Compile
 	cd $(PKG_BUILD_DIR); \
