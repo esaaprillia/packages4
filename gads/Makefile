@@ -51,13 +51,9 @@ GO_PKG_LDFLAGS_X:=main.AppVersion=v$(PKG_VERSION)
 
 define Build/Compile
 	cd $(PKG_BUILD_DIR); \
-	$(GO_GENERAL_BUILD_CONFIG_VARS) \
-	$(GO_PKG_BUILD_CONFIG_VARS) \
 	$(GO_PKG_VARS) \
 	go get
 	cd $(PKG_BUILD_DIR); \
-	$(GO_GENERAL_BUILD_CONFIG_VARS) \
-	$(GO_PKG_BUILD_CONFIG_VARS) \
 	$(GO_PKG_VARS) \
 	go build -o gads $(GO_PKG_INSTALL_ARGS)
 endef
