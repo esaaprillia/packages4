@@ -28,7 +28,7 @@ define Package/opencv
   CATEGORY:=Libraries
   TITLE:=OpenCV
   URL:=https://opencv.org/
-  DEPENDS:=+libpthread +librt +libatomic +libstdcpp +zlib +libjpeg +libfreetype +ffmpeg +libtiff +libpng +protobuf +libdc1394 +flatbuffers +gst1-plugins-base +gstreamer1 +jasper +harfbuzz +openexr +onetbb +hdf5 +libwebp +libgphoto2 +openjpeg +openblas
+  DEPENDS:=+libpthread +librt +libatomic +libavif +libstdcpp +zlib +libjpeg +libfreetype +ffmpeg +libtiff +libpng +protobuf +libdc1394 +flatbuffers +gst1-plugins-base +gstreamer1 +jasper +harfbuzz +openexr +onetbb +hdf5 +libwebp +libgphoto2 +openjpeg +openblas
 endef
 
 define Package/python3-opencv
