@@ -19,7 +19,7 @@ PKG_BUILD_PARALLEL:=1
 PKG_USE_MIPS16:=0
 PKG_BUILD_FLAGS:=no-mips16
 
-GO_PKG:=github.com/shamanec/GADS
+#GO_PKG:=github.com/shamanec/GADS
 GO_PKG_TAGS:=ui
 
 include $(INCLUDE_DIR)/package.mk
@@ -33,7 +33,6 @@ endef
 $(eval $(call Download,ui))
 
 define Build/Prepare
-	$(call Build/Prepare/Default)
 	unzip $(DL_DIR)/ui-files.zip -d $(PKG_BUILD_DIR)/hub-ui/
 endef
 
@@ -58,9 +57,8 @@ define Build/Compile
 endef
 
 define Package/gads/install
-	$(call GoPackage/Package/Install/Bin,$(PKG_INSTALL_DIR))
 	$(INSTALL_DIR) $(1)/usr/bin
-	$(CP) $(PKG_INSTALL_DIR)/usr/bin/* $(1)/usr/bin/
+	$(CP) $(PKG_BUILD_DIR)/gads $(1)/usr/bin/
 endef
 
 $(eval $(call BuildPackage,gads))
