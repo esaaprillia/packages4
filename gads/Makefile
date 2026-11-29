@@ -14,7 +14,7 @@ PKG_LICENSE_FILES:=LICENSE LICENSE-OVERVIEW.txt
 
 PKG_BUILD_DIR:=$(BUILD_DIR)/GADS-$(PKG_VERSION)
 
-PKG_BUILD_DEPENDS:=golang/host
+PKG_BUILD_DEPENDS:=golang/host swag/host
 PKG_BUILD_PARALLEL:=1
 PKG_USE_MIPS16:=0
 PKG_BUILD_FLAGS:=no-mips16
@@ -55,7 +55,7 @@ define Build/Compile
 	$(GO_PKG_BUILD_CONFIG_VARS) \
 	$(GO_PKG_VARS) \
 	go install github.com/swaggo/swag/cmd/swag@latest
-	#swag init -g hub/hub.go -o docs
+	swag init -g hub/hub.go -o docs
 	go build -o gads $(GO_PKG_INSTALL_ARGS)
 endef
 
