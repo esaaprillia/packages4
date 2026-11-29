@@ -34,6 +34,7 @@ $(eval $(call Download,ui))
 
 define Build/Prepare
 	unzip $(DL_DIR)/ui-files.zip -d $(PKG_BUILD_DIR)/hub-ui/
+	$(call Build/Prepare/Default)
 endef
 
 define Package/gads
