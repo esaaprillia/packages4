@@ -19,11 +19,22 @@ PKG_BUILD_PARALLEL:=1
 PKG_USE_MIPS16:=0
 PKG_BUILD_FLAGS:=no-mips16
 
-GO_PKG:=github.com/shamanec/GADS
+GO_PKG:=github.com/datarhei/gads
 GO_PKG_TAGS:=ui
 
 include $(INCLUDE_DIR)/package.mk
 include $(TOPDIR)/feeds/packages/lang/golang/golang-package.mk
+
+define Download/ui
+  URL:=https://github.com/shamanec/GADS/archive/v$(PKG_VERSION)
+  FILE:=ui-files.zip
+  HASH:=skip
+endef
+$(eval $(call Download,ui))
+
+define Build/Prepare
+	unzip $(DL_DIR)/ui-files.zip -d $(PKG_BUILD_DIR)/hub-ui/
+endef
 
 define Package/gads
   SECTION:=net
