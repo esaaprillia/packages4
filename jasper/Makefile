@@ -9,7 +9,7 @@ PKG_SOURCE_URL:=https://github.com/jasper-software/jasper/releases/download/vers
 PKG_HASH:=skip
 
 PKG_MAINTAINER:=Esa Aprilia Salsabila <esaapriliasalsabila@gmail.com>
-PKG_LICENSE:=License
+PKG_LICENSE:=LicenseRef-JasPer2.0
 PKG_LICENSE_FILES:=COPYRIGHT.txt LICENSE.txt
 
 CMAKE_BINARY_SUBDIR := build-jasper
@@ -37,7 +37,6 @@ CMAKE_OPTIONS += \
 	-DJAS_ENABLE_OPENGL=OFF \
 	-DJAS_ENABLE_LIBJPEG=ON \
 	-DALLOW_IN_SOURCE_BUILD=ON \
-	-DJAS_STDC_VERSION=201112L \
 	-DJAS_ENABLE_AUTOMATIC_DEPENDENCIES=OFF
 
 define Build/InstallDev
@@ -47,17 +46,10 @@ define Build/InstallDev
 endef
 
 define Package/jasper/install
-	$(INSTALL_DIR) \
-	  $(1)/usr/bin \
-	  $(1)/usr/lib
-
-	$(CP) \
-	  $(PKG_INSTALL_DIR)/usr/bin/* \
-	  $(1)/usr/bin/
-	
-	$(CP) \
-	  $(PKG_INSTALL_DIR)/usr/lib/*.so* \
-	  $(1)/usr/lib/
+	$(INSTALL_DIR) $(1)/usr/bin
+	$(CP) $(PKG_INSTALL_DIR)/usr/bin/* $(1)/usr/bin/
+	$(INSTALL_DIR) $(1)/usr/lib
+	$(CP) $(PKG_INSTALL_DIR)/usr/lib/*.so* $(1)/usr/lib/
 endef
 
 $(eval $(call BuildPackage,jasper))
