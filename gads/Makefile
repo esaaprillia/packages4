@@ -27,7 +27,7 @@ include $(INCLUDE_DIR)/package.mk
 include $(TOPDIR)/feeds/packages/lang/golang/golang-package.mk
 
 define Download/ui
-  URL:=https://github.com/shamanec/GADS/archive/v$(PKG_VERSION)
+  URL:=https://github.com/shamanec/GADS/releases/download/v$(PKG_VERSION)
   FILE:=ui-files.zip
   HASH:=skip
 endef
