@@ -49,6 +49,7 @@ CONFIGURE_ARGS += \
 
 define Build/Install
 	$(call Build/Install/Default)
+	$(INSTALL_DIR) $(PKG_INSTALL_DIR)/$(PYTHON3_PKG_DIR)
 	$(CP) $(PKG_BUILD_DIR)/python/libvoikko.py $(PKG_INSTALL_DIR)/$(PYTHON3_PKG_DIR)/
 endef
 
