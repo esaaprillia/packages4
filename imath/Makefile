@@ -5,7 +5,7 @@ PKG_VERSION:=3.2.3
 PKG_RELEASE:=1
 
 PKG_SOURCE:=Imath-$(PKG_VERSION).tar.gz
-PKG_SOURCE_URL:=https://github.com/AcademySoftwareFoundation/Imath/releases/download/v$(PKG_VERSION)
+PKG_SOURCE_URL:=https://github.com/AcademySoftwareFoundation/Imath/archive/v$(PKG_VERSION)
 PKG_HASH:=skip
 
 PKG_MAINTAINER:=Esa Aprilia Salsabila <esaapriliasalsabila@gmail.com>
