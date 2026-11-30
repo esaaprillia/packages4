@@ -36,17 +36,15 @@ endef
 CONFIGURE_ARGS += \
 	--enable-linginfo \
 	--enable-fatverb \
-	--enable-shared \
-	--disable-test
+	--enable-shared
 
 HOST_CONFIGURE_ARGS += \
 	--enable-linginfo \
 	--enable-fatverb \
-	--disable-shared \
-	--disable-test
+	--enable-shared
 
 define Host/Install
-	$(call Host/Install/Default)
+	#$(call Host/Install/Default)
 	$(INSTALL_DIR) $(STAGING_DIR_HOSTPKG)/bin
 	$(CP) $(HOST_BUILD_DIR)/find_sizes $(STAGING_DIR_HOSTPKG)/bin/
 endef
