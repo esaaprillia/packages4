@@ -12,9 +12,14 @@ PKG_MAINTAINER:=Esa Aprilia Salsabila <esaapriliasalsabila@gmail.com>
 PKG_LICENSE:=AGPL-3.0-only
 PKG_LICENSE_FILES:=LICENSE
 
+HOST_PATCH_DIR := ./patches-host
+
+PKG_BUILD_DEPENDS:=hspell/host
 PKG_INSTALL:=1
+PKG_FIXUP:=autoreconf
 
 include $(INCLUDE_DIR)/package.mk
+include $(INCLUDE_DIR)/host-build.mk
 
 define Package/hspell
 	SECTION:=net
@@ -29,11 +34,20 @@ define Package/hspell/description
 endef
 
 CONFIGURE_ARGS += \
-	--prefix=/usr \
 	--enable-linginfo \
 	--enable-fatverb \
-	--enable-shared \
-	--mandir=/usr/share/man
+	--enable-shared
+
+HOST_CONFIGURE_ARGS += \
+	--enable-linginfo \
+	--enable-fatverb \
+	--disable-shared
+
+define Host/Install
+	$(call Host/Install/Default)
+	$(INSTALL_DIR) $(STAGING_DIR_HOSTPKG)/bin
+	$(CP) $(HOST_BUILD_DIR)/find_sizes $(STAGING_DIR_HOSTPKG)/bin/
+endef
 
 define Build/InstallDev
 	$(INSTALL_DIR) $(1)/usr/include
@@ -49,4 +63,5 @@ define Package/hspell/install
 	$(CP) $(PKG_INSTALL_DIR)/usr/lib/*.so* $(1)/usr/lib/
 endef
 
+$(eval $(call HostBuild))
 $(eval $(call BuildPackage,hspell))
