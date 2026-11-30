@@ -1,1 +1,35 @@
-mmm
+From 033d9c826baee41c67b7539933a54eed2adee7e6 Mon Sep 17 00:00:00 2001
+From: firmwarecostum <145313986+firmwarecostum@users.noreply.github.com>
+Date: Mon, 30 Nov 2026 18:26:12 +0800
+Subject: [PATCH] Add files via upload
+
+---
+ binarize-desc.pl | 2 +-
+ genprefixes.pl   | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/binarize-desc.pl b/binarize-desc.pl
+index dbf0b1c4..f62ebc67 100644
+--- a/binarize-desc.pl
++++ b/binarize-desc.pl
+@@ -8,7 +8,7 @@
+ 
+ use Carp;
+ 
+-require "PrefixBits.pl";
++require "./PrefixBits.pl";
+ 
+ # "perl -w" warns about variables only used once (it assumes they are a
+ # typo). This ugliness gets rid of this warning. Is there a more sensible way?
+diff --git a/genprefixes.pl b/genprefixes.pl
+index 450a7ca9..9ae9e503 100644
+--- a/genprefixes.pl
++++ b/genprefixes.pl
+@@ -1,6 +1,6 @@
+ #!/usr/bin/perl -w
+ 
+-require "PrefixBits.pl";
++require "./PrefixBits.pl";
+ 
+ sub find_prefixes {
+ 	my $INQUISITIVE_HE=shift;
