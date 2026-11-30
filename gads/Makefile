@@ -14,16 +14,20 @@ PKG_LICENSE_FILES:=LICENSE LICENSE-OVERVIEW.txt
 
 PKG_BUILD_DIR:=$(BUILD_DIR)/GADS-$(PKG_VERSION)
 
-PKG_BUILD_DEPENDS:=golang/host swag/host
+#PKG_BUILD_DEPENDS:=golang/host
 PKG_BUILD_PARALLEL:=1
 PKG_USE_MIPS16:=0
 PKG_BUILD_FLAGS:=no-mips16
+
+GO_PKG:=GADS
+GO_PKG_TAGS:=ui
+GO_PKG_LDFLAGS_X:=$(GO_PKG)/main.AppVersion=v$(PKG_VERSION)
 
 include $(INCLUDE_DIR)/package.mk
 include $(TOPDIR)/feeds/packages/lang/golang/golang-package.mk
 
 define Download/ui
-  URL:=https://github.com/shamanec/GADS/releases/download/v$(PKG_VERSION)
+  URL:=https://github.com/shamanec/GADS/archive/v$(PKG_VERSION)
   FILE:=ui-files.zip
   HASH:=skip
 endef
@@ -46,23 +50,10 @@ define Package/gads/description
   GADS is a free, open-source device farm platform that enables remote device control and Appium test execution on mobile devices (iOS/Android) and smart TVs (currently supporting Samsung Tizen OS, LG WebOS, Android TV and Roku).
 endef
 
-GO_PKG_TAGS:=ui
-GO_PKG_LDFLAGS_X:=main.AppVersion=v$(PKG_VERSION)
-
-define Build/Compile
-	cd $(PKG_BUILD_DIR); \
-	$(GO_BIN_PATH) \
-	$(GO_PKG_TARGET_VARS) \
-	go get
-	cd $(PKG_BUILD_DIR); \
-	$(GO_BIN_PATH) \
-	$(GO_PKG_TARGET_VARS) \
-	go build -o gads $(GO_PKG_INSTALL_ARGS)
-endef
-
 define Package/gads/install
+	$(call GoPackage/Package/Install/Bin,$(PKG_INSTALL_DIR))
 	$(INSTALL_DIR) $(1)/usr/bin
-	$(CP) $(PKG_BUILD_DIR)/gads $(1)/usr/bin/
+	$(CP) $(PKG_INSTALL_DIR)/usr/bin/* $(1)/usr/bin/
 endef
 
 $(eval $(call BuildPackage,gads))
