@@ -12,7 +12,7 @@ PKG_MAINTAINER:=Esa Aprilia Salsabila <esaapriliasalsabila@gmail.com>
 PKG_LICENSE:=LGPL-2.1
 PKG_LICENSE_FILES:=COPYING.LIB
 
-PKG_BUILD_DEPENDS:=vala/host
+PKG_BUILD_DEPENDS:=vala/host groff/host
 PKG_INSTALL:=1
 
 include $(INCLUDE_DIR)/package.mk
