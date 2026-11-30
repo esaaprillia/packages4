@@ -36,12 +36,14 @@ endef
 CONFIGURE_ARGS += \
 	--enable-linginfo \
 	--enable-fatverb \
-	--enable-shared
+	--enable-shared \
+	--disable-test
 
 HOST_CONFIGURE_ARGS += \
 	--enable-linginfo \
 	--enable-fatverb \
-	--disable-shared
+	--disable-shared \
+	--disable-test
 
 define Host/Install
 	$(call Host/Install/Default)
