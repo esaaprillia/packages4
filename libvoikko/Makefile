@@ -65,6 +65,11 @@ define Package/libvoikko/install
 	$(CP) $(PKG_INSTALL_DIR)/usr/lib/*.so* $(1)/usr/lib/
 endef
 
+define Py3Package/python3-libvoikko/install
+	$(INSTALL_DIR) $(1)/$(PYTHON3_PKG_DIR)
+	$(CP) $(PKG_BUILD_DIR)/python/libvoikko.py $(1)/$(PYTHON3_PKG_DIR)/
+endef
+
 $(eval $(call BuildPackage,libvoikko))
 $(eval $(call Py3Package,python3-libvoikko))
 $(eval $(call BuildPackage,python3-libvoikko))
