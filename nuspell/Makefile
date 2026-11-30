@@ -32,7 +32,9 @@ define Package/nuspell/description
 endef
 
 CMAKE_OPTIONS += \
-	-DBUILD_SHARED_LIBS=ON
+	-DBUILD_SHARED_LIBS=ON \
+	-DBUILD_TESTING=OFF \
+	-DBUILD_DOCS=OFF
 
 define Build/InstallDev
 	$(call Build/InstallDev/cmake,$(1))
