@@ -47,6 +47,11 @@ CONFIGURE_ARGS += \
 	--enable-hfst=false \
 	--with-dictionary-path=/usr/share/voikko
 
+define Build/Install
+	$(call Build/Install/Default)
+	$(CP) $(PKG_BUILD_DIR)/python/libvoikko.py $(PKG_INSTALL_DIR)/$(PYTHON3_PKG_DIR)/
+endef
+
 define Build/InstallDev
 	$(INSTALL_DIR) $(1)/usr/include 
 	$(CP) $(PKG_INSTALL_DIR)/usr/include/* $(1)/usr/include/
@@ -63,11 +68,6 @@ define Package/libvoikko/install
 	$(CP) $(PKG_INSTALL_DIR)/usr/bin/* $(1)/usr/bin/
 	$(INSTALL_DIR) $(1)/usr/lib
 	$(CP) $(PKG_INSTALL_DIR)/usr/lib/*.so* $(1)/usr/lib/
-endef
-
-define Py3Package/python3-libvoikko/install
-	$(INSTALL_DIR) $(1)/$(PYTHON3_PKG_DIR)
-	$(CP) $(PKG_BUILD_DIR)/python/libvoikko.py $(1)/$(PYTHON3_PKG_DIR)/
 endef
 
 $(eval $(call BuildPackage,libvoikko))
