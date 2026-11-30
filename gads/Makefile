@@ -14,7 +14,7 @@ PKG_LICENSE_FILES:=LICENSE LICENSE-OVERVIEW.txt
 
 PKG_BUILD_DIR:=$(BUILD_DIR)/GADS-$(PKG_VERSION)
 
-PKG_BUILD_DEPENDS:=golang/host
+PKG_BUILD_DEPENDS:=golang/host swag/host
 PKG_BUILD_PARALLEL:=1
 PKG_USE_MIPS16:=0
 PKG_BUILD_FLAGS:=no-mips16
@@ -36,6 +36,12 @@ $(eval $(call Download,ui))
 define Build/Prepare
 	$(call Build/Prepare/Default)
 	unzip $(DL_DIR)/ui-files.zip -d $(PKG_BUILD_DIR)/hub-ui/
+	#$(CP) $(STAGING_DIR_HOSTPKG)/bin/swag $(PKG_BUILD_DIR)/
+	cd $(PKG_BUILD_DIR); \
+	$(GO_GENERAL_BUILD_CONFIG_VARS) \
+	$(GO_PKG_BUILD_CONFIG_VARS) \
+	$(GO_PKG_VARS) \
+	$(STAGING_DIR_HOSTPKG)/bin/swag init -g hub/hub.go -o docs
 endef
 
 define Package/gads
