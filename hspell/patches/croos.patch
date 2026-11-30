@@ -1,0 +1,31 @@
+From f9685cfd2ac24f386057c2afed3721511c7cf170 Mon Sep 17 00:00:00 2001
+From: firmwarecostum <145313986+firmwarecostum@users.noreply.github.com>
+Date: Mon, 30 Nov 2026 10:47:47 +0000
+Subject: [PATCH] Remove unnecessary './' from find_sizes command
+
+---
+ Makefile.in | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/Makefile.in b/Makefile.in
+index 3aad812b..e55f86cc 100644
+--- a/Makefile.in
++++ b/Makefile.in
+@@ -256,7 +256,7 @@ hebrew.wgz: pmerge PrefixBits.pl $(HIFS)
+ 	-rm -f hebrew.wgz.tmp
+ hebrew.wgz.prefixes: hebrew.wgz
+ hebrew.wgz.sizes: hebrew.wgz find_sizes
+-	gzip -dc hebrew.wgz | ./find_sizes >hebrew.wgz.sizes
++	gzip -dc hebrew.wgz | find_sizes >hebrew.wgz.sizes
+ 
+ ###################################### optional linginfo stuff ##############
+ dolinginfo: linginfo_data $(HSPELL_EXECUTABLE)
+@@ -284,7 +284,7 @@ hebrew.wgz.stems: binarize-desc.pl PrefixBits.pl pack-desc.pl $(HIFS) find_sizes
+ 		-d hebrew.wgz.desc.tmp -s hebrew.wgz.stems.tmp \
+ 		-l hebrew.wgz.lingsizes.tmp | \
+ 		./wzip | gzip -9n > hebrew.wgz
+-	gzip -dc hebrew.wgz | ./find_sizes >hebrew.wgz.sizes
++	gzip -dc hebrew.wgz | find_sizes >hebrew.wgz.sizes
+ 	cat hebrew.wgz.lingsizes.tmp >> hebrew.wgz.sizes
+ 	-rm -f hebrew.wgz.lingsizes.tmp
+ 	-rm -f hebrew.wgz.prefixes
