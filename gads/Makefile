@@ -36,7 +36,6 @@ $(eval $(call Download,ui))
 define Build/Prepare
 	$(call Build/Prepare/Default)
 	unzip $(DL_DIR)/ui-files.zip -d $(PKG_BUILD_DIR)/hub-ui/
-	#$(CP) $(STAGING_DIR_HOSTPKG)/bin/swag $(PKG_BUILD_DIR)/
 	cd $(PKG_BUILD_DIR); \
 	$(GO_GENERAL_BUILD_CONFIG_VARS) \
 	$(GO_PKG_BUILD_CONFIG_VARS) \
@@ -59,7 +58,7 @@ endef
 define Package/gads/install
 	$(call GoPackage/Package/Install/Bin,$(PKG_INSTALL_DIR))
 	$(INSTALL_DIR) $(1)/usr/bin
-	$(CP) $(PKG_INSTALL_DIR)/usr/bin/* $(1)/usr/bin/
+	$(CP) $(PKG_INSTALL_DIR)/usr/bin/GADS $(1)/usr/bin/
 endef
 
 $(eval $(call BuildPackage,gads))
