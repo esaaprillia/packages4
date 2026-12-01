@@ -162,6 +162,7 @@ define Package/libavformat
 	+libavcodec \
 	+libbluray \
 	+libbz2 \
+	+libcurl \
 	+libdvdnav \
 	+libdvdread \
 	+libopenmpt \
