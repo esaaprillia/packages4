@@ -21,8 +21,7 @@
 #
 # MESON_HOST_ARGS+=-Dfoo -Dbar=baz
 # MESON_HOST_VARS+=FOO=bar
-include $(TOPDIR)/feeds/python/lang/perl/perlver.mk
-PERL_SITELIB:=/usr/lib/perl$(PERL_MAJOR)/$(PERL_VERSION2)
+include $(TOPDIR)/feeds/python/lang/perl/perlmod.mk
 
 MESON_DIR:=$(STAGING_DIR_HOSTPKG)/lib/meson
 
@@ -90,7 +89,7 @@ define Meson/CreateCrossFile
 		-e "s|@PKGCONFIG@|$(PKG_CONFIG)|" \
 		-e "s|@CMAKE@|$(STAGING_DIR_HOST)/bin/cmake|" \
 		-e "s|@PYTHON@|$(STAGING_DIR_HOSTPKG)/bin/$(PYTHON)|" \
-		-e "s|@PERL@|$(STAGING_DIR_HOSTPKG)/usr/bin/perl$(PERL_VERSION)|" \
+		-e "s|@PERL@|$(STAGING_DIR_HOSTPKG)/usr/bin/perl$(PERL_VERSION3)|" \
 		-e "s|@PERL_CFLAGS@|$(foreach FLAG,-D_LARGEFILE_SOURCE $(if $(CONFIG_USE_MUSL),-D_LARGEFILE64_SOURCE) -D_FILE_OFFSET_BITS=64 -D_REENTRANT -D_GNU_SOURCE -I$(STAGING_DIR)$(PERL_SITELIB)/CORE,'$(FLAG)',)|" \
 		-e "s|@PERL_LDFLAGS@|$(foreach FLAG,-L$(STAGING_DIR)$(PERL_SITELIB)/CORE -lperl,'$(FLAG)',)|" \
 		-e "s|@CFLAGS@|$(foreach FLAG,$(TARGET_CFLAGS) $(EXTRA_CFLAGS) $(TARGET_CPPFLAGS) $(EXTRA_CPPFLAGS),'$(FLAG)',)|" \
