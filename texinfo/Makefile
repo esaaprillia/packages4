@@ -39,11 +39,6 @@ CONFIGURE_ARGS += \
 	--sysconfdir=/etc \
 	--mandir=/usr/share/man --cache-file=config.cache
 
-define Build/Configure
-	$(call Build/Configure/Default,,)
-	$(call Build/Configure/Default,,,tta)
-endef
-
 #PERL_SITELIB:=/usr/lib/perl$(PERL_MAJOR)/$(PERL_VERSION2)
 
 CONFIGURE_VARS += \
