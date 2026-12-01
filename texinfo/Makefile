@@ -35,8 +35,8 @@ define Package/texinfo/description
 endef
 
 define Build/Configure
-	$(call Build/Configure/Default,,$(PKG_BUILD_DIR)/tta)
-	$(call Build/Configure/Default,,$(PKG_BUILD_DIR))
+	$(call Build/Configure/Default,,,tta)
+	$(call Build/Configure/Default,,)
 endef
 
 CONFIGURE_ARGS += \
