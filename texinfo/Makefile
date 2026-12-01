@@ -37,17 +37,7 @@ endef
 CONFIGURE_ARGS += \
 	--prefix=/usr \
 	--sysconfdir=/etc \
-	--mandir=/usr/share/man
-
-define Build/Configure
-	$(call Build/Configure/Default,,,tta)
-	$(call Build/Configure/Default)
-endef
-
-define Build/Compile
-	$(call Build/Compile/Default,,,tta)
-	$(call Build/Compile/Default)
-endef
+	--mandir=/usr/share/man --cache-file=config.cache
 
 PERL_SITELIB:=/usr/lib/perl$(PERL_MAJOR)/$(PERL_VERSION2)
 
