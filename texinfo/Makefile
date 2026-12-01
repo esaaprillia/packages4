@@ -34,6 +34,9 @@ define Package/texinfo/description
 	Texinfo uses a single source file to produce output in a number of formats, both online and printed (HTML, PDF, DVI, Info, DocBook, LaTeX, EPUB 3).
 endef
 
+MAKE_PATH:=tta
+CONFIGURE_PATH:=tta
+
 CONFIGURE_ARGS += \
 	--prefix=/usr \
 	--sysconfdir=/etc \
