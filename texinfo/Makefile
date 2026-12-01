@@ -35,7 +35,6 @@ define Package/texinfo/description
 endef
 
 define Build/Configure
-	$(call Build/Configure/Default,,,tta)
 	$(call Build/Configure/Default)
 endef
 
@@ -43,6 +42,10 @@ CONFIGURE_ARGS += \
 	--prefix=/usr \
 	--sysconfdir=/etc \
 	--mandir=/usr/share/man
+
+define Build/Compile
+	$(call Build/Compile/Default)
+endef
 
 PERL_SITELIB:=/usr/lib/perl$(PERL_MAJOR)/$(PERL_VERSION2)
 
