@@ -35,10 +35,10 @@ define Package/texinfo/description
 endef
 
 #MAKE_PATH:=tta
-CONFIGURE_PATH:=tta
+CONFIGURE_PATH:=../tta
 
 define Build/Compile
-	$(call Build/Configure/Default)
+	#$(call Build/Configure/Default)
 	$(call Build/Compile/Default)
 endef
 
