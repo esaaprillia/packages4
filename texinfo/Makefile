@@ -40,7 +40,7 @@ CONFIGURE_ARGS += \
 	--mandir=/usr/share/man --cache-file=config.cache
 
 define Build/Configure
-	$(call Build/Configure/Default)
+	$(call Build/Configure/Default,,)
 	$(call Build/Configure/Default,,,tta)
 endef
 
