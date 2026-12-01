@@ -34,12 +34,9 @@ define Package/texinfo/description
 	Texinfo uses a single source file to produce output in a number of formats, both online and printed (HTML, PDF, DVI, Info, DocBook, LaTeX, EPUB 3).
 endef
 
-#MAKE_PATH:=tta
-CONFIGURE_PATH:=../tta
-
-define Build/Compile
-	#$(call Build/Configure/Default)
-	$(call Build/Compile/Default)
+define Build/Configure
+	$(call Build/Configure/Default,,$(PKG_BUILD_DIR)/tta)
+	$(call Build/Configure/Default,,$(PKG_BUILD_DIR))
 endef
 
 CONFIGURE_ARGS += \
