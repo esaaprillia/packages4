@@ -38,11 +38,6 @@ endef
 CMAKE_OPTIONS += \
 	-DGIT_COMMIT=$(PKG_SOURCE_VERSION) -DSOD_DYNAMIC_LINK=ON -DCMAKE_INSTALL_SYSCONFDIR=/etc -DGO2RTC_BINARY_PATH=/usr/bin/go2rtc -DTFLITE_HOST_TOOLS_DIR="$(STAGING_DIR_HOSTPKG)/bin"
 
-define Package/lightnvr/conffiles
-/etc/lightnvr
-/etc/lightnvr/go2rtc
-endef
-
 define Build/Compile
 	$(call Build/Compile/Default)
 	cd $(PKG_BUILD_DIR)/web; \
