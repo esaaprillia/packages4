@@ -1,0 +1,21 @@
+From c8033135e56f58c91733dbf04f231bd4558aecf2 Mon Sep 17 00:00:00 2001
+From: firmwarecostum <145313986+firmwarecostum@users.noreply.github.com>
+Date: Tue, 1 Dec 2026 12:34:37 +0800
+Subject: [PATCH] Add stdalign.h include to mbsstr.c
+
+---
+ gnulib/lib/mbsstr.c | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/gnulib/lib/mbsstr.c b/gnulib/lib/mbsstr.c
+index 4eefb7c21363..e587a041d03c 100644
+--- a/gnulib/lib/mbsstr.c
++++ b/gnulib/lib/mbsstr.c
+@@ -22,6 +22,7 @@
+ 
+ /* Specification.  */
+ #include <string.h>
++#include <stdalign.h>
+ 
+ #include <stddef.h>  /* for NULL, in case a nonstandard string.h lacks it */
+ #include <stdlib.h>
