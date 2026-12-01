@@ -34,16 +34,18 @@ define Package/texinfo/description
 	Texinfo uses a single source file to produce output in a number of formats, both online and printed (HTML, PDF, DVI, Info, DocBook, LaTeX, EPUB 3).
 endef
 
-define Build/Configure
-	$(call Build/Configure/Default)
-endef
-
 CONFIGURE_ARGS += \
 	--prefix=/usr \
 	--sysconfdir=/etc \
 	--mandir=/usr/share/man
 
+define Build/Configure
+	$(call Build/Configure/Default,,,tta)
+	$(call Build/Configure/Default)
+endef
+
 define Build/Compile
+	$(call Build/Compile/Default,,,tta)
 	$(call Build/Compile/Default)
 endef
 
