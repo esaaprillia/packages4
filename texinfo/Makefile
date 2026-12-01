@@ -20,7 +20,7 @@ PKG_INSTALL:=1
 include $(INCLUDE_DIR)/package.mk
 include $(INCLUDE_DIR)/nls.mk
 include $(INCLUDE_DIR)/host-build.mk
-include $(TOPDIR)/feeds/python/lang/perl/perlver.mk
+include $(TOPDIR)/feeds/python/lang/perl/perlmod.mk
 
 define Package/texinfo
 	SECTION:=net
@@ -39,7 +39,12 @@ CONFIGURE_ARGS += \
 	--sysconfdir=/etc \
 	--mandir=/usr/share/man --cache-file=config.cache
 
-PERL_SITELIB:=/usr/lib/perl$(PERL_MAJOR)/$(PERL_VERSION2)
+define Build/Configure
+	$(call Build/Configure/Default)
+	$(call Build/Configure/Default,,,tta)
+endef
+
+#PERL_SITELIB:=/usr/lib/perl$(PERL_MAJOR)/$(PERL_VERSION2)
 
 CONFIGURE_VARS += \
 	PERL="$(STAGING_DIR_HOSTPKG)/usr/bin/perl$(PERL_VERSION)" \
