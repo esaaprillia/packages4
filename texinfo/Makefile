@@ -14,7 +14,7 @@ PKG_LICENSE_FILES:=COPYING
 
 #PKG_BUILD_DEPENDS:=vala/host
 HOST_BUILD_DEPENDS:=ncurses/host perl/host
-PKG_FIXUP:=autoreconf
+#PKG_FIXUP:=autoreconf
 PKG_INSTALL:=1
 
 include $(INCLUDE_DIR)/package.mk
