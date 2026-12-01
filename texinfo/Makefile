@@ -36,7 +36,7 @@ endef
 
 define Build/Configure
 	$(call Build/Configure/Default,,,tta)
-	$(call Build/Configure/Default,,)
+	$(call Build/Configure/Default)
 endef
 
 CONFIGURE_ARGS += \
