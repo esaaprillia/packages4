@@ -5,7 +5,7 @@ PKG_VERSION:=7.10.0
 PKG_RELEASE:=1
 
 PKG_SOURCE:=libatomic_ops-$(PKG_VERSION).tar.gz
-PKG_SOURCE_URL:=https://github.com/bdwgc/libatomic_ops/archive/v$(PKG_VERSION)
+PKG_SOURCE_URL:=https://github.com/bdwgc/libatomic_ops/releases/download/v$(PKG_VERSION)
 PKG_HASH:=skip
 
 PKG_MAINTAINER:=Esa Aprilia Salsabila <esaapriliasalsabila@gmail.com>
