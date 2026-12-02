@@ -31,6 +31,7 @@ endef
 
 CONFIGURE_ARGS += \
 	--prefix=/usr \
+	--enable-shared \
 	--disable-static
 
 define Build/InstallDev
