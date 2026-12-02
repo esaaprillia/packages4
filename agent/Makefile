@@ -56,17 +56,17 @@ define Build/Compile
 endef
 
 define Package/agent/install
-	$(INSTALL_DIR) $(1)/agent
-	$(INSTALL_BIN) $(PKG_BUILD_DIR)/machinery/main $(1)/agent/
-	$(INSTALL_DIR) $(1)/agent
-	$(CP) ./files/version $(1)/agent/version
+	$(INSTALL_DIR) $(1)/usr/bin
+	$(INSTALL_BIN) $(PKG_BUILD_DIR)/machinery/main $(1)/usr/bin/
+	$(INSTALL_DIR) $(1)/var/lib/agent
+	$(CP) ./files/version $(1)/var/lib/agent/version
 	$(INSTALL_DIR) $(1)/etc/init.d
 	$(INSTALL_BIN) ./files/agent.init $(1)/etc/init.d/agent
-	$(INSTALL_DIR) $(1)/agent/data
-	$(CP) $(PKG_BUILD_DIR)/machinery/data/* $(1)/agent/data/
-	$(CP) $(PKG_BUILD_DIR)/machinery/data/config/config.json $(1)/agent/data/config.template.json
-	$(INSTALL_DIR) $(1)/agent/www
-	$(CP) $(PKG_BUILD_DIR)/machinery/www/* $(1)/agent/www/
+	$(INSTALL_DIR) $(1)/var/lib/agent/data
+	$(CP) $(PKG_BUILD_DIR)/machinery/data/* $(1)/var/lib/agent/data/
+	$(CP) $(PKG_BUILD_DIR)/machinery/data/config/config.json $(1)/var/lib/agent/data/config.template.json
+	$(INSTALL_DIR) $(1)/var/lib/agent/www
+	$(CP) $(PKG_BUILD_DIR)/machinery/www/* $(1)/var/lib/agent/www/
 endef
 
 $(eval $(call BuildPackage,agent))
