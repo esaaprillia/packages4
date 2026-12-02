@@ -12,9 +12,11 @@ PKG_MAINTAINER:=Esa Aprilia Salsabila <esaapriliasalsabila@gmail.com>
 PKG_LICENSE:=LicenseRef-GC MIT
 PKG_LICENSE_FILES:=LICENSE
 
+HOST_BUILD_DEPENDS:=libatomic-ops/host
 PKG_INSTALL:=1
 
 include $(INCLUDE_DIR)/package.mk
+include $(INCLUDE_DIR)/host-build.mk
 
 define Package/gc
 	SECTION:=libs
@@ -29,9 +31,14 @@ define Package/gc/description
 endef
 
 CONFIGURE_ARGS += \
-	--prefix=/usr \
 	--enable-cplusplus \
+	--enable-shared \
 	--disable-static
+
+HOST_CONFIGURE_ARGS += \
+	--enable-cplusplus \
+	--disable-shared \
+	--enable-static
 
 define Build/InstallDev
 	$(INSTALL_DIR) $(1)/usr/include 
@@ -49,4 +56,5 @@ define Package/gc/install
 	$(CP) $(PKG_INSTALL_DIR)/usr/lib/*.so* $(1)/usr/lib/
 endef
 
+$(eval $(call HostBuild))
 $(eval $(call BuildPackage,gc))
