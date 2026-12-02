@@ -21,7 +21,7 @@ define Package/gc
 	CATEGORY:=Libraries
 	TITLE:=A garbage collector for C and C++
 	URL:=https://www.hboehm.info/gc/
-	DEPENDS:=+libatomic-ops
+	DEPENDS:=+libatomic-ops +libstdcpp
 endef
 
 define Package/gc/description
