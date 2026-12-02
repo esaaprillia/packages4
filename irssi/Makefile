@@ -41,8 +41,6 @@ define Package/irssi/description
 	Irssi is a terminal based IRC client for UNIX systems.
 endef
 
-#PERL_SITELIB:=/usr/lib/perl$(PERL_MAJOR)/$(PERL_VERSION2)
-
 TARGET_LDFLAGS += -Wl,--gc-sections -Wl,-rpath,$(PERL_SITELIB)/CORE -L$(STAGING_DIR)$(PERL_SITELIB)/CORE -lperl
 
 MESON_ARGS += \
@@ -63,7 +61,6 @@ define Package/irssi/install
 	$(CP) $(PKG_INSTALL_DIR)/usr/bin/irssi $(1)/usr/bin/
 	$(INSTALL_DIR) $(1)/usr/lib
 	$(CP) $(PKG_INSTALL_DIR)/usr/lib/irssi $(1)/usr/lib/
-	#$(CP) $(PKG_INSTALL_DIR)/usr/lib/perl5 $(1)/usr/lib/
 	$(INSTALL_DIR) $(1)/usr/share
 	$(CP) $(PKG_INSTALL_DIR)/usr/share/irssi $(1)/usr/share/
 endef
