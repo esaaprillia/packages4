@@ -13,9 +13,11 @@ PKG_LICENSE:=GPL-2.0 MIT
 PKG_LICENSE_FILES:=LICENSE COPYING
 
 PKG_BUILD_DIR:=$(BUILD_DIR)/libatomic_ops-$(PKG_VERSION)
+HOST_BUILD_DIR:=$(BUILD_DIR_HOST)/libatomic_ops$(PKG_VERSION)
 PKG_INSTALL:=1
 
 include $(INCLUDE_DIR)/package.mk
+include $(INCLUDE_DIR)/host-build.mk
 
 define Package/libatomic-ops
 	SECTION:=libs
@@ -30,9 +32,12 @@ define Package/libatomic-ops/description
 endef
 
 CONFIGURE_ARGS += \
-	--prefix=/usr \
 	--enable-shared \
 	--disable-static
+
+HOST_CONFIGURE_ARGS += \
+	--disable-shared \
+	--enable-static
 
 define Build/InstallDev
 	$(INSTALL_DIR) $(1)/usr/include 
@@ -50,4 +55,5 @@ define Package/libatomic-ops/install
 	$(CP) $(PKG_INSTALL_DIR)/usr/lib/*.so* $(1)/usr/lib/
 endef
 
+$(eval $(call HostBuild))
 $(eval $(call BuildPackage,libatomic-ops))
