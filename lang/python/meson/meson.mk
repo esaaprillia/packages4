@@ -25,7 +25,7 @@ ifeq ($(origin MESON_INCLUDE_DIR),undefined)
   MESON_INCLUDE_DIR:=$(dir $(lastword $(MAKEFILE_LIST)))
 endif
 
-include $(MESON_INCLUDE_DIR)../perl/perlmod.mk
+include $(MESON_INCLUDE_DIR)../../perl/perlmod.mk
 
 MESON_DIR:=$(STAGING_DIR_HOSTPKG)/lib/meson
 
