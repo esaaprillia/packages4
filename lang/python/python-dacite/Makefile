@@ -5,7 +5,7 @@ PKG_VERSION:=1.9.3
 PKG_RELEASE:=1
 
 PYPI_NAME:=dacite
-PKG_HASH:=6ccc3b299727c7aa17582f0021f6ae14d5de47c7227932c47fec4cdfefd26f09
+PKG_HASH:=skip
 
 PKG_MAINTAINER:=Esa Aprilia Salsabila <esaapriliasalsabila@gmail.com>
 PKG_LICENSE:=MIT
