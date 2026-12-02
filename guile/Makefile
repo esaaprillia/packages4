@@ -13,7 +13,7 @@ PKG_LICENSE:=LGPL-2.1
 PKG_LICENSE_FILES:=COPYING.LIB
 
 PKG_BUILD_DEPENDS:=guile/host
-HOST_BUILD_DEPENDS:=gc/host libffi/host libunistring/host ncurses/host texinfo/host
+HOST_BUILD_DEPENDS:=gc/host libffi/host libunistring/host ncurses/host texinfo/host readline/host
 PKG_INSTALL:=1
 
 include $(INCLUDE_DIR)/package.mk
@@ -23,7 +23,7 @@ define Package/guile
 	SECTION:=net
 	CATEGORY:=Network
 	TITLE:=Guile is a programming language
-	DEPENDS:=+gc +libgmp +libffi +libunistring +USE_GLIBC:libcrypt-compat +libncurses
+	DEPENDS:=+gc +libgmp +libffi +libunistring +USE_GLIBC:libcrypt-compat +libncurses +libreadline
 	URL:=https://www.gnu.org/software/guile/
 endef
 
