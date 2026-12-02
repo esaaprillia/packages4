@@ -1,17 +1,17 @@
 #!/bin/sh /etc/rc.common
 
 USE_PROCD=1
-START=80
+START=99
 STOP=10
 
-PROG=/agent/main
-CONF=/agent
+PROG=/usr/bin/main
+CONF=/var/lib/agent
 
 start_service() {
-        mkdir -p /agent/data/capture-test
-        mkdir -p /agent/data/cloud
-        mkdir -p /agent/data/log
-        mkdir -p /agent/data/recordings
+        mkdir -p /var/lib/agent/data/capture-test
+        mkdir -p /var/lib/agent/data/cloud
+        mkdir -p /var/lib/agent/data/log
+        mkdir -p /var/lib/agent/data/recordings
         procd_open_instance
         procd_set_param command "$PROG" -config="$CONF" -action=run -port=7575
         procd_set_param respawn
