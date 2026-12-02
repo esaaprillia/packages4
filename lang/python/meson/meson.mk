@@ -21,7 +21,11 @@
 #
 # MESON_HOST_ARGS+=-Dfoo -Dbar=baz
 # MESON_HOST_VARS+=FOO=bar
-include $(TOPDIR)/feeds/python/lang/perl/perlmod.mk
+ifeq ($(origin MESON_INCLUDE_DIR),undefined)
+  MESON_INCLUDE_DIR:=$(dir $(lastword $(MAKEFILE_LIST)))
+endif
+
+include $(MESON_INCLUDE_DIR)../perl/perlmod.mk
 
 MESON_DIR:=$(STAGING_DIR_HOSTPKG)/lib/meson
 
