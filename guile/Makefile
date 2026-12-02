@@ -31,6 +31,14 @@ define Package/guile/description
 	Guile is designed to help programmers create flexible applications that can be extended by users or other programmers with plug-ins, modules, or scripts.
 endef
 
+CONFIGURE_ARGS += \
+	--enable-shared \
+	--disable-static
+
+HOST_CONFIGURE_ARGS += \
+	--disable-shared \
+	--enable-static
+
 define Build/InstallDev
 	$(INSTALL_DIR) $(1)/usr/include
 	$(CP) $(PKG_INSTALL_DIR)/usr/include/* $(1)/usr/include/
