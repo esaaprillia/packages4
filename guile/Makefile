@@ -13,7 +13,7 @@ PKG_LICENSE:=LGPL-2.1
 PKG_LICENSE_FILES:=COPYING.LIB
 
 PKG_BUILD_DEPENDS:=guile/host
-HOST_BUILD_DEPENDS:=texinfo/host
+HOST_BUILD_DEPENDS:=libunistring/host texinfo/host
 PKG_INSTALL:=1
 
 include $(INCLUDE_DIR)/package.mk
