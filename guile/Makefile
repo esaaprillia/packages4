@@ -12,10 +12,12 @@ PKG_MAINTAINER:=Esa Aprilia Salsabila <esaapriliasalsabila@gmail.com>
 PKG_LICENSE:=LGPL-2.1
 PKG_LICENSE_FILES:=COPYING.LIB
 
-PKG_BUILD_DEPENDS:=texinfo/host
+PKG_BUILD_DEPENDS:=guile/host
+HOST_BUILD_DEPENDS:=texinfo/host
 PKG_INSTALL:=1
 
 include $(INCLUDE_DIR)/package.mk
+include $(INCLUDE_DIR)/host-build.mk
 
 define Package/guile
 	SECTION:=net
@@ -54,4 +56,5 @@ define Package/guile/install
 	$(CP) $(PKG_INSTALL_DIR)/usr/lib/{*.so*,guile} $(1)/usr/lib/
 endef
 
+$(eval $(call HostBuild))
 $(eval $(call BuildPackage,guile))
