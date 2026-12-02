@@ -31,7 +31,6 @@ endef
 
 CONFIGURE_ARGS += \
 	--prefix=/usr \
-	--enable-cplusplus \
 	--disable-static
 
 define Build/InstallDev
