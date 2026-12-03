@@ -1,53 +1,58 @@
+#
+# This is free software, licensed under the GNU General Public License v2.
+# See /LICENSE for more information.
+#
+
 include $(TOPDIR)/rules.mk
 
-PKG_NAME:=libatomic-ops
-PKG_VERSION:=7.10.0
+PKG_NAME:=libvorbisidec
 PKG_RELEASE:=1
 
-PKG_SOURCE:=libatomic_ops-$(PKG_VERSION).tar.gz
-PKG_SOURCE_URL:=https://github.com/bdwgc/libatomic_ops/archive/v$(PKG_VERSION)
-PKG_HASH:=skip
+PKG_SOURCE_PROTO:=git
+PKG_SOURCE_DATE:=2024-06-11
+PKG_SOURCE_URL:=https://gitlab.xiph.org/xiph/tremor.git
+PKG_SOURCE_VERSION:=9b78f57f4335f7158dbb82df00645d2ba57e0d33
+PKG_MIRROR_HASH:=521a65a192078fd70ac402c54a8b35986280ce96117c9b9a10f769e4caec7135
 
-PKG_MAINTAINER:=Esa Aprilia Salsabila <esaapriliasalsabila@gmail.com>
-PKG_LICENSE:=GPL-2.0 MIT
-PKG_LICENSE_FILES:=LICENSE COPYING
+PKG_MAINTAINER:=Ted Hess <thess@kitschensync.net>
+PKG_LICENSE:=BSD-3-Clause
+PKG_LICENSE_FILES:=COPYING
 
-PKG_BUILD_DIR:=$(BUILD_DIR)/libatomic_ops-$(PKG_VERSION)
+PKG_FIXUP:=autoreconf
 PKG_INSTALL:=1
+PKG_BUILD_FLAGS:=no-mips16
 
 include $(INCLUDE_DIR)/package.mk
 
-define Package/libatomic-ops
-	SECTION:=libs
-	CATEGORY:=Libraries
-	TITLE:=The atomic_ops project (Atomic memory update operations portable implementation)
-	URL:=https://github.com/ivmai/libatomic_ops
-	DEPENDS:=
+define Package/libvorbisidec
+  SECTION:=libs
+  CATEGORY:=Libraries
+  TITLE:=A fixed-point Ogg/Vorbis decoder library
+  DEPENDS:= +libogg
+  URL:=https://wiki.xiph.org/index.php/Tremor
 endef
 
-define Package/libatomic-ops/description
-	This package provides semi-portable access to hardware-provided atomic memory update operations on a number of architectures.
+define Package/libvorbisidec/description
+  libvorbisidec is "tremor", a fixed-point implementation of libvorbis.
+  It is suitable as a replacement for libvorbis in tremor-aware applications.
+  Tremor is a decoder only.
 endef
 
-CONFIGURE_ARGS += \
-	--prefix=/usr \
-	--enable-cplusplus \
-	--disable-static
+TARGET_CFLAGS += $(FPIC)
+CONFIGURE_ARGS += --enable-shared --enable-static
 
 define Build/InstallDev
-	$(INSTALL_DIR) $(1)/usr/include 
-	$(CP) $(PKG_INSTALL_DIR)/usr/include/* $(1)/usr/include/
+	$(INSTALL_DIR) $(1)/usr/include
+	$(CP) $(PKG_INSTALL_DIR)/usr/include/tremor $(1)/usr/include/
 	$(INSTALL_DIR) $(1)/usr/lib
-	$(CP) $(PKG_INSTALL_DIR)/usr/lib/*.so* $(1)/usr/lib/
-	$(INSTALL_DIR) $(1)/usr/lib/pkgconfig
-	$(CP) $(PKG_INSTALL_DIR)/usr/lib/pkgconfig/atomic_ops.pc $(1)/usr/lib/pkgconfig/
-	$(SED) 's,/usr/include,$$$${prefix}/include,g' $(1)/usr/lib/pkgconfig/atomic_ops.pc
-	$(SED) 's,/usr/lib,$$$${exec_prefix}/lib,g' $(1)/usr/lib/pkgconfig/atomic_ops.pc
+	$(CP) $(PKG_INSTALL_DIR)/usr/lib/libvorbisidec.{a,so*} $(1)/usr/lib/
+	$(INSTALL_DIR) $(1)/usr/lib/pkgconfig/
+	$(INSTALL_DATA) $(PKG_INSTALL_DIR)/usr/lib/pkgconfig/* $(1)/usr/lib/pkgconfig/
 endef
 
-define Package/libatomic-ops/install
+define Package/libvorbisidec/install
 	$(INSTALL_DIR) $(1)/usr/lib
-	$(CP) $(PKG_INSTALL_DIR)/usr/lib/*.so* $(1)/usr/lib/
+	$(CP) $(PKG_INSTALL_DIR)/usr/lib/libvorbisidec.so.* $(1)/usr/lib/
 endef
 
-$(eval $(call BuildPackage,libatomic-ops))
+$(eval $(call BuildPackage,libvorbisidec))
