@@ -41,7 +41,6 @@ endef
 
 TARGET_CFLAGS += $(FPIC)
 CONFIGURE_ARGS += --enable-shared --enable-static
-CONFIGURE_VARS += XIPH_PATH_OGG="$(STAGING_DIR)/usr"
 
 define Build/InstallDev
 	$(INSTALL_DIR) $(1)/usr/include
