@@ -1,0 +1,22 @@
+From cc3e3a868914202d0d968fb39698a7d02f7f698c Mon Sep 17 00:00:00 2001
+From: esaaprillia <esaapriliasalsabila@gmail.com>
+Date: Fri, 4 Dec 2026 07:56:25 +0800
+Subject: [PATCH] Update configure.ac
+
+---
+ configure.ac | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/configure.ac b/configure.ac
+index 6c4b763..dd3a55b 100644
+--- a/configure.ac
++++ b/configure.ac
+@@ -120,7 +120,7 @@ fi
+ if test "x$HAVE_OGG" = "xno"
+ then
+   dnl fall back to the old school test
+-  XIPH_PATH_OGG(, AC_MSG_ERROR(must have Ogg installed!))
++  #XIPH_PATH_OGG(, AC_MSG_ERROR(must have Ogg installed!))
+   libs_save=$LIBS
+   LIBS="$OGG_LIBS"
+   AC_CHECK_FUNC(oggpack_writealign, , AC_MSG_ERROR(Ogg >= 1.0 required !))
