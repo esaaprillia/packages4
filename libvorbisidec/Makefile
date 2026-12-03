@@ -40,7 +40,7 @@ define Package/libvorbisidec/description
 endef
 
 TARGET_CFLAGS += $(FPIC)
-CONFIGURE_ARGS += --enable-shared --enable-static --with-ogg="$(STAGING_DIR)/usr"
+CONFIGURE_ARGS += --enable-shared --enable-static
 
 define Build/InstallDev
 	$(INSTALL_DIR) $(1)/usr/include
