@@ -1,0 +1,25 @@
+From ac077fc957f044215dcd730defaaac2275488980 Mon Sep 17 00:00:00 2001
+From: esaaprillia <esaapriliasalsabila@gmail.com>
+Date: Fri, 4 Dec 2026 13:48:33 +0800
+Subject: [PATCH] Update config.example.toml
+
+---
+ config.example.toml | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/config.example.toml b/config.example.toml
+index 61ecbc6..70dbb95 100644
+--- a/config.example.toml
++++ b/config.example.toml
+@@ -208,9 +208,9 @@ watch_seconds = 30
+ # Web interface and API (http://<listen>/). Loopback by default.
+ enabled = true
+ # The environment variable RUSTNVR_WEB_LISTEN, when set, replaces this value.
+-listen = "127.0.0.1:8080"
++listen = "0.0.0.0:8080"
+ # Built interface (cd web && npm ci && npm run build).
+-static_dir = "web/dist"
++static_dir = "/var/lib/rustnvr/web"
+ # HTTP Basic authentication. Strongly recommended; required to listen on a
+ # network address unless allow_unauthenticated_remote = true.
+ # HTTPS: your certificate (PEM files)...
