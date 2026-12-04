@@ -48,12 +48,15 @@ define Build/Compile
 	--target "$(RUSTUP_TARGET_ARCH)" \
 	--profile $(CARGO_PKG_PROFILE) \
 	--manifest-path "$(PKG_BUILD_DIR)/$(MAKE_PATH)/Cargo.toml"
-	ls $(PKG_BUILD_DIR)/* && ls $(PKG_BUILD_DIR)/target/$(RUSTUP_TARGET_ARCH)/release/*
 endef
 
 define Package/rustnvr/install
+	$(INSTALL_DIR) $(1)/etc/rustnvr
+	$(CP) $(PKG_BUILD_DIR)/config.example.toml $(1)/etc/rustnvr/config.toml
 	$(INSTALL_DIR) $(1)/usr/bin
 	$(INSTALL_BIN) $(PKG_BUILD_DIR)/target/$(RUSTUP_TARGET_ARCH)/release/rustnvr $(1)/usr/bin/
+	$(INSTALL_DIR) $(1)/etc/init.d
+	$(INSTALL_BIN) ./files/rustnvr.init $(1)/etc/init.d/rustnvr
 	$(INSTALL_DIR) $(1)/var/lib/rustnvr/web
 	$(CP) $(PKG_BUILD_DIR)/web/dist/* $(1)/var/lib/rustnvr/web/
 endef
