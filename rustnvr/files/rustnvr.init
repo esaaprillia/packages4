@@ -1,25 +1,17 @@
 #!/bin/sh /etc/rc.common
 
 USE_PROCD=1
-START=70
+START=99
 STOP=10
 
-PROG=/usr/bin/mongod
-CONF=/etc/mongodb/mongod.conf
+PROG=/usr/bin/rustnvr
+CONF=/etc/rustnvr/config.toml
 
 start_service() {
-        mkdir -p /var/lib/mongodb
-        mkdir -p /var/log/mongodb
+        mkdir -p /var/lib/rustnvr/recordings
         procd_open_instance
-        procd_set_param env MONGODB_CONFIG_OVERRIDE_NOFORK=1
-        procd_set_param command "$PROG" --config "$CONF"
-        procd_set_param limits fsize="unlimited unlimited"
-        procd_set_param limits cpu="unlimited unlimited"
-        procd_set_param limits as="unlimited unlimited"
-        procd_set_param limits nofile="64000 64000"
-        procd_set_param limits rss="unlimited unlimited"
-        procd_set_param limits nproc="64000 64000"
-        procd_set_param limits memlock="unlimited unlimited"
+        procd_set_param env RUSTNVR_WEB_PASSWORD=admin
+        procd_set_param command "$PROG" run -c "$CONF"
         procd_set_param respawn
         procd_set_param stdout 1
         procd_set_param stderr 1
