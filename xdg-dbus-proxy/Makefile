@@ -20,12 +20,12 @@ include $(INCLUDE_DIR)/meson.mk
 
 MESON_ARGS += \
 	-Dinstalled_tests=false \
-	-Dman=false \
+	-Dman=disabled \
 	-Dtests=false
 
 MESON_HOST_ARGS += \
 	-Dinstalled_tests=false \
-	-Dman=false \
+	-Dman=disabled \
 	-Dtests=false
 
 define Package/xdg-dbus-proxy
