@@ -9,7 +9,7 @@ PKG_SOURCE_URL:=https://github.com/Guiyomee/RustNVR/archive/v$(PKG_VERSION)
 PKG_HASH:=skip
 
 PKG_MAINTAINER:=Esa Aprilia Salsabila <esaapriliasalsabila@gmail.com>
-PKG_LICENSE:=License
+PKG_LICENSE:=PolyForm-Noncommercial-1.0.0
 PKG_LICENSE_FILES:=LICENSE LICENSE-libopus
 
 PKG_BUILD_DIR:=$(BUILD_DIR)/RustNVR-$(PKG_VERSION)
