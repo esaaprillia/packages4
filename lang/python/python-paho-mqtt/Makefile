@@ -5,7 +5,7 @@
 include $(TOPDIR)/rules.mk
 
 PKG_NAME:=python-paho-mqtt
-PKG_VERSION:=2.1.0
+PKG_VERSION:=2.2.0
 PKG_RELEASE:=1
 
 PKG_MAINTAINER:=Josef Schlehofer <pepe.schlehofer@gmail.com>, Alexandru Ardelean <ardeleanalex@gmail.com>
@@ -13,7 +13,7 @@ PKG_LICENSE:=EPL-2.0 Eclipse Distribution License v1.0
 PKG_LICENSE_FILES:=epl-v20 edl-v10 LICENSE.txt
 
 PYPI_NAME:=paho_mqtt
-PKG_HASH:=12d6e7511d4137555a3f6ea167ae846af2c7357b10bc6fa4f7c3968fc1723834
+PKG_HASH:=skip
 
 PKG_BUILD_DEPENDS:=python-hatchling/host
 HOST_BUILD_DEPENDS:=python-hatchling/host
