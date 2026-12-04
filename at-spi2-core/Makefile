@@ -51,6 +51,8 @@ endef
 define Package/at-spi2-core/install
 	$(INSTALL_DIR) $(1)/usr/lib
 	$(CP) $(PKG_INSTALL_DIR)/usr/lib/*.so* $(1)/usr/lib/
+	$(INSTALL_DIR) $(1)/usr/libexec
+	$(CP) $(PKG_INSTALL_DIR)/usr/libexec/* $(1)/usr/libexec/
 endef
 
 $(eval $(call BuildPackage,at-spi2-core))
