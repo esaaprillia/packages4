@@ -46,6 +46,7 @@ define Build/Compile
 	$(CARGO) build -v \
 	$(CARGO_PKG_CONFIG_ARGS) \
 	--target "$(RUSTUP_TARGET_ARCH)" \
+	--profile $(CARGO_PKG_PROFILE) \
 	--manifest-path "$(PKG_BUILD_DIR)/$(MAKE_PATH)/Cargo.toml"
 endef
 
