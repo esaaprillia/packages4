@@ -1,14 +1,14 @@
-From ac077fc957f044215dcd730defaaac2275488980 Mon Sep 17 00:00:00 2001
+From 4c6a124d753b18485c97a69378b8f5d2aca0e070 Mon Sep 17 00:00:00 2001
 From: esaaprillia <esaapriliasalsabila@gmail.com>
-Date: Fri, 4 Dec 2026 13:48:33 +0800
+Date: Fri, 4 Dec 2026 19:26:10 +0800
 Subject: [PATCH] Update config.example.toml
 
 ---
- config.example.toml | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ config.example.toml | 24 ++++++++++++------------
+ 1 file changed, 12 insertions(+), 12 deletions(-)
 
 diff --git a/config.example.toml b/config.example.toml
-index 61ecbc6..70dbb95 100644
+index 61ecbc6..84fe061 100644
 --- a/config.example.toml
 +++ b/config.example.toml
 @@ -208,9 +208,9 @@ watch_seconds = 30
@@ -23,3 +23,36 @@ index 61ecbc6..70dbb95 100644
  # HTTP Basic authentication. Strongly recommended; required to listen on a
  # network address unless allow_unauthenticated_remote = true.
  # HTTPS: your certificate (PEM files)...
+@@ -232,22 +232,22 @@ static_dir = "web/dist"
+ username = "admin"
+ password_env = "RUSTNVR_WEB_PASSWORD"
+ 
+-[[cameras]]
+-id = "entree"                 # [a-z0-9_-], used in paths (and future MQTT topics)
+-name = "Porte d'entrée"
+-main = { url = "rtsp://192.168.1.20:554/Streaming/Channels/101", username = "admin", password_env = "RUSTNVR_ENTREE_PASSWORD" }
++# [[cameras]]
++# id = "entree"                 # [a-z0-9_-], used in paths (and future MQTT topics)
++# name = "Porte d'entrée"
++# main = { url = "rtsp://192.168.1.20:554/Streaming/Channels/101", username = "admin", password_env = "RUSTNVR_ENTREE_PASSWORD" }
+ # Low resolution stream: used for the live view (lighter); never recorded.
+-sub = { url = "rtsp://192.168.1.20:554/Streaming/Channels/102", username = "admin", password_env = "RUSTNVR_ENTREE_PASSWORD" }
++# sub = { url = "rtsp://192.168.1.20:554/Streaming/Channels/102", username = "admin", password_env = "RUSTNVR_ENTREE_PASSWORD" }
+ 
+-[[cameras]]
+-id = "garage"
+-enabled = false               # validated, not connected
+-main = { url = "rtsp://192.168.1.21/stream1", username = "viewer", password = "change-me", transport = "tcp", connect_timeout_seconds = 10, stall_timeout_seconds = 10 }
++# [[cameras]]
++# id = "garage"
++# enabled = false               # validated, not connected
++# main = { url = "rtsp://192.168.1.21/stream1", username = "viewer", password = "change-me", transport = "tcp", connect_timeout_seconds = 10, stall_timeout_seconds = 10 }
+ # Where to record: storage destination ids ("local" by default). A camera
+ # recording only to a NAS falls back to the local disk while it is unavailable.
+ # mode = "continuous" (default) or "motion": only around motion events (enable
+ # motion detection for the camera in the web interface).
+-record = { enabled = true, mode = "continuous", destinations = ["local"] }
++# record = { enabled = true, mode = "continuous", destinations = ["local"] }
+ # Per-camera retention (optional), on top of each destination's own:
+ # record = { enabled = true, destinations = ["local"], retention_days = 7, max_size_gb = 200 }
+ # The sound is recorded with the video by default (AAC as is, G.711 converted
