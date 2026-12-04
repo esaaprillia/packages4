@@ -46,8 +46,7 @@ define Build/Compile
 	$(CARGO) install -v \
 	$(CARGO_PKG_CONFIG_ARGS) \
 	--target "$(RUSTUP_TARGET_ARCH)" \
-	--root "$(PKG_INSTALL_DIR)" \
-	--path "$(PKG_BUILD_DIR)/$(MAKE_PATH)"
+	--root "$(PKG_INSTALL_DIR)"
 endef
 
 define Package/rustnvr/install
