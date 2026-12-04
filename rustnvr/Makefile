@@ -51,7 +51,7 @@ endef
 
 define Package/rustnvr/install
 	$(INSTALL_DIR) $(1)/usr/bin
-	$(INSTALL_BIN) $(PKG_INSTALL_DIR)/bin/* $(1)/usr/bin/
+	$(INSTALL_BIN) $(PKG_BUILD_DIR)/target/$(RUSTUP_TARGET_ARCH)/release/* $(1)/usr/bin/
 	$(INSTALL_DIR) $(1)/var/lib/rustnvr/web
 	$(CP) $(PKG_BUILD_DIR)/web/dist/* $(1)/var/lib/rustnvr/web/
 endef
