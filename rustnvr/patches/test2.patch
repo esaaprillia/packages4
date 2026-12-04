@@ -1,7 +1,7 @@
 new file mode 100644
 index 0000000..a394f6f
 --- /dev/null
-+++ b/server/rust-toolchain.toml
++++ b/rust-toolchain.toml
 @@ -0,0 +1,4 @@
 +[toolchain]
 +#channel = "nightly-2026-01-30"
