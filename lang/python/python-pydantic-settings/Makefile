@@ -1,7 +1,7 @@
 include $(TOPDIR)/rules.mk
 
 PKG_NAME:=python-pydantic-settings
-PKG_VERSION:=2.15.0
+PKG_VERSION:=2.16.4
 PKG_RELEASE:=1
 
 PYPI_NAME:=pydantic_settings
