@@ -64,7 +64,9 @@ define Package/libcap-bin/config
 endef
 
 HOST_MAKE_FLAGS += \
-    prefix="$(STAGING_DIR_HOSTPKG)"
+    prefix="$(STAGING_DIR_HOSTPKG)" \
+    DYNAMIC="yes" \
+    lib="lib" 
 
 MAKE_FLAGS += \
     BUILD_CC="$(CC)" \
