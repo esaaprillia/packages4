@@ -63,6 +63,9 @@ define Package/libcap-bin/config
   endif
 endef
 
+HOST_MAKE_FLAGS += \
+    prefix="$(HOST_BUILD_PREFIX)"
+
 MAKE_FLAGS += \
     BUILD_CC="$(CC)" \
     BUILD_CFLAGS="$(FPIC) -I$(PKG_BUILD_DIR)/libcap/include" \
