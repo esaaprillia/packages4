@@ -22,6 +22,7 @@ PKG_INSTALL:=1
 PKG_BUILD_PARALLEL:=1
 
 include $(INCLUDE_DIR)/package.mk
+include $(INCLUDE_DIR)/host-build.mk
 include $(INCLUDE_DIR)/kernel.mk
 
 define Package/libcap/Default
@@ -114,5 +115,6 @@ define Package/libcap-bin/install
 	$(CP) $(PKG_INSTALL_DIR)/sbin/setcap    $(1)/usr/sbin/
 endef
 
+$(eval $(call HostBuild))
 $(eval $(call BuildPackage,libcap))
 $(eval $(call BuildPackage,libcap-bin))
