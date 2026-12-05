@@ -12,7 +12,7 @@ PKG_MAINTAINER:=Daniel Golle <daniel@makrotopia.org>
 PKG_LICENSE:=LGPL-2.1
 PKG_LICENSE_FILES:=COPYING COPYING.LIB LICENSE
 
-HOST_BUILD_DEPENDS:=libpcap/host
+HOST_BUILD_DEPENDS:=libcap/host
 
 include $(INCLUDE_DIR)/package.mk
 include $(INCLUDE_DIR)/host-build.mk
@@ -31,7 +31,7 @@ define Package/bubblewrap
   CATEGORY:=Libraries
   TITLE:=Low-level unprivileged sandboxing tool used by Flatpak and similar projects
   URL:=https://github.com/containers/bubblewrap
-  DEPENDS:=+libpcap
+  DEPENDS:=+libcap
 endef
 
 define Package/bubblewrap/description
