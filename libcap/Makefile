@@ -65,7 +65,7 @@ endef
 
 HOST_MAKE_FLAGS += \
     prefix="$(STAGING_DIR_HOSTPKG)" \
-    DYNAMIC="yes" \
+    DYNAMIC="no" \
     lib="lib" 
 
 MAKE_FLAGS += \
