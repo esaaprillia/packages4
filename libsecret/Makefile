@@ -29,7 +29,7 @@ define Package/libsecret/description
 A GObject-based library for storing and receiving secrets.
 endef
 
-TARGET_LDFLAGS += -L$(MESON_BUILD_DIR)/libsecret -lsecret
+TARGET_LDFLAGS += -L$(MESON_BUILD_DIR)/libsecret
 
 MESON_ARGS += \
 	-Dgtk_doc=false \
