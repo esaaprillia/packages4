@@ -1,1 +1,25 @@
-mm
+From 52295efbf976df723c73828183a7c565e0140993 Mon Sep 17 00:00:00 2001
+From: esaaprillia <esaapriliasalsabila@gmail.com>
+Date: Sun, 6 Dec 2026 23:16:23 +0800
+Subject: [PATCH] Update pyproject.toml
+
+---
+ pyproject.toml | 4 +---
+ 1 file changed, 1 insertion(+), 3 deletions(-)
+
+diff --git a/pyproject.toml b/pyproject.toml
+index ab705e6f3297..4014fbed3077 100644
+--- a/pyproject.toml
++++ b/pyproject.toml
+@@ -24,9 +24,7 @@ dependencies = [
+ [build-system]
+ requires = [
+     "setuptools>=77,<=84.2.1", 
+-    "wheel<=0.48.0",
+-    "cmake<=4.4.4", 
+-    "patchelf<=0.19.1.0; sys_platform == 'linux' and platform_machine == 'x86_64'"
++    "wheel<=0.48.0"
+ ]
+ build-backend = "setuptools.build_meta"
+ 
+
