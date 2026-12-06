@@ -30,7 +30,9 @@ A GObject-based library for storing and receiving secrets.
 endef
 
 MESON_ARGS += \
-	-Dgtk_doc=false
+	-Dgtk_doc=false \
+	-Dintrospection=false \
+	-Dtest_setup=disabled
 
 define Build/InstallDev
 	$(INSTALL_DIR) $(1)/usr/include 
