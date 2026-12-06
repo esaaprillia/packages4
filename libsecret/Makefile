@@ -35,7 +35,7 @@ MESON_ARGS += \
 	-Dgtk_doc=false \
 	-Dmanpage=false \
 	-Dintrospection=false \
-	-Dtest_setup=disabled
+	-Dtest_setup=disabled --wrap-mode=nofallback
 
 define Build/InstallDev
 	$(INSTALL_DIR) $(1)/usr/include 
