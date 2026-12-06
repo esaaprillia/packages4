@@ -1,14 +1,14 @@
-From 720ae27671e7e24d634dbc200dfcb76c78c063c8 Mon Sep 17 00:00:00 2001
+From 4240e075145eef31f724adf0d1e52b7880b9cd6b Mon Sep 17 00:00:00 2001
 From: esaaprillia <esaapriliasalsabila@gmail.com>
-Date: Sun, 6 Dec 2026 14:48:07 +0800
+Date: Sun, 6 Dec 2026 15:17:23 +0800
 Subject: [PATCH] Update meson.build
 
 ---
- libsecret/meson.build | 10 ----------
- 1 file changed, 10 deletions(-)
+ libsecret/meson.build | 11 +----------
+ 1 file changed, 1 insertion(+), 10 deletions(-)
 
 diff --git a/libsecret/meson.build b/libsecret/meson.build
-index a194438..f317e5a 100644
+index a194438..80c9963 100644
 --- a/libsecret/meson.build
 +++ b/libsecret/meson.build
 @@ -100,15 +100,6 @@ libsecret = library('secret-@0@'.format(api_version_major),
@@ -27,11 +27,12 @@ index a194438..f317e5a 100644
  install_headers(libsecret_headers,
    subdir: installed_headers_subdir,
  )
-@@ -258,7 +249,6 @@ foreach _test : test_names
+@@ -258,7 +249,7 @@ foreach _test : test_names
      '@0@.c'.format(_test),
      dependencies: libsecret_dependencies,
      link_with: [
 -      libsecret_static,
++      libsecret,
        mock_service_lib,
      ],
      include_directories: config_h_dir,
