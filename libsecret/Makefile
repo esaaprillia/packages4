@@ -31,6 +31,7 @@ endef
 
 MESON_ARGS += \
 	-Dgtk_doc=false \
+	-Dmanpage=false \
 	-Dintrospection=false \
 	-Dtest_setup=disabled
 
