@@ -1,0 +1,27 @@
+From bb1e772aa60975ae9ba4d23b84e1c4caff8e264d Mon Sep 17 00:00:00 2001
+From: esaaprillia <esaapriliasalsabila@gmail.com>
+Date: Mon, 7 Dec 2026 16:33:15 +0800
+Subject: [PATCH] Update setup.py.in
+
+---
+ python/setup.py.in | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/python/setup.py.in b/python/setup.py.in
+index 5c2bc57cd5..e38b06ee20 100644
+--- a/python/setup.py.in
++++ b/python/setup.py.in
+@@ -76,11 +76,11 @@ if use_compiler_tbb and (tbb_includedirs or tbb_libdirs):
+           % (tbb_includedirs, tbb_libdirs))
+ 
+ _tbb = Extension("tbb._api", ["tbb/api.i"],
+-        include_dirs=([os.path.join(tbb_root, 'include')]
++        include_dirs=([os.path.join(tbb_root)]
+                       + tbb_includedirs.split()
+                      ) if not use_compiler_tbb else [],
+         swig_opts   =['-c++', '-O', '-threads'] + (  # add '-builtin' later
+-              ['-I' + os.path.join(tbb_root, 'include')] if not use_compiler_tbb else []),
++              ['-I' + os.path.join(tbb_root)] if not use_compiler_tbb else []),
+         extra_compile_args=compile_flags + tbb_flag,
+         extra_link_args=tbb_flag,
+         libraries   =([tbb_lib_name] if not use_compiler_tbb else []) +
