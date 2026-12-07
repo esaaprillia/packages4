@@ -19,7 +19,7 @@ PKG_LICENSE_FILES:=LICENSE
 
 CMAKE_BINARY_SUBDIR := build
 
-PKG_BUILD_DEPENDS:=python-pybind11/host flatbuffers/host
+PKG_BUILD_DEPENDS:=nlohmannjson python-pybind11/host flatbuffers/host protobuf/host scons/host
 PYTHON3_PKG_BUILD:=0
 
 include $(INCLUDE_DIR)/package.mk
@@ -36,7 +36,7 @@ define Package/openvino
 	SECTION:=libs
 	CATEGORY:=Libraries
 	TITLE:=OpenVINO™ is an open source toolkit for optimizing and deploying AI inference
-	DEPENDS:=+libstdcpp +onetbb +pugixml +snappy
+	DEPENDS:=+libstdcpp +onetbb +pugixml +snappy +protobuf
 	URL:=https://github.com/openvinotoolkit/openvino
 endef
 
@@ -50,7 +50,8 @@ define Package/python3-openvino
   SUBMENU:=Python
   TITLE:=OpenVINO™ is an open source toolkit for optimizing and deploying AI inference
   URL:=https://github.com/openvinotoolkit/openvino
-  DEPENDS:=+python3-light +python3-numpy +python3-openvino-telemetry +python3-packaging +openvino
+  #DEPENDS:=+python3-light +python3-numpy +python3-openvino-telemetry +python3-packaging +openvino
+  DEPENDS:=+python3-light +python3-openvino-telemetry +python3-packaging +openvino
 endef
 
 define Package/python3-openvino/description
@@ -63,12 +64,16 @@ CMAKE_OPTIONS += \
 	-DENABLE_PYTHON=ON \
 	-DENABLE_SAMPLES=OFF \
 	-DENABLE_SYSTEM_FLATBUFFERS=ON \
-	-DENABLE_SYSTEM_PROTOBUF=OFF \
+	-DENABLE_SYSTEM_PROTOBUF=ON \
 	-DENABLE_SYSTEM_PUGIXML=ON \
 	-DENABLE_SYSTEM_SNAPPY=ON \
 	-DENABLE_SYSTEM_TBB=ON \
 	-DENABLE_TBBBIND_2_5=OFF \
-	-Wno-author
+	-DENABLE_JS=OFF \
+	-DProtobuf_USE_STATIC_LIBS=OFF \
+	-DUSE_PROTOBUF_SHARED_LIBS=ON \
+	-DProtobuf_PROTOC_EXECUTABLE="$(STAGING_DIR_HOSTPKG)/bin/protoc" \
+	-DONNX_CUSTOM_PROTOC_EXECUTABLE="$(STAGING_DIR_HOSTPKG)/bin/protoc"
 
 define Build/InstallDev
 	$(call Build/InstallDev/cmake,$(1))
