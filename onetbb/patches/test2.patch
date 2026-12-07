@@ -1,19 +1,22 @@
-From 53cf7b15a09b0bda6895e76b07d723fafc03555a Mon Sep 17 00:00:00 2001
+From 052297a020e27fbd035262abdc1bd53f598d3123 Mon Sep 17 00:00:00 2001
 From: esaaprillia <esaapriliasalsabila@gmail.com>
-Date: Mon, 7 Dec 2026 05:41:03 +0000
+Date: Mon, 7 Dec 2026 13:44:55 +0800
 Subject: [PATCH] Update setup.py
 
 ---
- python/setup.py | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ python/setup.py | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/python/setup.py b/python/setup.py
-index edf8580ff8..6330e60f29 100644
+index edf8580ff8..894c759536 100644
 --- a/python/setup.py
 +++ b/python/setup.py
-@@ -60,7 +60,7 @@
+@@ -58,9 +58,9 @@
+     tbb_lib_name = 'tbb'
+ 
  _tbb = Extension("tbb._api", ["tbb/api.i"],
-         include_dirs=[os.path.join(tbb_root, 'include')] if not use_compiler_tbb else [],
+-        include_dirs=[os.path.join(tbb_root, 'include')] if not use_compiler_tbb else [],
++        include_dirs=[os.path.join(tbb_root)] if not use_compiler_tbb else [],
          swig_opts   =['-c++', '-O', '-threads'] + (  # add '-builtin' later
 -              ['-I' + os.path.join(tbb_root, 'include')] if not use_compiler_tbb else []),
 +              ['-I' + os.path.join(tbb_root)] if not use_compiler_tbb else []),
