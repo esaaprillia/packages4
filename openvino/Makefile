@@ -28,8 +28,8 @@ include $(TOPDIR)/feeds/python/lang/python/python3-package.mk
 
 define Build/Prepare
 	$(call Build/Prepare/Default)
-	sed -i 's#$$$${Python3_EXECUTABLE}#$(PYTHON3_VARS) $(STAGING_DIR_HOSTPKG)/bin/$(PYTHON3)#g' $(PKG_BUILD_DIR)/src/bindings/python/CMakeLists.txt
-	sed -i 's#/usr/bin/python3#$(PYTHON3_VARS) $(STAGING_DIR_HOSTPKG)/bin/$(PYTHON3)#g' $(PKG_BUILD_DIR)/src/bindings/python/CMakeLists.txt
+	$(SED) 's#$$$${Python3_EXECUTABLE}#CC="$(TARGET_CC)" CCSHARED="$(FPIC)" CXX="$(TARGET_CXX)" LD="$(TARGET_CC)" LDSHARED="-shared" CPPFLAGS="-I$(PYTHON3_INC_DIR)" _PYTHON_HOST_PLATFORM="$(_PYTHON_HOST_PLATFORM)" _PYTHON_SYSCONFIGDATA_NAME="_sysconfigdata_$(ABIFLAGS)_$(MACHDEP)_$(MULTIARCH)" PYTHONPATH="$(PYTHON3PATH)" PYTHONDONTWRITEBYTECODE=1 $$$${Python3_EXECUTABLE}#g' $(PKG_BUILD_DIR)/src/bindings/python/CMakeLists.txt
+	$(SED) 's#/usr/bin/python3#CC="$(TARGET_CC)" CCSHARED="$(FPIC)" CXX="$(TARGET_CXX)" LD="$(TARGET_CC)" LDSHARED="-shared" CPPFLAGS="-I$(PYTHON3_INC_DIR)" _PYTHON_HOST_PLATFORM="$(_PYTHON_HOST_PLATFORM)" _PYTHON_SYSCONFIGDATA_NAME="_sysconfigdata_$(ABIFLAGS)_$(MACHDEP)_$(MULTIARCH)" PYTHONPATH="$(PYTHON3PATH)" PYTHONDONTWRITEBYTECODE=1 $$$${Python3_EXECUTABLE}#g' $(PKG_BUILD_DIR)/src/bindings/python/CMakeLists.txt
 endef
 
 define Package/openvino
