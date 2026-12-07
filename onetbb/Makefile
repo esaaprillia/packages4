@@ -22,6 +22,12 @@ include $(INCLUDE_DIR)/package.mk
 include $(TOPDIR)/feeds/python/lang/python/meson/cmake.mk
 include $(TOPDIR)/feeds/python/lang/python/python3-package.mk
 
+define Build/Prepare
+	$(call Build/Prepare/Default)
+	$(SED) 's#$$$${PY_EXECUTABLE}#CC="$(TARGET_CC)" CCSHARED="$(FPIC)" CXX="$(TARGET_CXX)" LD="$(TARGET_CC)" LDSHARED="-shared" CPPFLAGS="-I$(PYTHON3_INC_DIR)" ${PY_EXECUTABLE}#g' $(PKG_BUILD_DIR)/python/CMakeLists.txt
+	$(SED) 's#$$$${PY_EXECUTABLE}#CC="$(TARGET_CC)" CCSHARED="$(FPIC)" CXX="$(TARGET_CXX)" LD="$(TARGET_CC)" LDSHARED="-shared" CPPFLAGS="-I$(PYTHON3_INC_DIR)" ${PY_EXECUTABLE}#g' $(PKG_BUILD_DIR)/cmake/python/test_launcher.cmake
+endef
+
 define Package/onetbb
 	SECTION:=libs
 	CATEGORY:=Libraries
@@ -52,31 +58,7 @@ CMAKE_OPTIONS += \
 	-DTBB_STRICT=OFF \
 	-DTCM_STRICT=OFF \
 	-DTBB_TEST=OFF \
-	-DTBB_DISABLE_HWLOC_AUTOMATIC_SEARCH=OFF \
-	-DPython="$(STAGING_DIR_HOSTPKG)/bin/$(PYTHON3)" \
-	-DPython_EXECUTABLE="$(STAGING_DIR_HOSTPKG)/bin/$(PYTHON3)" \
-	-DPYTHON="$(STAGING_DIR_HOSTPKG)/bin/$(PYTHON3)" \
-	-DPYTHON_EXECUTABLE="$(STAGING_DIR_HOSTPKG)/bin/$(PYTHON3)" \
-	-DPython_INCLUDE_DIRS="$(PYTHON3_INC_DIR)" \
-	-DPython_LIBRARIES="$(shell $(STAGING_DIR)/host/bin/python$(PYTHON3_VERSION)-config --ldflags) -lpython$(PYTHON3_VERSION)" \
-	-DPYTHON_INCLUDE_DIRS="$(PYTHON3_INC_DIR)" \
-	-DPYTHON_LIBRARY_DIRS="$(PYTHON3_LIB_DIR)" \
-	-DPYTHON_LIBRARIES="$(shell $(STAGING_DIR)/host/bin/python$(PYTHON3_VERSION)-config --ldflags) -lpython$(PYTHON3_VERSION)" \
-	-DPYTHON_CPPFLAGS="$(shell $(STAGING_DIR)/host/bin/python$(PYTHON3_VERSION)-config --includes)" \
-	-DPYTHON_LIBS="$(shell $(STAGING_DIR)/host/bin/python$(PYTHON3_VERSION)-config --libs) -lpython$(PYTHON3_VERSION)" \
-	-DPython_SITELIB="$(PYTHON3_PKG_DIR)" \
-	-DPython3="$(STAGING_DIR_HOSTPKG)/bin/$(PYTHON3)" \
-	-DPython3_EXECUTABLE="$(STAGING_DIR_HOSTPKG)/bin/$(PYTHON3)" \
-	-DPYTHON3="$(STAGING_DIR_HOSTPKG)/bin/$(PYTHON3)" \
-	-DPYTHON3_EXECUTABLE="$(STAGING_DIR_HOSTPKG)/bin/$(PYTHON3)" \
-	-DPython3_INCLUDE_DIRS="$(PYTHON3_INC_DIR)" \
-	-DPython3_LIBRARIES="$(shell $(STAGING_DIR)/host/bin/python$(PYTHON3_VERSION)-config --ldflags) -lpython$(PYTHON3_VERSION)" \
-	-DPYTHON3_INCLUDE_DIRS="$(PYTHON3_INC_DIR)" \
-	-DPYTHON3_LIBRARY_DIRS="$(PYTHON3_LIB_DIR)" \
-	-DPYTHON3_LIBRARIES="$(shell $(STAGING_DIR)/host/bin/python$(PYTHON3_VERSION)-config --ldflags) -lpython$(PYTHON3_VERSION)" \
-	-DPYTHON3_CPPFLAGS="$(shell $(STAGING_DIR)/host/bin/python$(PYTHON3_VERSION)-config --includes)" \
-	-DPYTHON3_LIBS="$(shell $(STAGING_DIR)/host/bin/python$(PYTHON3_VERSION)-config --libs) -lpython$(PYTHON3_VERSION)" \
-	-DPython3_SITELIB="$(PYTHON3_PKG_DIR)"
+	-DTBB_DISABLE_HWLOC_AUTOMATIC_SEARCH=OFF
 
 define Build/InstallDev
 	$(call Build/InstallDev/cmake,$(1))
