@@ -24,8 +24,8 @@ include $(TOPDIR)/feeds/python/lang/python/python3-package.mk
 
 define Build/Prepare
 	$(call Build/Prepare/Default)
-	$(SED) 's#$$$${PY_EXECUTABLE}#CC="$(TARGET_CC)" CCSHARED="$(FPIC)" CXX="$(TARGET_CXX)" LD="$(TARGET_CC)" LDSHARED="-shared" CPPFLAGS="-I$(PYTHON3_INC_DIR)" ${PY_EXECUTABLE}#g' $(PKG_BUILD_DIR)/python/CMakeLists.txt
-	$(SED) 's#$$$${PY_EXECUTABLE}#CC="$(TARGET_CC)" CCSHARED="$(FPIC)" CXX="$(TARGET_CXX)" LD="$(TARGET_CC)" LDSHARED="-shared" CPPFLAGS="-I$(PYTHON3_INC_DIR)" ${PY_EXECUTABLE}#g' $(PKG_BUILD_DIR)/cmake/python/test_launcher.cmake
+	$(SED) 's#$$$${PY_EXECUTABLE}#CC="$(TARGET_CC)" CCSHARED="$(FPIC)" CXX="$(TARGET_CXX)" LD="$(TARGET_CC)" LDSHARED="-shared" CPPFLAGS="-I$(PYTHON3_INC_DIR)" $$$${PY_EXECUTABLE}#g' $(PKG_BUILD_DIR)/python/CMakeLists.txt
+	$(SED) 's#$$$${PY_EXECUTABLE}#CC="$(TARGET_CC)" CCSHARED="$(FPIC)" CXX="$(TARGET_CXX)" LD="$(TARGET_CC)" LDSHARED="-shared" CPPFLAGS="-I$(PYTHON3_INC_DIR)" $$$${PY_EXECUTABLE}#g' $(PKG_BUILD_DIR)/cmake/python/test_launcher.cmake
 endef
 
 define Package/onetbb
