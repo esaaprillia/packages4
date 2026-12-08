@@ -6,8 +6,8 @@ PKG_RELEASE:=1
 
 PKG_SOURCE_PROTO:=git
 PKG_SOURCE_URL:=https://github.com/pytorch/cpuinfo.git
-PKG_SOURCE_DATE:=2026-07-31
-PKG_SOURCE_VERSION:=66ee79c038d70dad9f08705b2c9b3e58f6d8f512
+PKG_SOURCE_DATE:=2026-12-04
+PKG_SOURCE_VERSION:=0d9e8c783663a96e299a6d9ee5ae5bb5ed96e07a
 PKG_MIRROR_HASH:=skip
 
 PKG_MAINTAINER:=Esa Aprilia Salsabila <esaapriliasalsabila@gmail.com>
