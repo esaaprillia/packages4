@@ -1,7 +1,7 @@
 include $(TOPDIR)/rules.mk
 
 PKG_NAME:=onnxruntime
-PKG_VERSION:=1.31.1
+PKG_VERSION:=1.32.0
 PKG_RELEASE:=1
 
 PKG_SOURCE:=$(PKG_NAME)-$(PKG_VERSION).tar.gz
@@ -26,7 +26,7 @@ define Package/onnxruntime
 	SECTION:=libs
 	CATEGORY:=Libraries
 	TITLE:=ONNX Runtime is a cross-platform inference and training machine-learning accelerator.
-	DEPENDS:=+libstdcpp +abseil-cpp +protobuf +re2 +zlib $(ICONV_DEPENDS)
+	DEPENDS:=+libstdcpp +abseil-cpp +cpuinfo +protobuf +re2 +zlib $(ICONV_DEPENDS)
 	URL:=https://onnxruntime.ai/
 endef
 
