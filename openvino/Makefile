@@ -58,7 +58,7 @@ define Package/python3-openvino/description
 	It is a preview Python* module which unlocks opportunities for additional performance in multi-threaded and multiprocess Python programs by enabling threading composability between two or more thread-enabled libraries like Numpy, Scipy, Sklearn, Dask, Joblib, and etc.
 endef
 
-export Python3_INCLUDE_DIRS=$(HOST_PYTHON3_INC_DIR)
+export CMAKE_FIND_ROOT_PATH="$(CMAKE_FIND_ROOT_PATH);$(CMAKE_HOST_FIND_ROOT_PATH)"
 
 CMAKE_OPTIONS += \
 	-DBUILD_TESTING=OFF \
@@ -74,7 +74,6 @@ CMAKE_OPTIONS += \
 	-DENABLE_JS=OFF \
 	-DProtobuf_USE_STATIC_LIBS=OFF \
 	-DUSE_PROTOBUF_SHARED_LIBS=ON \
-	-DPython3_INCLUDE_DIRS="$(HOST_PYTHON3_INC_DIR)" \
 	-DProtobuf_PROTOC_EXECUTABLE="$(STAGING_DIR_HOSTPKG)/bin/protoc" \
 	-DONNX_CUSTOM_PROTOC_EXECUTABLE="$(STAGING_DIR_HOSTPKG)/bin/protoc" \
 	-DCMAKE_FIND_ROOT_PATH="$(CMAKE_FIND_ROOT_PATH);$(CMAKE_HOST_FIND_ROOT_PATH)"
