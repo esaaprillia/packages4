@@ -19,22 +19,12 @@ PKG_LICENSE_FILES:=LICENSE
 
 CMAKE_BINARY_SUBDIR := build
 
-#PKG_BUILD_DEPENDS:=nlohmannjson python-pybind11/host flatbuffers/host protobuf/host scons/host python-patchelf/host
-#PYTHON3_PKG_BUILD:=0
-PKG_BUILD_DEPENDS:=nlohmannjson flatbuffers/host protobuf/host scons/host
+PKG_BUILD_DEPENDS:=nlohmannjson python-pybind11/host flatbuffers/host protobuf/host scons/host python-patchelf/host
 PYTHON3_PKG_BUILD:=0
 
 include $(INCLUDE_DIR)/package.mk
 include $(INCLUDE_DIR)/cmake.mk
-#######include $(TOPDIR)/feeds/python/lang/python/meson/cmake.mk
 include $(TOPDIR)/feeds/python/lang/python/python3-package.mk
-
-#define Build/Prepare
-#	$(call Build/Prepare/Default)
-#	$(SED) 's#$$$${SCONS}#STAGING_DIR="$(STAGING_DIR)" PATH="$(TARGET_PATH)" CC="$(TOOLCHAIN_DIR)/bin/$(TARGET_CC)" CXX="$(TOOLCHAIN_DIR)/bin/$(TARGET_CXX)" AR="$(TOOLCHAIN_DIR)/bin/$(TARGET_AR)" RANLIB="$(TOOLCHAIN_DIR)/bin/$(TARGET_RANLIB)" $$$${SCONS}#g' $(PKG_BUILD_DIR)/src/plugins/intel_cpu/thirdparty/ACLConfig.cmake
-#	$(SED) 's#$$$${Python3_EXECUTABLE}#CC="$(TARGET_CC)" CCSHARED="$(FPIC)" CXX="$(TARGET_CXX)" LD="$(TARGET_CC)" LDSHARED="-shared" CPPFLAGS="-I$(PYTHON3_INC_DIR)" _PYTHON_HOST_PLATFORM="$(_PYTHON_HOST_PLATFORM)" _PYTHON_SYSCONFIGDATA_NAME="_sysconfigdata_$(ABIFLAGS)_$(MACHDEP)_$(MULTIARCH)" PYTHONPATH="$(PYTHON3PATH)" PYTHONDONTWRITEBYTECODE=1 $$$${Python3_EXECUTABLE}#g' $(PKG_BUILD_DIR)/src/bindings/python/CMakeLists.txt
-#	$(SED) 's#/usr/bin/python3#CC="$(TARGET_CC)" CCSHARED="$(FPIC)" CXX="$(TARGET_CXX)" LD="$(TARGET_CC)" LDSHARED="-shared" CPPFLAGS="-I$(PYTHON3_INC_DIR)" _PYTHON_HOST_PLATFORM="$(_PYTHON_HOST_PLATFORM)" _PYTHON_SYSCONFIGDATA_NAME="_sysconfigdata_$(ABIFLAGS)_$(MACHDEP)_$(MULTIARCH)" PYTHONPATH="$(PYTHON3PATH)" PYTHONDONTWRITEBYTECODE=1 $$$${Python3_EXECUTABLE}#g' $(PKG_BUILD_DIR)/src/bindings/python/CMakeLists.txt
-#endef
 
 define Build/Prepare
 	$(call Build/Prepare/Default)
@@ -60,16 +50,14 @@ define Package/python3-openvino
   SUBMENU:=Python
   TITLE:=OpenVINO™ is an open source toolkit for optimizing and deploying AI inference
   URL:=https://github.com/openvinotoolkit/openvino
-  #DEPENDS:=+python3-light +python3-numpy +python3-openvino-telemetry +python3-packaging +openvino
-  #DEPENDS:=+python3-light +python3-openvino-telemetry +python3-packaging +openvino
+  DEPENDS:=+python3-light +python3-numpy +python3-openvino-telemetry +python3-packaging +openvino
 endef
 
 define Package/python3-openvino/description
 	It is a preview Python* module which unlocks opportunities for additional performance in multi-threaded and multiprocess Python programs by enabling threading composability between two or more thread-enabled libraries like Numpy, Scipy, Sklearn, Dask, Joblib, and etc.
 endef
 
-export AR="$(TARGET_AR)"
-export RANLIB="$(TARGET_RANLIB)"
+PYTHON3_PKG_SETUP_VARS += OPENVINO_BINARY_DIR=$(CMAKE_BINARY_DIR)
 
 CMAKE_OPTIONS += \
 	-DBUILD_TESTING=OFF \
@@ -86,8 +74,14 @@ CMAKE_OPTIONS += \
 	-DProtobuf_USE_STATIC_LIBS=OFF \
 	-DUSE_PROTOBUF_SHARED_LIBS=ON \
 	-DProtobuf_PROTOC_EXECUTABLE="$(STAGING_DIR_HOSTPKG)/bin/protoc" \
-	-DONNX_CUSTOM_PROTOC_EXECUTABLE="$(STAGING_DIR_HOSTPKG)/bin/protoc" \
-	-DCMAKE_FIND_ROOT_PATH="$(CMAKE_FIND_ROOT_PATH);$(CMAKE_HOST_FIND_ROOT_PATH)"
+	-DONNX_CUSTOM_PROTOC_EXECUTABLE="$(STAGING_DIR_HOSTPKG)/bin/protoc"
+
+define Build/Compile
+	$(call Build/Compile/Default)
+	$(call Build/Install/Default)
+	$(call Py3Build/Compile)
+	$(call Py3Build/Install)
+endef
 
 define Build/InstallDev
 	$(call Build/InstallDev/cmake,$(1))
