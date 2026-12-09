@@ -23,7 +23,7 @@ PKG_BUILD_DEPENDS:=nlohmannjson python-pybind11/host flatbuffers/host protobuf/h
 PYTHON3_PKG_BUILD:=0
 
 include $(INCLUDE_DIR)/package.mk
-include $(INCLUDE_DIR)/cmake.mk
+include $(TOPDIR)/feeds/python/lang/python/meson/cmake.mk
 include $(TOPDIR)/feeds/python/lang/python/python3-package.mk
 
 define Build/Prepare
@@ -50,19 +50,18 @@ define Package/python3-openvino
   SUBMENU:=Python
   TITLE:=OpenVINO™ is an open source toolkit for optimizing and deploying AI inference
   URL:=https://github.com/openvinotoolkit/openvino
-  DEPENDS:=+python3-light +python3-numpy +python3-openvino-telemetry +python3-packaging +openvino
+  #DEPENDS:=+python3-light +python3-numpy +python3-openvino-telemetry +python3-packaging +openvino
+  DEPENDS:=+python3-light
 endef
 
 define Package/python3-openvino/description
 	It is a preview Python* module which unlocks opportunities for additional performance in multi-threaded and multiprocess Python programs by enabling threading composability between two or more thread-enabled libraries like Numpy, Scipy, Sklearn, Dask, Joblib, and etc.
 endef
 
-PYTHON3_PKG_SETUP_VARS += OPENVINO_BINARY_DIR=$(CMAKE_BINARY_DIR)
-
 CMAKE_OPTIONS += \
 	-DBUILD_TESTING=OFF \
 	-DENABLE_PLUGINS_XML=ON \
-	-DENABLE_PYTHON=OFF \
+	-DENABLE_PYTHON=ON \
 	-DENABLE_SAMPLES=OFF \
 	-DENABLE_SYSTEM_FLATBUFFERS=ON \
 	-DENABLE_SYSTEM_PROTOBUF=ON \
@@ -74,14 +73,9 @@ CMAKE_OPTIONS += \
 	-DProtobuf_USE_STATIC_LIBS=OFF \
 	-DUSE_PROTOBUF_SHARED_LIBS=ON \
 	-DProtobuf_PROTOC_EXECUTABLE="$(STAGING_DIR_HOSTPKG)/bin/protoc" \
-	-DONNX_CUSTOM_PROTOC_EXECUTABLE="$(STAGING_DIR_HOSTPKG)/bin/protoc"
-
-define Build/Compile
-	$(call Build/Compile/Default)
-	$(call Build/Install/Default)
-	$(call Py3Build/Compile)
-	$(call Py3Build/Install)
-endef
+	-DONNX_CUSTOM_PROTOC_EXECUTABLE="$(STAGING_DIR_HOSTPKG)/bin/protoc" \
+	-DCMAKE_FIND_ROOT_PATH_MODE_INCLUDE=BOTH \
+	-DCMAKE_FIND_ROOT_PATH_MODE_LIBRARY=BOTH
 
 define Build/InstallDev
 	$(call Build/InstallDev/cmake,$(1))
