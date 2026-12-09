@@ -19,7 +19,7 @@ PKG_LICENSE_FILES:=LICENSE
 
 CMAKE_BINARY_SUBDIR := build
 
-PKG_BUILD_DEPENDS:=nlohmannjson python-pybind11/host flatbuffers/host protobuf/host scons/host
+PKG_BUILD_DEPENDS:=nlohmannjson python-pybind11/host flatbuffers/host protobuf/host scons/host python-patchelf/host
 PYTHON3_PKG_BUILD:=0
 
 include $(INCLUDE_DIR)/package.mk
