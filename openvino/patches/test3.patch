@@ -1,22 +1,31 @@
-From 038891865b940370639a238302ea5a21188ae3ef Mon Sep 17 00:00:00 2001
+From 54e9228f007f7546c43154dcbb25ef07345689c1 Mon Sep 17 00:00:00 2001
 From: esaaprillia <esaapriliasalsabila@gmail.com>
-Date: Thu, 10 Dec 2026 08:26:49 +0800
+Date: Thu, 10 Dec 2026 15:13:45 +0800
 Subject: [PATCH] Update python_helpers.cmake
 
 ---
- cmake/developer_package/cross_compile/python_helpers.cmake | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ cmake/developer_package/cross_compile/python_helpers.cmake | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/cmake/developer_package/cross_compile/python_helpers.cmake b/cmake/developer_package/cross_compile/python_helpers.cmake
-index 20cfbfee80d4..a5f4a3ef6b39 100644
+index 20cfbfee80d4..9aa6f8f5c8ae 100644
 --- a/cmake/developer_package/cross_compile/python_helpers.cmake
 +++ b/cmake/developer_package/cross_compile/python_helpers.cmake
-@@ -76,7 +76,7 @@ macro(ov_find_python3 find_package_mode)
-         ov_cross_compile_define_debian_arch()
+@@ -13,7 +13,7 @@ function(ov_detect_python_module_extension)
+         return()
      endif()
  
--    find_package(Python3 ${find_package_mode} COMPONENTS Interpreter ${python3_development_component})
-+    find_package(Python3 COMPONENTS Interpreter ${python3_development_component})
- 
-     if(NOT ENABLE_GIL_PYTHON_API)
-         if(Python3_VERSION VERSION_LESS "3.13")
+-    if(NOT CMAKE_CROSSCOMPILING)
++    if(CMAKE_CROSSCOMPILING)
+         # in case of native compilation FindPython3.cmake properly detects PYTHON_MODULE_EXTENSION
+         return()
+     endif()
+@@ -21,7 +21,7 @@ function(ov_detect_python_module_extension)
+     if(RISCV64)
+         set(python3_config riscv64-linux-gnu-python3-config)
+     elseif(AARCH64)
+-        set(python3_config aarch64-linux-gnu-python3-config)
++        set(python3_config python3.14-config)
+     elseif(X86_64)
+         set(python3_config x86_64-linux-gnu-python3-config)
+     else()
