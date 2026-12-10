@@ -61,7 +61,7 @@ define Package/python3-openvino/description
 	It is a preview Python* module which unlocks opportunities for additional performance in multi-threaded and multiprocess Python programs by enabling threading composability between two or more thread-enabled libraries like Numpy, Scipy, Sklearn, Dask, Joblib, and etc.
 endef
 
-PYTHON3_PKG_SETUP_VARS += OPENVINO_BINARY_DIR="$(CMAKE_BINARY_DIR)" PYTHON_EXTENSIONS_ONLY="1" SKIP_RPATH="1" TBB_LIBS_DIR="$(STAGING_DIR)/usr" PUGIXML_LIBS_DIR="$(STAGING_DIR)/usr"
+PYTHON3_PKG_SETUP_VARS += OPENVINO_BINARY_DIR="$(CMAKE_BINARY_DIR)" WHEEL_VERSION="$(PKG_VERSION)" PYTHON_EXTENSIONS_ONLY="1" SKIP_RPATH="1" TBB_LIBS_DIR="$(STAGING_DIR)/usr" PUGIXML_LIBS_DIR="$(STAGING_DIR)/usr"
 
 CMAKE_OPTIONS += \
 	-DBUILD_TESTING=OFF \
