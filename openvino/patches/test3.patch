@@ -1,31 +1,24 @@
-From 54e9228f007f7546c43154dcbb25ef07345689c1 Mon Sep 17 00:00:00 2001
+From 6ab67e9a419b3e26b224cda392ba5454b14ff92e Mon Sep 17 00:00:00 2001
 From: esaaprillia <esaapriliasalsabila@gmail.com>
-Date: Thu, 10 Dec 2026 15:13:45 +0800
-Subject: [PATCH] Update python_helpers.cmake
+Date: Thu, 10 Dec 2026 17:42:55 +0800
+Subject: [PATCH] Update setup.py
 
 ---
- cmake/developer_package/cross_compile/python_helpers.cmake | 4 ++--
+ setup.py | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/cmake/developer_package/cross_compile/python_helpers.cmake b/cmake/developer_package/cross_compile/python_helpers.cmake
-index 20cfbfee80d4..9aa6f8f5c8ae 100644
---- a/cmake/developer_package/cross_compile/python_helpers.cmake
-+++ b/cmake/developer_package/cross_compile/python_helpers.cmake
-@@ -13,7 +13,7 @@ function(ov_detect_python_module_extension)
-         return()
-     endif()
- 
--    if(NOT CMAKE_CROSSCOMPILING)
-+    if(CMAKE_CROSSCOMPILING)
-         # in case of native compilation FindPython3.cmake properly detects PYTHON_MODULE_EXTENSION
-         return()
-     endif()
-@@ -21,7 +21,7 @@ function(ov_detect_python_module_extension)
-     if(RISCV64)
-         set(python3_config riscv64-linux-gnu-python3-config)
-     elseif(AARCH64)
--        set(python3_config aarch64-linux-gnu-python3-config)
-+        set(python3_config python3.14-config)
-     elseif(X86_64)
-         set(python3_config x86_64-linux-gnu-python3-config)
-     else()
+diff --git a/setup.py b/setup.py
+index df7b22982e4..56b22398714 100644
+--- a/setup.py
++++ b/setup.py
+@@ -48,8 +48,8 @@
+ WORKING_DIR = Path.cwd()
+ BUILD_BASE = f"build_{PYTHON_VERSION}"
+ OPENVINO_SOURCE_DIR = os.getenv("OPENVINO_SOURCE_DIR", SCRIPT_DIR)
+-OPENVINO_BINARY_DIR = os.getenv("OPENVINO_BINARY_DIR", f'{OPENVINO_SOURCE_DIR}/build_wheel')
+-OPENVINO_PYTHON_BINARY_DIR = os.getenv("OPENVINO_PYTHON_BINARY_DIR", "python_build")
++OPENVINO_BINARY_DIR = os.getenv("OPENVINO_BINARY_DIR", f'{OPENVINO_SOURCE_DIR}/build')
++OPENVINO_PYTHON_BINARY_DIR = os.getenv("OPENVINO_PYTHON_BINARY_DIR", "build")
+ CONFIG = os.getenv("BUILD_TYPE", "Release")
+ OV_RUNTIME_LIBS_DIR = os.getenv("OV_RUNTIME_LIBS_DIR", f"runtime/{LIBS_DIR}/{ARCH}")
+ TBB_LIBS_DIR = os.getenv("TBB_LIBS_DIR", f"runtime/3rdparty/tbb/{LIBS_DIR}")
