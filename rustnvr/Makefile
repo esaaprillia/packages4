@@ -1,7 +1,7 @@
 include $(TOPDIR)/rules.mk
 
 PKG_NAME:=rustnvr
-PKG_VERSION:=2026.11.11
+PKG_VERSION:=2026.12.01
 PKG_RELEASE:=1
 
 PKG_SOURCE:=RustNVR-$(PKG_VERSION).tar.gz
