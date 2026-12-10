@@ -58,7 +58,7 @@ define Package/rustnvr/install
 	$(INSTALL_DIR) $(1)/etc/init.d
 	$(INSTALL_BIN) ./files/rustnvr.init $(1)/etc/init.d/rustnvr
 	$(INSTALL_DIR) $(1)/var/lib/rustnvr/web
-	$(CP) $(PKG_BUILD_DIR)/web/dist/* $(1)/var/lib/rustnvr/web/
+	$(CP) $(PKG_BUILD_DIR)/web/dist $(1)/var/lib/rustnvr/web/
 endef
 
 $(eval $(call BuildPackage,rustnvr))
