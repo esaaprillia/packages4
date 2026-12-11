@@ -23,7 +23,7 @@ PKG_BUILD_DEPENDS:=nlohmannjson python-pybind11/host flatbuffers/host protobuf/h
 PYTHON3_PKG_BUILD:=0
 
 include $(INCLUDE_DIR)/package.mk
-include $(INCLUDE_DIR)/cmake.mk
+include $(TOPDIR)/feeds/python/lang/python/meson/cmake.mk
 include $(TOPDIR)/feeds/python/lang/python/python3-package.mk
 
 define Build/Prepare
