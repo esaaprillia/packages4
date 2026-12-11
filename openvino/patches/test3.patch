@@ -1,3 +1,46 @@
+From 07b30f3de3f689e6e7b98afdfa67e7d266512462 Mon Sep 17 00:00:00 2001
+From: esaaprillia <esaapriliasalsabila@gmail.com>
+Date: Fri, 11 Dec 2026 19:41:14 +0800
+Subject: [PATCH] Update find_commands.cmake
+
+---
+ .../cross_compile/find_commands.cmake         | 22 -------------------
+ 1 file changed, 22 deletions(-)
+
+diff --git a/cmake/developer_package/cross_compile/find_commands.cmake b/cmake/developer_package/cross_compile/find_commands.cmake
+index 029fbcbbc856..9a4cb54364fe 100644
+--- a/cmake/developer_package/cross_compile/find_commands.cmake
++++ b/cmake/developer_package/cross_compile/find_commands.cmake
+@@ -5,28 +5,6 @@
+ # The two functions below are used to allow cmake find search for host system
+ # locations during find_package
+ 
+-macro(ov_cross_compile_define_debian_arch)
+-    if(CMAKE_HOST_LINUX AND CMAKE_CROSSCOMPILING)
+-        set(_old_CMAKE_LIBRARY_ARCHITECTURE ${CMAKE_LIBRARY_ARCHITECTURE})
+-        # without this WA cmake does not search in <triplet> subfolder
+-        # see https://cmake.org/cmake/help/latest/command/find_package.html#config-mode-search-procedure
+-        if(HOST_X86_64)
+-            set(CMAKE_LIBRARY_ARCHITECTURE "x86_64-linux-gnu")
+-        elseif(HOST_AARCH64)
+-            set(CMAKE_LIBRARY_ARCHITECTURE "aarch64-linux-gnu")
+-        elseif(HOST_RISCV64)
+-            set(CMAKE_LIBRARY_ARCHITECTURE "riscv64-linux-gnu")
+-        endif()
+-    endif()
+-endmacro()
+-
+-macro(ov_cross_compile_define_debian_arch_reset)
+-    if(CMAKE_HOST_LINUX AND CMAKE_CROSSCOMPILING)
+-        set(CMAKE_LIBRARY_ARCHITECTURE ${_old_CMAKE_LIBRARY_ARCHITECTURE})
+-        unset(_old_CMAKE_LIBRARY_ARCHITECTURE)
+-    endif()
+-endmacro()
+-
+ # Search packages for the host system instead of packages for the target system
+ # in case of cross compilation these macros should be defined by the toolchain file
+ 
+
 From c629b188aab2f0655c5f989389a86bfbb8a3403d Mon Sep 17 00:00:00 2001
 From: esaaprillia <esaapriliasalsabila@gmail.com>
 Date: Fri, 11 Dec 2026 17:43:51 +0800
