@@ -23,7 +23,7 @@ define Package/level-zero
 	SECTION:=libs
 	CATEGORY:=Libraries
 	TITLE:=oneAPI Level Zero
-	DEPENDS:=+spdlog
+	DEPENDS:=+libstdcpp
 	URL:=https://github.com/oneapi-src/level-zero/
 endef
 
