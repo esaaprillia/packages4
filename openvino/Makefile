@@ -61,6 +61,8 @@ define Package/python3-openvino/description
 	It is a preview Python* module which unlocks opportunities for additional performance in multi-threaded and multiprocess Python programs by enabling threading composability between two or more thread-enabled libraries like Numpy, Scipy, Sklearn, Dask, Joblib, and etc.
 endef
 
+export CMAKE_POLICY_DEFAULT_CMP0190=OLD
+
 CMAKE_OPTIONS += \
 	-DBUILD_TESTING=OFF \
 	-DENABLE_TESTS=OFF \
