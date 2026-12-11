@@ -8,7 +8,7 @@
 include $(TOPDIR)/rules.mk
 
 PKG_NAME:=python-idna
-PKG_VERSION:=3.20
+PKG_VERSION:=3.22
 PKG_RELEASE:=1
 
 PYPI_NAME:=idna
