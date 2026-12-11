@@ -116,6 +116,7 @@ define Build/Configure/Default
 		PYTHON3_CPPFLAGS="$(shell $(STAGING_DIR)/host/bin/python$(PYTHON3_VERSION)-config --includes)" \
 		PYTHON3_LIBS="$(shell $(STAGING_DIR)/host/bin/python$(PYTHON3_VERSION)-config --libs) -lpython$(PYTHON3_VERSION)" \
 		Python3_SITELIB="$(PYTHON3_PKG_DIR)" \
+		PYTHON_MODULE_EXTENSION="$(shell $(STAGING_DIR)/host/bin/python$(PYTHON3_VERSION)-config --extension-suffix)" \
 		$(PYTHON3_VARS) \
 		cmake \
 			--no-warn-unused-cli \
@@ -176,6 +177,7 @@ define Build/Configure/Default
 			-DPYTHON3_CPPFLAGS="$(shell $(STAGING_DIR)/host/bin/python$(PYTHON3_VERSION)-config --includes)" \
 			-DPYTHON3_LIBS="$(shell $(STAGING_DIR)/host/bin/python$(PYTHON3_VERSION)-config --libs) -lpython$(PYTHON3_VERSION)" \
 			-DPython3_SITELIB="$(PYTHON3_PKG_DIR)" \
+			-DPYTHON_MODULE_EXTENSION="$(shell $(STAGING_DIR)/host/bin/python$(PYTHON3_VERSION)-config --extension-suffix)" \
 			-DCMAKE_POSITION_INDEPENDENT_CODE=ON \
 			$(CMAKE_OPTIONS) \
 		$(CMAKE_SOURCE_DIR) \
