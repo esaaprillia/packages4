@@ -28,8 +28,8 @@ include $(TOPDIR)/feeds/python/lang/python/python3-package.mk
 
 define Build/Prepare
 	$(call Build/Prepare/Default)
-	#$(LN) $(TOOLCHAIN_DIR)/bin/$(TARGET_AR) $(TOOLCHAIN_DIR)/bin/aarch64-linux-gnu-ar
-	#$(LN) $(TOOLCHAIN_DIR)/bin/$(TARGET_RANLIB) $(TOOLCHAIN_DIR)/bin/aarch64-linux-gnu-ranlib
+	$(LN) $(TOOLCHAIN_DIR)/bin/$(TARGET_AR) $(TOOLCHAIN_DIR)/bin/aarch64-linux-gnu-ar
+	$(LN) $(TOOLCHAIN_DIR)/bin/$(TARGET_RANLIB) $(TOOLCHAIN_DIR)/bin/aarch64-linux-gnu-ranlib
 	$(SED) 's#$$$${Python3_EXECUTABLE}#CC="$(TARGET_CC)" CCSHARED="$(FPIC)" CXX="$(TARGET_CXX)" LD="$(TARGET_CC)" LDSHARED="-shared" CPPFLAGS="-I$(PYTHON3_INC_DIR)" _PYTHON_HOST_PLATFORM="$(_PYTHON_HOST_PLATFORM)" _PYTHON_SYSCONFIGDATA_NAME="_sysconfigdata_$(ABIFLAGS)_$(MACHDEP)_$(MULTIARCH)" PYTHONPATH="$(PYTHON3PATH)" PYTHONDONTWRITEBYTECODE=1 $$$${Python3_EXECUTABLE}#g' $(PKG_BUILD_DIR)/src/bindings/python/CMakeLists.txt
 	$(SED) 's#$$$${Python3_EXECUTABLE}#CC="$(TARGET_CC)" CCSHARED="$(FPIC)" CXX="$(TARGET_CXX)" LD="$(TARGET_CC)" LDSHARED="-shared" CPPFLAGS="-I$(PYTHON3_INC_DIR)" _PYTHON_HOST_PLATFORM="$(_PYTHON_HOST_PLATFORM)" _PYTHON_SYSCONFIGDATA_NAME="_sysconfigdata_$(ABIFLAGS)_$(MACHDEP)_$(MULTIARCH)" PYTHONPATH="$(PYTHON3PATH)" PYTHONDONTWRITEBYTECODE=1 $$$${Python3_EXECUTABLE}#g' $(PKG_BUILD_DIR)/src/bindings/python/wheel/CMakeLists.txt
 	$(SED) 's#/usr/bin/python3#$$$${Python3_EXECUTABLE}#g' $(PKG_BUILD_DIR)/src/bindings/python/CMakeLists.txt
