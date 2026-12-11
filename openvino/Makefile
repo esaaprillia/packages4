@@ -88,7 +88,13 @@ endef
 define Package/openvino/install
 	$(INSTALL_DIR) $(1)/usr/lib
 	$(CP) $(PKG_INSTALL_DIR)/usr/lib/*.so* $(1)/usr/lib/
-	$(CP) $(PKG_INSTALL_DIR)/usr/lib/openvino $(1)/usr/lib/
+	$(CP) $(PKG_BUILD_DIR)/bin/$(ARCH)/Release/libopenvino_jax_frontend.so* $(1)/usr/lib/
+	$(CP) $(PKG_BUILD_DIR)/bin/$(ARCH)/Release/libopenvino_template_extension.so* $(1)/usr/lib/
+	$(INSTALL_DIR) $(1)/usr/lib/openvino
+	$(CP) $(PKG_INSTALL_DIR)/usr/lib/openvino/* $(1)/usr/lib/openvino/
+	$(CP) $(PKG_BUILD_DIR)/bin/$(ARCH)/Release/libopenvino_template_plugin.so* $(1)/usr/lib/openvino/
+	$(RM) $(PKG_INSTALL_DIR)$(PYTHON3_PKG_DIR)/requirements.txt
+	$(RM) $(PKG_INSTALL_DIR)$(PYTHON3_PKG_DIR)/openvino/preprocess/torchvision/requirements.txt
 endef
 
 $(eval $(call BuildPackage,openvino))
