@@ -19,7 +19,7 @@ PKG_LICENSE_FILES:=LICENSE
 
 CMAKE_BINARY_SUBDIR := build
 
-PKG_BUILD_DEPENDS:=nlohmannjson python-pybind11/host flatbuffers/host protobuf/host scons/host python-patchelf/host
+PKG_BUILD_DEPENDS:=level-zero nlohmannjson python-pybind11/host flatbuffers/host protobuf/host scons/host python-patchelf/host
 PYTHON3_PKG_BUILD:=0
 
 include $(INCLUDE_DIR)/package.mk
@@ -73,6 +73,7 @@ CMAKE_OPTIONS += \
 	-DENABLE_SYSTEM_SNAPPY=ON \
 	-DENABLE_SYSTEM_TBB=ON \
 	-DENABLE_TBBBIND_2_5=OFF \
+	-DENABLE_SYSTEM_LEVEL_ZERO=ON \
 	-DProtobuf_USE_STATIC_LIBS=OFF \
 	-DUSE_PROTOBUF_SHARED_LIBS=ON \
 	-DProtobuf_PROTOC_EXECUTABLE="$(STAGING_DIR_HOSTPKG)/bin/protoc" \
