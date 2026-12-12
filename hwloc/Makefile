@@ -57,7 +57,7 @@ $(call Package/hwloc/Default)
   SECTION:=libs
   CATEGORY:=Libraries
   TITLE+= libraries
-  DEPENDS+=+libpciaccess
+  DEPENDS+=+libpciaccess +level-zero
 endef
 
 define Package/libhwloc/description
