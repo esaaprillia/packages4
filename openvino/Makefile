@@ -54,8 +54,7 @@ define Package/python3-openvino
   SUBMENU:=Python
   TITLE:=OpenVINO™ is an open source toolkit for optimizing and deploying AI inference
   URL:=https://github.com/openvinotoolkit/openvino
-  #DEPENDS:=+python3-light +python3-numpy +python3-openvino-telemetry +python3-packaging +openvino
-  DEPENDS:=+python3-light +openvino
+  DEPENDS:=+python3-light +python3-numpy +python3-openvino-telemetry +python3-packaging +openvino
 endef
 
 define Package/python3-openvino/description
