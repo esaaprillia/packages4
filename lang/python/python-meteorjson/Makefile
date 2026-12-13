@@ -7,7 +7,7 @@ PKG_RELEASE:=1
 PYPI_NAME:=meteorjson
 PKG_HASH:=skip
 
-PKG_MAINTAINER:=PKG_MAINTAINER:=Esa Aprilia Salsabila <esaapriliasalsabila@gmail.com>
+PKG_MAINTAINER:=Esa Aprilia Salsabila <esaapriliasalsabila@gmail.com>
 PKG_LICENSE:=Apache-2.0 MIT MPL-2.0
 PKG_LICENSE_FILES:=LICENSE-APACHE LICENSE-MIT LICENSE-MPL-2.0
 
