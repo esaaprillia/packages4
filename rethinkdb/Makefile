@@ -22,7 +22,7 @@ define Package/rethinkdb
 	SECTION:=libs
 	CATEGORY:=Libraries
 	TITLE:=The open-source database for the realtime web.
-	DEPENDS:=+libcurl +libopenssl +zlib
+	DEPENDS:=+libcurl +libopenssl +zlib +libncurses
 	URL:=https://github.com/rethinkdb/rethinkdb
 endef
 
