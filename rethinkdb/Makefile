@@ -13,7 +13,7 @@ PKG_LICENSE:=Apache-2.0
 PKG_LICENSE_FILES:=COPYRIGHT
 
 PKG_BUILD_PARALLEL:=1
-PKG_BUILD_DEPENDS:=boost
+#PKG_BUILD_DEPENDS:=boost
 PKG_INSTALL:=1
 
 include $(INCLUDE_DIR)/package.mk
@@ -22,7 +22,7 @@ define Package/rethinkdb
 	SECTION:=libs
 	CATEGORY:=Libraries
 	TITLE:=The open-source database for the realtime web.
-	DEPENDS:=+libcurl +libjemalloc +libopenssl +zlib
+	DEPENDS:=+libcurl +libopenssl +zlib
 	URL:=https://github.com/rethinkdb/rethinkdb
 endef
 
