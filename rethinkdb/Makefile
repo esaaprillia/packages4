@@ -39,7 +39,7 @@ CONFIGURE_ARGS = \
 	--lib-path $(STAGING_DIR)/usr/lib \
 	CXX="$(TARGET_CXX)" \
 	CXXFLAGS="$(TARGET_CXXFLAGS)" \
-	LDFLAGS="$(TARGET_LDFLAGS)" PROTOC="$(STAGING_DIR_HOSTPKG)/bin/protoc"
+	LDFLAGS="$(TARGET_LDFLAGS) -labsl_log_internal_message -labsl_log_internal_check_op -labsl_raw_logging_internal -labsl_spinlock_wait" PROTOC="$(STAGING_DIR_HOSTPKG)/bin/protoc"
 
 MAKE_VARS += \
 	PROTOC="$(STAGING_DIR_HOSTPKG)/bin/protoc"
