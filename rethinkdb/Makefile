@@ -39,7 +39,7 @@ $(eval $(call Download,protoc))
 
 define Build/Prepare
 	$(call Build/Prepare/Default)
-	unzip $(DL_DIR)/protoc-3.19.4-linux-x86_64.zip && $(CP) $(DL_DIR)/protoc-3.19.4-linux-x86_64/bin/protoc $(STAGING_DIR_HOST)/bin/
+	unzip $(DL_DIR)/protoc-3.19.4-linux-x86_64.zip && $(CP) $(DL_DIR)/bin/protoc $(STAGING_DIR_HOST)/bin/
 endef
 
 CONFIGURE_ARGS = \
