@@ -35,7 +35,7 @@ CONFIGURE_ARGS = \
 	--sysconfdir=/etc \
 	--localstatedir=/var \
 	--fetch protoc jemalloc \
-	--lib-path "$(STAGING_DIR)/usr/lib" \
+	--lib-path $(STAGING_DIR)/usr/lib \
 	CXX="$(TARGET_CXX)" \
 	CXXFLAGS="$(TARGET_CXXFLAGS)" \
 	LDFLAGS="$(TARGET_LDFLAGS)"
