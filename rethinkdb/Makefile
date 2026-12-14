@@ -36,7 +36,7 @@ CONFIGURE_ARGS = \
 	--localstatedir=/var \
 	--dynamic jemalloc \
 	--fetch protoc \
-	--lib-path "$(STAGING_DIR)/usr" \
+	--lib-path "$(STAGING_DIR)/usr/lib" \
 	CXX="$(TARGET_CXX)" \
 	CXXFLAGS="$(TARGET_CXXFLAGS)" \
 	LDFLAGS="$(TARGET_LDFLAGS)"
