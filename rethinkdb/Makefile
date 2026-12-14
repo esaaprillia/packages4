@@ -39,8 +39,7 @@ CONFIGURE_ARGS = \
 	--lib-path "$(STAGING_DIR)/usr" \
 	CXX="$(TARGET_CXX)" \
 	CXXFLAGS="$(TARGET_CXXFLAGS)" \
-	LDFLAGS="$(TARGET_LDFLAGS)" \
-	LIB_SEARCH_PATHS="$(STAGING_DIR)/usr"
+	LDFLAGS="$(TARGET_LDFLAGS)"
 
 define Package/rethinkdb/install
 	$(INSTALL_DIR) $(1)/etc/rethinkdb
