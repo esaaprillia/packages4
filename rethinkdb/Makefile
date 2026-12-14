@@ -36,6 +36,7 @@ CONFIGURE_ARGS = \
 	--localstatedir=/var \
 	--fetch protoc \
 	--fetch jemalloc \
+	--fetch boost \
 	--lib-path $(STAGING_DIR)/usr/lib \
 	CXX="$(TARGET_CXX)" \
 	CXXFLAGS="$(TARGET_CXXFLAGS)" \
