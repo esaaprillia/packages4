@@ -5,7 +5,7 @@ PKG_VERSION:=1.3.50
 PKG_RELEASE:=1
 
 PKG_SOURCE:=GraphicsMagick-$(PKG_VERSION).tar.xz
-PKG_SOURCE_URL:=https://downloads.sourceforge.net/graphicsmagick/graphicsmagick/$(PKG_VERSION)/GraphicsMagick-$(PKG_VERSION)
+PKG_SOURCE_URL:=https://sourceforge.net/projects/graphicsmagick/files/graphicsmagick/$(PKG_VERSION)
 PKG_HASH:=skip
 
 PKG_MAINTAINER:=Esa Aprilia Salsabila <esaapriliasalsabila@gmail.com>
