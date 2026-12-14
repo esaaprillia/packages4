@@ -30,6 +30,18 @@ define Package/rethinkdb/description
 RethinkDB is the first open-source scalable database built for realtime applications.
 endef
 
+define Download/protoc
+  URL:=https://github.com/protocolbuffers/protobuf/releases/download/v3.19.4
+  FILE:=protoc-3.19.4-linux-x86_64.zip
+  HASH:=skip
+endef
+$(eval $(call Download,protoc))
+
+define Build/Prepare
+	$(call Build/Prepare/Default)
+	unzip $(DL_DIR)/protoc-3.19.4-linux-x86_64.zip && $(CP) $(DL_DIR)/protoc-3.19.4-linux-x86_64/bin/protoc $(STAGING_DIR_HOST)/bin/
+endef
+
 CONFIGURE_ARGS = \
 	--prefix=/usr \
 	--sysconfdir=/etc \
