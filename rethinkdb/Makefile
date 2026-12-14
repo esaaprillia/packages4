@@ -13,7 +13,7 @@ PKG_LICENSE:=Apache-2.0
 PKG_LICENSE_FILES:=COPYRIGHT
 
 PKG_BUILD_PARALLEL:=1
-#PKG_BUILD_DEPENDS:=boost
+PKG_BUILD_DEPENDS:=protobuf/host
 PKG_INSTALL:=1
 
 include $(INCLUDE_DIR)/package.mk
@@ -40,7 +40,13 @@ CONFIGURE_ARGS = \
 	--lib-path $(STAGING_DIR)/usr/lib \
 	CXX="$(TARGET_CXX)" \
 	CXXFLAGS="$(TARGET_CXXFLAGS)" \
-	LDFLAGS="$(TARGET_LDFLAGS)"
+	LDFLAGS="$(TARGET_LDFLAGS)" PROTOC="$(STAGING_DIR_HOSTPKG)/bin/protoc"
+
+MAKE_VARS += \
+	PROTOC="$(STAGING_DIR_HOSTPKG)/bin/protoc"
+
+MAKE_FLAGS += \
+	PROTOC="$(STAGING_DIR_HOSTPKG)/bin/protoc"
 
 define Package/rethinkdb/install
 	$(INSTALL_DIR) $(1)/etc/rethinkdb
