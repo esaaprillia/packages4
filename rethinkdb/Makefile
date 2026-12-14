@@ -34,8 +34,7 @@ CONFIGURE_ARGS = \
 	--prefix=/usr \
 	--sysconfdir=/etc \
 	--localstatedir=/var \
-	--dynamic jemalloc \
-	--fetch protoc \
+	--fetch protoc jemalloc \
 	--lib-path "$(STAGING_DIR)/usr/lib" \
 	CXX="$(TARGET_CXX)" \
 	CXXFLAGS="$(TARGET_CXXFLAGS)" \
