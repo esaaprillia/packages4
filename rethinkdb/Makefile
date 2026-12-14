@@ -30,6 +30,16 @@ define Package/rethinkdb/description
 RethinkDB is the first open-source scalable database built for realtime applications.
 endef
 
+CONFIGURE_ARGS = \
+	--build=$(GNU_HOST_NAME) \
+	--host=$(GNU_TARGET_NAME) \
+	--prefix=/usr \
+	--sysconfdir=/etc \
+	--localstatedir=/var \
+	--dynamic jemalloc \
+	--fetch protoc \
+	CXX="$(TARGET_CC)"
+
 define Package/rethinkdb/install
 	$(INSTALL_DIR) $(1)/etc/rethinkdb
 	$(CP) $(PKG_INSTALL_DIR)/etc/rethinkdb/* $(1)/etc/rethinkdb/
