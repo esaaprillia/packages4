@@ -34,10 +34,13 @@ CONFIGURE_ARGS = \
 	--prefix=/usr \
 	--sysconfdir=/etc \
 	--localstatedir=/var \
+	--dynamic jemalloc \
 	--fetch protoc \
+	--lib-path "$(STAGING_DIR)/usr" \
 	CXX="$(TARGET_CXX)" \
 	CXXFLAGS="$(TARGET_CXXFLAGS)" \
 	LDFLAGS="$(TARGET_LDFLAGS)"
+	LIB_SEARCH_PATHS="$(STAGING_DIR)/usr"
 
 define Package/rethinkdb/install
 	$(INSTALL_DIR) $(1)/etc/rethinkdb
