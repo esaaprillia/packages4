@@ -35,7 +35,9 @@ CONFIGURE_ARGS = \
 	--sysconfdir=/etc \
 	--localstatedir=/var \
 	--fetch protoc \
-	$(CONFIGURE_VARS)
+	CXX="$(TARGET_CXX)" \
+	CXXFLAGS="$(TARGET_CXXFLAGS)" \
+	LDFLAGS="$(TARGET_LDFLAGS)"
 
 define Package/rethinkdb/install
 	$(INSTALL_DIR) $(1)/etc/rethinkdb
