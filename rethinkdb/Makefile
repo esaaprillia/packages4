@@ -34,7 +34,6 @@ CONFIGURE_ARGS = \
 	--prefix=/usr \
 	--sysconfdir=/etc \
 	--localstatedir=/var \
-	--dynamic jemalloc \
 	--fetch protoc \
 	$(CONFIGURE_VARS)
 
