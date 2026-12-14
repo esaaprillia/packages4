@@ -38,7 +38,8 @@ CONFIGURE_ARGS = \
 	--localstatedir=/var \
 	--dynamic jemalloc \
 	--fetch protoc \
-	CXX="$(TARGET_CC)"
+	CC="$(TARGET_CC)" \
+	CXX="$(TARGET_CXX)"
 
 define Package/rethinkdb/install
 	$(INSTALL_DIR) $(1)/etc/rethinkdb
