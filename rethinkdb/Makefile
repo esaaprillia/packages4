@@ -13,7 +13,7 @@ PKG_LICENSE:=Apache-2.0
 PKG_LICENSE_FILES:=COPYRIGHT
 
 PKG_BUILD_PARALLEL:=1
-PKG_BUILD_DEPENDS:=protobuf/host
+PKG_BUILD_DEPENDS:=protobuf/host protobuf
 PKG_INSTALL:=1
 
 include $(INCLUDE_DIR)/package.mk
@@ -34,7 +34,6 @@ CONFIGURE_ARGS = \
 	--prefix=/usr \
 	--sysconfdir=/etc \
 	--localstatedir=/var \
-	--fetch protoc \
 	--fetch jemalloc \
 	--fetch boost \
 	--lib-path $(STAGING_DIR)/usr/lib \
