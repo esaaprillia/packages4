@@ -87,7 +87,7 @@ define Package/node/config
 
 	choice
 		prompt "Version Selection"
-		default NODEJS_10
+		default NODEJS_8
 		help
 		 Select node.js version.
 
