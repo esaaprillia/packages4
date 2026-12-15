@@ -39,6 +39,7 @@ $(eval $(call Download,protoc))
 
 define Build/Prepare
 	$(call Build/Prepare/Default)
+	$(SED) 's#pkg_make libquickjs.a#pkg_make $(MAKE_VARS) $(MAKE_FLAGS) libquickjs.a#g' $(PKG_BUILD_DIR)/mk/support/pkg/quickjs.sh
 	unzip $(DL_DIR)/protoc-3.19.4-linux-x86_64.zip -d $(STAGING_DIR_HOST)/
 endef
 
