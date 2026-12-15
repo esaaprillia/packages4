@@ -8,8 +8,7 @@ PROG=/usr/bin/rethinkdb
 CONF=/etc/rethinkdb/rethinkdb.conf
 
 start_service() {
-        mkdir -p /var/lib/rethinkdb
-        mkdir -p /var/log/rethinkdb
+        mkdir -p /var/lib/rethinkdb/default
         mkdir -p /var/run/rethinkdb
         procd_open_instance
         procd_set_param command "$PROG" --config-file "$CONF"
