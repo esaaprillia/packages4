@@ -64,9 +64,11 @@ MAKE_FLAGS += \
 
 define Package/rethinkdb/install
 	$(INSTALL_DIR) $(1)/etc/rethinkdb
-	$(CP) $(PKG_INSTALL_DIR)/etc/rethinkdb/* $(1)/etc/rethinkdb/
+	$(CP) $(PKG_INSTALL_DIR)/etc/rethinkdb/default.conf.sample $(1)/etc/rethinkdb/rethinkdb.conf
 	$(INSTALL_DIR) $(1)/usr/bin
 	$(CP) $(PKG_INSTALL_DIR)/usr/bin/rethinkdb $(1)/usr/bin/
+	$(INSTALL_DIR) $(1)/etc/init.d
+	$(INSTALL_BIN) ./files/rethinkdb.init $(1)/etc/init.d/rethinkdb
 endef
 
 $(eval $(call BuildPackage,rethinkdb))
