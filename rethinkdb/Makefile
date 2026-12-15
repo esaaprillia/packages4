@@ -55,6 +55,12 @@ CONFIGURE_ARGS = \
 	LDFLAGS="$(TARGET_LDFLAGS)" \
 	PROTOC="$(STAGING_DIR_HOST)/bin/protoc"
 
+MAKE_VARS += \
+	PROTOC="$(STAGING_DIR_HOST)/bin/protoc"
+
+MAKE_FLAGS += \
+	PROTOC="$(STAGING_DIR_HOST)/bin/protoc"
+
 define Package/rethinkdb/install
 	$(INSTALL_DIR) $(1)/etc/rethinkdb
 	$(CP) $(PKG_INSTALL_DIR)/etc/rethinkdb/* $(1)/etc/rethinkdb/
