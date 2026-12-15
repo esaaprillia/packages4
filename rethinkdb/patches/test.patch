@@ -1,17 +1,17 @@
-From 1bf9034c773c13898ff7a7dbe9e858cbbd194b61 Mon Sep 17 00:00:00 2001
+From 7660c748fe7d4612f0882f190da245fc4d32621b Mon Sep 17 00:00:00 2001
 From: esaaprillia <esaapriliasalsabila@gmail.com>
-Date: Mon, 14 Dec 2026 14:16:37 +0000
+Date: Tue, 15 Dec 2026 00:31:39 +0000
 Subject: [PATCH] Update protobuf.sh
 
 ---
- mk/support/pkg/protobuf.sh | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ mk/support/pkg/protobuf.sh | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
 diff --git a/mk/support/pkg/protobuf.sh b/mk/support/pkg/protobuf.sh
-index 6ed91a267d8..23f08b572e0 100644
+index 6ed91a267d8..a4228a6265e 100644
 --- a/mk/support/pkg/protobuf.sh
 +++ b/mk/support/pkg/protobuf.sh
-@@ -23,13 +23,13 @@ pkg_install () (
+@@ -23,17 +23,19 @@ pkg_install () (
              cp -a "$src_dir/." "$cross_build_dir"
              (
                  cross_build_env
@@ -27,3 +27,9 @@ index 6ed91a267d8..23f08b572e0 100644
      pkg_make ${protobuf_install_target:-install}
  
      if [[ "$CROSS_COMPILING" = 1 ]]; then
+         cp -f $cross_build_dir/src/protoc $install_dir/bin/protoc
++        rm -f $install_dir/bin/protoc
++        rm -f $cross_build_dir/src/protoc
+     fi
+ )
+ 
