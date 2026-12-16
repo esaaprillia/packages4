@@ -6,7 +6,7 @@ include $(TOPDIR)/rules.mk
 
 PKG_NPM_NAME:=stf
 PKG_NAME:=$(PKG_NPM_NAME)
-PKG_VERSION:=3.4.2
+PKG_VERSION:=3.11.0
 PKG_RELEASE:=1
 
 #PKG_SOURCE:=$(PKG_NPM_NAME)-$(PKG_VERSION).tgz
@@ -14,26 +14,27 @@ PKG_RELEASE:=1
 #PKG_HASH:=0290b8a665925d581da75499425c7156b1f433619af62b0ea51d159c18dff968
 
 PKG_SOURCE:=$(PKG_NAME)-$(PKG_VERSION).tar.gz
-PKG_SOURCE_URL:=https://github.com/openstf/stf/archive/v$(PKG_VERSION)
+PKG_SOURCE_URL:=https://github.com/DeviceFarmer/stf/archive/v$(PKG_VERSION)
 PKG_HASH:=skip
 
 PKG_MAINTAINER:=Esa Aprilia Salsabila <esaapriliasalsabila@gmail.com>
-PKG_LICENSE:=LICENSE-2.0
+PKG_LICENSE:=Apache-2.0
 PKG_LICENSE_FILES:=LICENSE
 
-PKG_BUILD_DEPENDS:=node/host
+PKG_BUILD_DEPENDS:=node/host protobuf/host
 PKG_BUILD_PARALLEL:=1
 PKG_BUILD_FLAGS:=no-mips16
 
 include $(INCLUDE_DIR)/package.mk
+include $(INCLUDE_DIR)/cmake.mk
 
 define Package/stf
   SUBMENU:=Node.js
   SECTION:=lang
   CATEGORY:=Languages
   TITLE:=Control and manage Android devices from your browser.
-  URL:=https://openstf.io/
-  #DEPENDS:=+node +node-npm
+  URL:=https://github.com/DeviceFarmer/stf
+  DEPENDS:=+node +libzmq-curve +libjpeg-turbo +protobuf
 endef
 
 define Package/stf/description
@@ -50,13 +51,16 @@ NPM_CACHE_DIR:=$(if $(call qstrip,$(CONFIG_NODEJS_NPM_CACHE_DIR)),$(call qstrip,
 TARGET_CFLAGS+=$(FPIC)
 TARGET_CPPFLAGS+=$(FPIC)
 
-define Build/Compile
+export VCPKG_FORCE_SYSTEM_BINARIES="arm"
+
+define Build/Configure
 	cd $(PKG_BUILD_DIR); \
 	$(MAKE_VARS) \
 	$(MAKE_FLAGS) \
 	npm_config_nodedir=$(STAGING_DIR)/usr/ \
 	$(if $(CONFIG_NODEJS_NPM_KEEP_CACHE), npm_config_cache=$(NPM_CACHE_DIR)/npm-cache-$(PKG_NPM_NAME),npm_config_cache=$(TMP_DIR)/npm-cache-$(TMPNPM)) \
-	npm install --prefer-offline --no-audit --global-style --install-strategy=shallow --no-save --omit=dev --no-package-lock --ignore-scripts
+	CMAKE_SYSTEM_NAME=Linux CMAKE_SYSTEM_VERSION=1 CMAKE_SYSTEM_PROCESSOR=$(ARCH) CMAKE_BUILD_TYPE=$(if $(CONFIG_DEBUG),RelWithDebInfo,Release) CMAKE_C_FLAGS_RELEASE="-DNDEBUG" CMAKE_CXX_FLAGS_RELEASE="-DNDEBUG" CMAKE_C_COMPILER_LAUNCHER="$(CMAKE_C_COMPILER_LAUNCHER)" CMAKE_C_COMPILER="$(CMAKE_C_COMPILER)" CMAKE_CXX_COMPILER_LAUNCHER="$(CMAKE_CXX_COMPILER_LAUNCHER)" CMAKE_CXX_COMPILER="$(CMAKE_CXX_COMPILER)" CMAKE_ASM_COMPILER_LAUNCHER="$(CMAKE_C_COMPILER_LAUNCHER)" CMAKE_ASM_COMPILER="$(CMAKE_C_COMPILER)" CMAKE_EXE_LINKER_FLAGS:STRING="$(TARGET_LDFLAGS)" CMAKE_MODULE_LINKER_FLAGS:STRING="$(TARGET_LDFLAGS) $(CMAKE_SHARED_LDFLAGS)" CMAKE_SHARED_LINKER_FLAGS:STRING="$(TARGET_LDFLAGS) $(CMAKE_SHARED_LDFLAGS)" CMAKE_AR="$(CMAKE_AR)" CMAKE_NM="$(CMAKE_NM)" CMAKE_RANLIB="$(CMAKE_RANLIB)" CMAKE_FIND_ROOT_PATH="$(CMAKE_FIND_ROOT_PATH)" CMAKE_FIND_ROOT_PATH_MODE_PROGRAM=NEVER CMAKE_FIND_ROOT_PATH_MODE_LIBRARY=ONLY CMAKE_FIND_ROOT_PATH_MODE_INCLUDE=ONLY CMAKE_STRIP=: CMAKE_INSTALL_PREFIX=/usr DL_LIBRARY=$(STAGING_DIR) CMAKE_PREFIX_PATH=$(STAGING_DIR) CMAKE_SKIP_RPATH=TRUE  CMAKE_EXPORT_PACKAGE_REGISTRY=FALSE CMAKE_EXPORT_NO_PACKAGE_REGISTRY=TRUE CMAKE_FIND_USE_PACKAGE_REGISTRY=FALSE CMAKE_FIND_PACKAGE_NO_PACKAGE_REGISTRY=TRUE CMAKE_FIND_USE_SYSTEM_PACKAGE_REGISTRY=FALSE CMAKE_FIND_PACKAGE_NO_SYSTEM_PACKAGE_REGISTRY=TRUE \
+	npm install --build-from-source --target_arch=$(NODEJS_CPU)
 	rm -rf $(TMP_DIR)/npm-cache-$(TMPNPM)
 	rm -f $(PKG_BUILD_DIR)/node_modules/.package-lock.json
 	find $(PKG_BUILD_DIR)/node_modules -type d -empty -print0 | xargs -0 -r rmdir || true
