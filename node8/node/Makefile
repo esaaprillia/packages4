@@ -137,6 +137,7 @@ MAKE_VARS+= \
 	NO_LOAD='cctest.target.mk embedtest.target.mk node_mksnapshot.target.mk' \
 	LD_LIBRARY_PATH=$(STAGING_DIR_HOSTPKG)/share/icu/61.2/lib
 
+HOST_CFLAGS += -DHAVE_ARPA_INET_H
 HOST_MAKE_VARS+=NO_LOAD='cctest.target.mk embedtest.target.mk'
 
 CONFIGURE_VARS:= \
