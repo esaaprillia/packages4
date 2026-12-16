@@ -1,7 +1,7 @@
 include $(TOPDIR)/rules.mk
 
 PKG_NAME:=android-tools
-PKG_VERSION:=35.0.2
+PKG_VERSION:=37.0.1
 PKG_RELEASE:=1
 
 PKG_SOURCE:=$(PKG_NAME)-$(PKG_VERSION).tar.xz
@@ -24,7 +24,7 @@ define Package/android-tools
 	SECTION:=libs
 	CATEGORY:=Libraries
 	TITLE:=Unoffical CMake-based build system for android command line utilities
-	DEPENDS:=+protobuf +brotli +libpcre2 +libzstd +liblz4 +libfmt
+	DEPENDS:=+protobuf +brotli +libpcre2 +libzstd +liblz4 +libusb-1.0
 	URL:=https://github.com/nmeum/android-tools
 endef
 
