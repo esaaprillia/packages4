@@ -52,7 +52,7 @@ define Package/node
   TITLE:=Node.js is a platform built on Chrome's JavaScript runtime
   URL:=https://nodejs.org/
   DEPENDS:=@(HAS_FPU||KERNEL_MIPS_FPU_EMULATOR) @!arc @!armeb @!powerpc \
-           +libstdcpp +USE_UCLIBC:libpthread +USE_UCLIBC:librt +zlib +NODEJS_8:libopenssl \
+           +libstdcpp +USE_UCLIBC:libpthread +USE_UCLIBC:librt +zlib \
            +!NODEJS_8:libatomic +NODEJS_ICU_SYSTEM:icu
 endef
 
@@ -153,7 +153,6 @@ CONFIGURE_ARGS:= \
 	--cross-compiling \
 	$(if $(CONFIG_BIG_ENDIAN),--without-snapshot) \
 	--shared-zlib \
-	--shared-openssl \
 	$(if $(CONFIG_NODEJS_ICU_SMALL),, \
 		--with-intl=$(if $(CONFIG_NODEJS_ICU_SYSTEM),system-icu,none)) \
 	$(if $(findstring mips,$(NODEJS_CPU)), \
