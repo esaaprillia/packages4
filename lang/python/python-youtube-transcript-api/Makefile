@@ -35,7 +35,7 @@ define Package/python3-youtube-transcript-api/description
 This is a python API which allows you to get the transcripts/subtitles for a given YouTube video.
 endef
 
-$(eval $(call HostBuild)
+$(eval $(call HostBuild))
 $(eval $(call Py3Package,python3-youtube-transcript-api))
 $(eval $(call BuildPackage,python3-youtube-transcript-api))
 $(eval $(call BuildPackage,python3-youtube-transcript-api-src))
