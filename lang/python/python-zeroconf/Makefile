@@ -8,7 +8,7 @@
 include $(TOPDIR)/rules.mk
 
 PKG_NAME:=python-zeroconf
-PKG_VERSION:=0.154.0
+PKG_VERSION:=0.154.1
 PKG_RELEASE:=1
 
 PYPI_NAME:=zeroconf
