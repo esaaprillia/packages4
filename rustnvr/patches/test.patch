@@ -1,6 +1,6 @@
-From 4c6a124d753b18485c97a69378b8f5d2aca0e070 Mon Sep 17 00:00:00 2001
+From c0690dd4830ecf18c46b1bee046f23e4be57d5f8 Mon Sep 17 00:00:00 2001
 From: esaaprillia <esaapriliasalsabila@gmail.com>
-Date: Fri, 4 Dec 2026 19:26:10 +0800
+Date: Wed, 16 Dec 2026 01:42:25 +0000
 Subject: [PATCH] Update config.example.toml
 
 ---
@@ -8,10 +8,10 @@ Subject: [PATCH] Update config.example.toml
  1 file changed, 12 insertions(+), 12 deletions(-)
 
 diff --git a/config.example.toml b/config.example.toml
-index 61ecbc6..84fe061 100644
+index fb0d929..aae5b0d 100644
 --- a/config.example.toml
 +++ b/config.example.toml
-@@ -208,9 +208,9 @@ watch_seconds = 30
+@@ -238,9 +238,9 @@ watch_seconds = 30
  # Web interface and API (http://<listen>/). Loopback by default.
  enabled = true
  # The environment variable RUSTNVR_WEB_LISTEN, when set, replaces this value.
@@ -23,7 +23,7 @@ index 61ecbc6..84fe061 100644
  # HTTP Basic authentication. Strongly recommended; required to listen on a
  # network address unless allow_unauthenticated_remote = true.
  # HTTPS: your certificate (PEM files)...
-@@ -232,22 +232,22 @@ static_dir = "web/dist"
+@@ -262,22 +262,22 @@ static_dir = "web/dist"
  username = "admin"
  password_env = "RUSTNVR_WEB_PASSWORD"
  
