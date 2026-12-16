@@ -9,13 +9,13 @@ PKG_NAME:=$(PKG_NPM_NAME)
 PKG_VERSION:=3.4.2
 PKG_RELEASE:=1
 
-PKG_SOURCE:=$(PKG_NPM_NAME)-$(PKG_VERSION).tgz
-PKG_SOURCE_URL:=https://registry.npmjs.org/$(PKG_NPM_NAME)/-/
-PKG_HASH:=skip
-
-#PKG_SOURCE:=$(PKG_NAME)-$(PKG_VERSION).tar.gz
-#PKG_SOURCE_URL:=https://github.com/openstf/stf/archive/v$(PKG_VERSION)
+#PKG_SOURCE:=$(PKG_NPM_NAME)-$(PKG_VERSION).tgz
+#PKG_SOURCE_URL:=https://registry.npmjs.org/$(PKG_NPM_NAME)/-/
 #PKG_HASH:=skip
+
+PKG_SOURCE:=$(PKG_NAME)-$(PKG_VERSION).tar.gz
+PKG_SOURCE_URL:=https://github.com/openstf/stf/archive/v$(PKG_VERSION)
+PKG_HASH:=skip
 
 PKG_MAINTAINER:=Esa Aprilia Salsabila <esaapriliasalsabila@gmail.com>
 PKG_LICENSE:=LICENSE-2.0
@@ -33,7 +33,7 @@ define Package/stf
   CATEGORY:=Languages
   TITLE:=Control and manage Android devices from your browser.
   URL:=https://openstf.io/
-  #DEPENDS:=+node +node-npm
+  DEPENDS:=+node
 endef
 
 define Package/stf/description
