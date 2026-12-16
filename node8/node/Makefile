@@ -153,7 +153,7 @@ CONFIGURE_ARGS:= \
 	--cross-compiling \
 	$(if $(CONFIG_BIG_ENDIAN),--without-snapshot) \
 	--shared-zlib \
-	$(if $(CONFIG_NODEJS_8),--shared-openssl) \
+	--shared-openssl \
 	$(if $(CONFIG_NODEJS_ICU_SMALL),, \
 		--with-intl=$(if $(CONFIG_NODEJS_ICU_SYSTEM),system-icu,none)) \
 	$(if $(findstring mips,$(NODEJS_CPU)), \
