@@ -39,7 +39,7 @@ define Build/Prepare
 endef
 
 CMAKE_OPTIONS += \
-	-DANDROID_TOOLS_USE_BUNDLED_LIBUSB=ON
+	-DANDROID_TOOLS_ADB_ENABLE_MDNS=ON
 
 define Package/android-tools/install
 	$(INSTALL_DIR) $(1)/usr/bin
