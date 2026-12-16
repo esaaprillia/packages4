@@ -34,6 +34,12 @@ define Package/rustnvr/description
 endef
 
 define Build/Configure
+endef
+
+define Build/Install
+endef
+
+define Build/Compile
 	cd $(PKG_BUILD_DIR)/web; \
 	$(MAKE_VARS) \
 	$(MAKE_FLAGS) \
