@@ -53,7 +53,7 @@ TARGET_CXXFLAGS := $(filter-out -Os -pipe -mcpu=generic,$(TARGET_CXXFLAGS))
 
 TARGET_CFLAGS += -Os -pipe -march=armv8-a
 TARGET_CCFLAGS += -Os -pipe -march=armv8-a
-TARGET_CXXFLAGS += -Os -pipe -march=armv8-a -Wno-error=unused-variable -Wno-error=unused-result
+TARGET_CXXFLAGS += -Os -pipe -march=armv8-a -Wno-error=unused-variable -Wno-error=unused-result -Wno-error=deprecated-declarations
 
 define Build/Compile
 	$(call Build/Compile/Default)
