@@ -12,7 +12,7 @@ PKG_MAINTAINER:=Esa Aprilia Salsabila <esaapriliasalsabila@gmail.com>
 PKG_LICENSE:=Apache-2.0
 PKG_LICENSE_FILES:=LICENSE
 
-PKG_BUILD_DEPENDS:=googletest/host protobuf/host python-pybind11 numpy/host python-nanobind/host python-protobuf/host python-scikit-build-core/host
+PKG_BUILD_DEPENDS:=googletest protobuf/host python-pybind11/host numpy/host python-nanobind/host python-protobuf/host python-scikit-build-core/host
 PYTHON3_PKG_BUILD:=0
 CMAKE_BINARY_SUBDIR:=.setuptools-cmake-build
 
