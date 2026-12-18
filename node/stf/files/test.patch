@@ -1,0 +1,23 @@
+From e69482dde735bae42dfefaafb2b3ca1662a81724 Mon Sep 17 00:00:00 2001
+From: =?UTF-8?q?Karol=20Wr=C3=B3tniak?= <karol.wrotniak@droidsonroids.pl>
+Date: Tue, 6 Apr 2021 10:55:09 +0200
+Subject: [PATCH] Changed ng-context-menu coordinates
+
+Fixes #219
+---
+ bower.json | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/bower.json b/bower.json
+index 9fea32c57f..1b195a3e27 100644
+--- a/bower.json
++++ b/bower.json
+@@ -25,7 +25,7 @@
+     "angular-hotkeys": "chieffancypants/angular-hotkeys#~1.6.0",
+     "angular-borderlayout": "git://github.com/filearts/angular-borderlayout.git#7c9716aebd9260763f798561ca49d6fbfd4a5c67",
+     "angular-ui-bootstrap": "~1.1.1",
+-    "ng-context-menu": "AdiDahan/ng-context-menu#~1.0.5",
++    "ng-context-menu": "swimlane/ng-context-menu#~1.0.1",
+     "components-font-awesome": "~4.5.0",
+     "epoch": "~0.8.4",
+     "ng-epoch": "~1.0.7",
