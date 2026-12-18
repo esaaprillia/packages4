@@ -33,7 +33,7 @@ define Package/stf
   CATEGORY:=Languages
   TITLE:=Control and manage Android devices from your browser.
   URL:=https://openstf.io/
-  DEPENDS:=+node +libzmq-curve +libjpeg-turbo +protobuf
+  DEPENDS:=+node +libzmq-curve +libjpeg-turbo +protobuf +libpthread +libc +libstdcpp +librt
 endef
 
 define Package/stf/description
