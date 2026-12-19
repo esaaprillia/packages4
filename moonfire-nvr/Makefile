@@ -51,7 +51,7 @@ define Build/Compile
 	--target "$(RUSTUP_TARGET_ARCH)" \
 	--root "$(PKG_INSTALL_DIR)" \
 	--path "$(PKG_BUILD_DIR)/server/$(MAKE_PATH)" \
-	--features=bundled-ui
+	--features=bundled-ui --locked
 endef
 
 define Package/moonfire-nvr/install
