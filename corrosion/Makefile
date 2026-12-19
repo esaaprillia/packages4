@@ -36,6 +36,7 @@ endef
 
 CMAKE_OPTIONS += \
 	-DCORROSION_BUILD_TESTS=OFF \
+	-DRust_CARGO_TARGET=$(RUSTC_TARGET_ARCH) \
 	-DCARGO_EXECUTABLE="$(STAGING_DIR)/host/bin/cargo" \
 	-DRust_COMPILER="$(STAGING_DIR)/host/bin/rustc"
 
