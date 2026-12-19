@@ -33,8 +33,11 @@ define Package/libcxxabi/description
 	Low level support for the LLVM C++ standard library
 endef
 
+TARGET_CXXFLAGS += -I$(PKG_BUILD_DIR)/include
+
 define Build/Prepare
 	$(call Build/Prepare/Default)
+	$(CP) -r files/include/* $(PKG_BUILD_DIR)/include/
 	$(CP) -r files/Modules/* $(PKG_BUILD_DIR)/cmake/
 	$(CP) -r files/runtimes/cmake/Modules/* $(PKG_BUILD_DIR)/cmake/
 endef
