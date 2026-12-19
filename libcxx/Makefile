@@ -1,0 +1,56 @@
+include $(TOPDIR)/rules.mk
+
+PKG_NAME:=libcxx
+PKG_VERSION:=21.1.6
+PKG_RELEASE:=1
+
+PKG_SOURCE:=$(PKG_NAME)-$(PKG_VERSION).src.tar.xz
+PKG_SOURCE_URL:=https://github.com/llvm/llvm-project/releases/download/llvmorg-$(PKG_VERSION)
+PKG_HASH:=skip
+
+PKG_MAINTAINER:=Esa Aprilia Salsabila <esaapriliasalsabila@gmail.com>
+PKG_LICENSE:=Apache-2.0
+PKG_LICENSE_FILES:=LICENSE.TXT
+
+PKG_BUILD_DIR:=$(BUILD_DIR)/$(PKG_NAME)-$(PKG_VERSION).src
+
+CMAKE_BINARY_SUBDIR := build
+
+PKG_BUILD_PARALLEL:=1
+
+include $(INCLUDE_DIR)/package.mk
+include $(INCLUDE_DIR)/cmake.mk
+
+define Package/libcxx
+	SECTION:=libs
+	CATEGORY:=Libraries
+	TITLE:=LLVM C++ standard library
+	DEPENDS:=+libffi +libelf +libzstd +libcurl +libxml2 +libstdcpp
+	URL:=https://libcxx.llvm.org/
+endef
+
+define Package/libcxx/description
+	LLVM C++ standard library
+endef
+
+CMAKE_OPTIONS += \
+	-DLIBOMP_ENABLE_SHARED=ON \
+	-DLLVM_ENABLE_SPHINX=OFF \
+	-DLIBCXX_INCLUDE_DOCS=OFF \
+	-DCMAKE_POSITION_INDEPENDENT_CODE=ON \
+	-DLLVM_DIR="$(STAGING_DIR_HOST)/llvm-bpf-21.1.6.Linux-x86_64/lib/cmake/llvm" \
+	-DCLANG_TOOL="$(STAGING_DIR_HOST)/llvm-bpf-21.1.6.Linux-x86_64/bin/clang" \
+	-DLINK_TOOL="$(STAGING_DIR_HOST)/llvm-bpf-21.1.6.Linux-x86_64/bin/llvm-link" \
+	-DOPT_TOOL="$(STAGING_DIR_HOST)/llvm-bpf-21.1.6.Linux-x86_64/bin/opt" \
+	-DPACKAGER_TOOL="$(STAGING_DIR_HOST)/llvm-bpf-21.1.6.Linux-x86_64/bin/clang-offload-packager"
+
+define Build/InstallDev
+	$(call Build/InstallDev/cmake,$(1))
+endef
+
+define Package/libcxx/install
+	$(INSTALL_DIR) $(1)/usr/lib
+	$(CP) $(PKG_INSTALL_DIR)/usr/lib/*.so* $(1)/usr/lib/
+endef
+
+$(eval $(call BuildPackage,libcxx))
