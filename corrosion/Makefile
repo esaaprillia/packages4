@@ -36,13 +36,13 @@ endef
 
 CMAKE_OPTIONS += \
 	-DCORROSION_BUILD_TESTS=OFF \
-	-DCARGO_EXECUTABLE=$(CARGO) \
-	-DRust_COMPILER=$(RUSTC)
+	-DCARGO_EXECUTABLE="$(STAGING_DIR)/host/bin/cargo" \
+	-DRust_COMPILER="$(STAGING_DIR)/host/bin/rustc"
 
 CMAKE_HOST_OPTIONS += \
 	-DCORROSION_BUILD_TESTS=OFF \
-	-DCARGO_EXECUTABLE=$(CARGO) \
-	-DRust_COMPILER=$(RUSTC)
+	-DCARGO_EXECUTABLE="$(STAGING_DIR)/host/bin/cargo" \
+	-DRust_COMPILER="$(STAGING_DIR)/host/bin/rustc"
 
 define Build/InstallDev
 	$(call Build/InstallDev/cmake,$(1))
