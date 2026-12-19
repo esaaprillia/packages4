@@ -33,6 +33,12 @@ define Package/libcxx/description
 	LLVM C++ standard library
 endef
 
+define Build/Prepare
+	$(call Build/Prepare/Default)
+	$(CP) -r files/Modules/* $(PKG_BUILD_DIR)/cmake/
+	$(CP) -r files/runtimes/cmake/Modules/* $(PKG_BUILD_DIR)/cmake/
+endef
+
 CMAKE_OPTIONS += \
 	-DLIBOMP_ENABLE_SHARED=ON \
 	-DLLVM_ENABLE_SPHINX=OFF \
