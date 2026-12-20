@@ -223,7 +223,7 @@ define Package/libswscale/description
 Complete and free Internet live audio and video broadcasting solution for Linux/Unix (libswscale library)
 endef
 
-TARGET_LDFLAGS += -Wl,-rpath-link=$(STAGING_DIR)/usr/lib/pulseaudio
+TARGET_LDFLAGS += -lssp -Wl,-rpath-link=$(STAGING_DIR)/usr/lib/pulseaudio
 
 CONFIGURE_ARGS = \
 	--enable-cross-compile \
