@@ -1,7 +1,7 @@
 include $(TOPDIR)/rules.mk
 
 PKG_NAME:=rustnvr
-PKG_VERSION:=2026.12.01
+PKG_VERSION:=2026.12.02
 PKG_RELEASE:=1
 
 PKG_SOURCE:=RustNVR-$(PKG_VERSION).tar.gz
@@ -24,7 +24,7 @@ define Package/rustnvr
   SECTION:=net
   CATEGORY:=Network
   TITLE:=Open-source network video recorder (NVR) written in Rust
-  DEPENDS:=$(RUST_ARCH_DEPENDS)
+  DEPENDS:=$(RUST_ARCH_DEPENDS) +ffmpeg
   URL:=https://github.com/Guiyomee/RustNVR
 endef
 
