@@ -47,7 +47,7 @@ define Package/android-tools/install
 	$(INSTALL_DIR) $(1)/usr/bin
 	$(CP) $(PKG_INSTALL_DIR)/usr/bin/* $(1)/usr/bin/
 	$(INSTALL_DIR) $(1)/usr/share
-	$(CP) $(PKG_INSTALL_DIR)/usr/share/{android-tools,bash-completion} $(1)/usr/share/
+	$(CP) $(PKG_INSTALL_DIR)/usr/share/{android-tools,bash-completion,zsh} $(1)/usr/share/
 endef
 
 $(eval $(call BuildPackage,android-tools))
