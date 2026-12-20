@@ -18,6 +18,7 @@ PKG_BUILD_PARALLEL:=1
 PKG_BUILD_DEPENDS:=protobuf/host googletest corrosion
 
 include $(INCLUDE_DIR)/package.mk
+include $(TOPDIR)/feeds/python/lang/rust/rust-values.mk
 include $(INCLUDE_DIR)/cmake.mk
 
 define Package/android-tools
