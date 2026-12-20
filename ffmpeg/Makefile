@@ -230,6 +230,7 @@ CONFIGURE_ARGS = \
 	--cross-prefix="$(TARGET_CROSS)" \
 	--arch="$(ARCH)" \
 	--target-os=linux \
+	--ld="$(TARGET_CC)" \
 	--pkg-config="pkg-config" \
 	--prefix=/usr \
 	--enable-shared \
