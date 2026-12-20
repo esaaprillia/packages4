@@ -39,7 +39,8 @@ define Build/Prepare
 endef
 
 CMAKE_OPTIONS += \
-	-DANDROID_TOOLS_ADB_ENABLE_MDNS=ON
+	-DANDROID_TOOLS_ADB_ENABLE_MDNS=ON \
+	-DRust_CARGO_TARGET=$(RUSTC_TARGET_ARCH)
 
 define Package/android-tools/install
 	$(INSTALL_DIR) $(1)/usr/bin
