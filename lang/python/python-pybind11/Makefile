@@ -34,6 +34,7 @@ define Package/python3-pybind11/description
 endef
 
 define Build/InstallDev
+	ls -l $(PKG_INSTALL_DIR)/*
 	$(INSTALL_DIR) $(1)/$(PYTHON3_PKG_DIR)/pybind11/include
 	$(CP) $(PKG_INSTALL_DIR)/$(PYTHON3_PKG_DIR)/pybind11/include/pybind11 $(1)/$(PYTHON3_PKG_DIR)/pybind11/include/pybind11
 	$(INSTALL_DIR) $(1)/usr/include
