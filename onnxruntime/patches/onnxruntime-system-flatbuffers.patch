@@ -24,4 +24,3 @@ index 4b2c950d033..683d2a95fd5 100644
               "Non-compatible flatbuffers version included");
  
  #include "ort.fbs.h"
- 
