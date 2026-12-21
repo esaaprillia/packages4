@@ -5,7 +5,7 @@ PKG_VERSION:=2.1.2
 PKG_RELEASE:=1
 
 PKG_SOURCE:=$(PKG_NAME)-$(PKG_VERSION).tar.xz
-PKG_SOURCE_URL:=https://mirrors.edge.kernel.org/pub/linux/libs/ieee1394/
+PKG_SOURCE_URL:=https://www.kernel.org/pub/linux/libs/ieee1394/
 PKG_HASH:=skip
 
 PKG_MAINTAINER:=Esa Aprilia Salsabila <esaapriliasalsabila@gmail.com>
