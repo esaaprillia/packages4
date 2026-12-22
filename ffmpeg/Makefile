@@ -234,7 +234,7 @@ CONFIGURE_ARGS = \
 	--pkg-config="pkg-config" \
 	--prefix=/usr \
 	--enable-shared \
-	--enable-static \
+	--disable-static \
 	--disable-debug \
 	--disable-doc \
 	--disable-stripping \
