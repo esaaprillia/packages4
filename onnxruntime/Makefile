@@ -14,7 +14,7 @@ PKG_LICENSE_FILES:=LICENSE
 
 CMAKE_SOURCE_SUBDIR:= cmake
 
-PKG_BUILD_DEPENDS:=eigen nlohmannjson icu boost googletest flatbuffers/host protobuf/host python-pybind11 numpy/host python-nanobind/host
+PKG_BUILD_DEPENDS:=eigen flatbuffers nlohmannjson icu boost googletest flatbuffers/host protobuf/host python-pybind11 numpy/host python-nanobind/host
 PYTHON3_PKG_BUILD:=0
 
 include $(INCLUDE_DIR)/package.mk
@@ -41,7 +41,7 @@ define Package/python3-onnxruntime
   TITLE:=onnxruntime (python3 bindings)
   URL:=https://onnxruntime.ai/
   #DEPENDS:=+libstdcpp +abseil-cpp +cpuinfo +protobuf +re2 +zlib +python3-light +python3-protobuf +python3-ml-dtypes +python3-flatbuffers +python3-numpy +python3-packaging +python3-sympy
-  DEPENDS:=+onnxruntime +python3-light +flatbuffers
+  DEPENDS:=+onnxruntime +python3-light
 endef
 
 define Package/python3-onnxruntime/description
