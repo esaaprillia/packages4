@@ -1,52 +1,92 @@
 include $(TOPDIR)/rules.mk
 
-PKG_NAME:=corrosion
-PKG_VERSION:=0.6.1
+PKG_NAME:=onnxruntime
+PKG_VERSION:=1.32.0
 PKG_RELEASE:=1
 
 PKG_SOURCE:=$(PKG_NAME)-$(PKG_VERSION).tar.gz
-PKG_SOURCE_URL:=https://github.com/corrosion-rs/corrosion/archive/v$(PKG_VERSION)
+PKG_SOURCE_URL:=https://github.com/microsoft/onnxruntime/archive/v$(PKG_VERSION)
 PKG_HASH:=skip
 
 PKG_MAINTAINER:=Esa Aprilia Salsabila <esaapriliasalsabila@gmail.com>
 PKG_LICENSE:=MIT
 PKG_LICENSE_FILES:=LICENSE
 
-CMAKE_BINARY_SUBDIR := build
+CMAKE_SOURCE_SUBDIR:= cmake
 
-PKG_BUILD_DEPENDS:=rust/host
-HOST_BUILD_DEPENDS:=rust/host
-PKG_BUILD_PARALLEL:=1
+PKG_BUILD_DEPENDS:=eigen flatbuffers nlohmannjson icu boost googletest flatbuffers/host protobuf/host python-pybind11 numpy/host python-nanobind/host
+PYTHON3_PKG_BUILD:=0
 
 include $(INCLUDE_DIR)/package.mk
-include $(TOPDIR)/feeds/python/lang/rust/rust-values.mk
-include $(INCLUDE_DIR)/cmake.mk
+include $(INCLUDE_DIR)/nls.mk
+include $(TOPDIR)/feeds/python/lang/python/meson/cmake.mk
+include $(TOPDIR)/feeds/python/lang/python/python3-package.mk
 
-define Package/corrosion
+define Package/onnxruntime
 	SECTION:=libs
 	CATEGORY:=Libraries
-	TITLE:=Marrying Rust and CMake - Easy Rust and C/C++ Integration!
-	DEPENDS:=
-	URL:=https://github.com/corrosion-rs/corrosion
+	TITLE:=ONNX Runtime is a cross-platform inference and training machine-learning accelerator.
+	DEPENDS:=+libstdcpp +abseil-cpp +cpuinfo +protobuf +re2 +zlib $(ICONV_DEPENDS)
+	URL:=https://onnxruntime.ai/
 endef
 
-define Package/corrosion/description
-	Corrosion, formerly known as cmake-cargo, is a tool for integrating Rust into an existing CMake project. Corrosion can automatically import executables, static libraries, and dynamic libraries from a workspace or package manifest (Cargo.toml file).
+define Package/onnxruntime/description
+	ONNX Runtime inference can enable faster customer experiences and lower costs, supporting models from deep learning frameworks such as PyTorch and TensorFlow/Keras as well as classical machine learning libraries such as scikit-learn, LightGBM, XGBoost, etc. ONNX Runtime is compatible with different hardware, drivers, and operating systems, and provides optimal performance by leveraging hardware accelerators where applicable alongside graph optimizations and transforms.
+endef
+
+define Package/python3-onnxruntime
+  SECTION:=lang
+  CATEGORY:=Languages
+  SUBMENU:=Python
+  TITLE:=onnxruntime (python3 bindings)
+  URL:=https://onnxruntime.ai/
+  DEPENDS:=+libstdcpp +abseil-cpp +cpuinfo +protobuf +re2 +zlib +python3-light +python3-protobuf +python3-ml-dtypes +python3-flatbuffers +python3-numpy +python3-packaging +python3-sympy
+endef
+
+define Package/python3-onnxruntime/description
+	ONNX Runtime is a performance-focused scoring engine for Open Neural Network Exchange (ONNX) models.
+endef
+
+TARGET_CFLAGS := $(filter-out -Os -pipe -mcpu=generic,$(TARGET_CFLAGS))
+TARGET_CCFLAGS := $(filter-out -Os -pipe -mcpu=generic,$(TARGET_CCFLAGS))
+TARGET_CXXFLAGS := $(filter-out -Os -pipe -mcpu=generic,$(TARGET_CXXFLAGS))
+
+TARGET_CFLAGS += -Os -pipe -march=armv8-a
+TARGET_CCFLAGS += -Os -pipe -march=armv8-a
+TARGET_CXXFLAGS += -Os -pipe -march=armv8-a -Wno-error=unused-variable -Wno-error=unused-result -Wno-error=deprecated-declarations
+
+define Build/Compile
+	$(call Build/Compile/Default)
+	$(call Py3Build/Compile)
+endef
+
+define Build/Install
+	$(call Build/Install/Default)
+	$(call Py3Build/Install)
 endef
 
 CMAKE_OPTIONS += \
-	-DCORROSION_BUILD_TESTS=OFF \
-	-DCARGO_EXECUTABLE=$(CARGO) \
-	-DRust_COMPILER=$(RUSTC)
-
-CMAKE_HOST_OPTIONS += \
-	-DCORROSION_BUILD_TESTS=OFF \
-	-DCARGO_EXECUTABLE=$(CARGO) \
-	-DRust_COMPILER=$(RUSTC)
+	-DONNX_BUILD_PYTHON=ON \
+	-Donnxruntime_BUILD_SHARED_LIB=ON \
+	-Donnxruntime_BUILD_UNIT_TESTS=ON \
+	-Donnxruntime_ENABLE_PYTHON=ON \
+	-DCMAKE_DISABLE_FIND_PACKAGE_onnx=ON \
+	-DCMAKE_FIND_ROOT_PATH="$(CMAKE_FIND_ROOT_PATH);$(CMAKE_HOST_FIND_ROOT_PATH)" \
+	-DFLATBUFFERS_FLATC_EXECUTABLE="$(STAGING_DIR_HOSTPKG)/bin/flatc" \
+	-DONNX_CUSTOM_PROTOC_EXECUTABLE="$(STAGING_DIR_HOSTPKG)/bin/protoc"
 
 define Build/InstallDev
 	$(call Build/InstallDev/cmake,$(1))
+	$(SED) 's,/usr/include,$$$${prefix}/include,g' $(1)/usr/lib/pkgconfig/libonnxruntime.pc
+	$(SED) 's,/usr/lib,$$$${exec_prefix}/lib,g' $(1)/usr/lib/pkgconfig/libonnxruntime.pc
 endef
 
-$(eval $(call HostBuild))
-$(eval $(call BuildPackage,corrosion))
+define Package/onnxruntime/install
+	$(INSTALL_DIR) $(1)/usr/lib
+	$(CP) $(PKG_INSTALL_DIR)/usr/lib/*.so* $(1)/usr/lib/
+endef
+
+$(eval $(call BuildPackage,onnxruntime))
+$(eval $(call Py3Package,python3-onnxruntime))
+$(eval $(call BuildPackage,python3-onnxruntime))
+$(eval $(call BuildPackage,python3-onnxruntime-src))
