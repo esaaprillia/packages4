@@ -1,14 +1,18 @@
-From 74d7e6e539c9c0d59359feff2e88b7f1d1d2fdfd Mon Sep 17 00:00:00 2001
-From: esaaprillia <esaapriliasalsabila@gmail.com>
-Date: Mon, 21 Dec 2026 15:12:59 +0800
-Subject: [PATCH] Update ort_training_checkpoint.fbs.h
-
----
- .../core/flatbuffers/schema/ort_training_checkpoint.fbs.h   | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/onnxruntime/core/flatbuffers/schema/ort_training_checkpoint.fbs.h b/onnxruntime/core/flatbuffers/schema/ort_training_checkpoint.fbs.h
-index 4b2c950d033..683d2a95fd5 100644
+--- a/onnxruntime/core/flatbuffers/schema/ort.fbs.h
++++ b/onnxruntime/core/flatbuffers/schema/ort.fbs.h
+@@ -8,9 +8,9 @@
+ 
+ // Ensure the included flatbuffers.h is the same version as when this file was
+ // generated, otherwise it may not be compatible.
+-static_assert(FLATBUFFERS_VERSION_MAJOR == 23 &&
+-              FLATBUFFERS_VERSION_MINOR == 5 &&
+-              FLATBUFFERS_VERSION_REVISION == 26,
++static_assert(FLATBUFFERS_VERSION_MAJOR == 25 &&
++              FLATBUFFERS_VERSION_MINOR == 9 &&
++              FLATBUFFERS_VERSION_REVISION == 23,
+              "Non-compatible flatbuffers version included");
+ 
+ namespace onnxruntime {
 --- a/onnxruntime/core/flatbuffers/schema/ort_training_checkpoint.fbs.h
 +++ b/onnxruntime/core/flatbuffers/schema/ort_training_checkpoint.fbs.h
 @@ -8,9 +8,9 @@
@@ -24,3 +28,63 @@ index 4b2c950d033..683d2a95fd5 100644
               "Non-compatible flatbuffers version included");
  
  #include "ort.fbs.h"
+--- a/onnxruntime/core/providers/dml/DmlExecutionProvider/src/External/DirectMLHelpers/OperatorFieldTypes_generated.h
++++ b/onnxruntime/core/providers/dml/DmlExecutionProvider/src/External/DirectMLHelpers/OperatorFieldTypes_generated.h
+@@ -8,9 +8,9 @@
+ 
+ // Ensure the included flatbuffers.h is the same version as when this file was
+ // generated, otherwise it may not be compatible.
+-static_assert(FLATBUFFERS_VERSION_MAJOR == 23 &&
+-              FLATBUFFERS_VERSION_MINOR == 5 &&
+-              FLATBUFFERS_VERSION_REVISION == 26,
++static_assert(FLATBUFFERS_VERSION_MAJOR == 25 &&
++              FLATBUFFERS_VERSION_MINOR == 9 &&
++              FLATBUFFERS_VERSION_REVISION == 23,
+              "Non-compatible flatbuffers version included");
+ 
+ namespace dml {
+--- a/onnxruntime/core/providers/dml/DmlExecutionProvider/src/External/DirectMLHelpers/DmlGraphDesc_generated.h
++++ b/onnxruntime/core/providers/dml/DmlExecutionProvider/src/External/DirectMLHelpers/DmlGraphDesc_generated.h
+@@ -8,9 +8,9 @@
+ 
+ // Ensure the included flatbuffers.h is the same version as when this file was
+ // generated, otherwise it may not be compatible.
+-static_assert(FLATBUFFERS_VERSION_MAJOR == 23 &&
+-              FLATBUFFERS_VERSION_MINOR == 5 &&
+-              FLATBUFFERS_VERSION_REVISION == 26,
++static_assert(FLATBUFFERS_VERSION_MAJOR == 25 &&
++              FLATBUFFERS_VERSION_MINOR == 9 &&
++              FLATBUFFERS_VERSION_REVISION == 23,
+              "Non-compatible flatbuffers version included");
+ 
+ #include "OperatorFieldTypes_generated.h"
+--- a/onnxruntime/test/flatbuffers/flatbuffers_utils_test.fbs.h
++++ b/onnxruntime/test/flatbuffers/flatbuffers_utils_test.fbs.h
+@@ -9,9 +9,9 @@
+ 
+ // Ensure the included flatbuffers.h is the same version as when this file was
+ // generated, otherwise it may not be compatible.
+-static_assert(FLATBUFFERS_VERSION_MAJOR == 23 &&
+-              FLATBUFFERS_VERSION_MINOR == 5 &&
+-              FLATBUFFERS_VERSION_REVISION == 26,
++static_assert(FLATBUFFERS_VERSION_MAJOR == 25 &&
++              FLATBUFFERS_VERSION_MINOR == 9 &&
++              FLATBUFFERS_VERSION_REVISION == 23,
+              "Non-compatible flatbuffers version included");
+ 
+ // manual edit to set include path for this
+--- a/onnxruntime/lora/adapter_format/adapter_schema.fbs.h
++++ b/onnxruntime/lora/adapter_format/adapter_schema.fbs.h
+@@ -7,9 +7,9 @@
+ 
+ // Ensure the included flatbuffers.h is the same version as when this file was
+ // generated, otherwise it may not be compatible.
+-static_assert(FLATBUFFERS_VERSION_MAJOR == 23 &&
+-                  FLATBUFFERS_VERSION_MINOR == 5 &&
+-                  FLATBUFFERS_VERSION_REVISION == 26,
++static_assert(FLATBUFFERS_VERSION_MAJOR == 25 &&
++                  FLATBUFFERS_VERSION_MINOR == 9 &&
++                  FLATBUFFERS_VERSION_REVISION == 23,
+               "Non-compatible flatbuffers version included");
+ 
+ namespace onnxruntime {
