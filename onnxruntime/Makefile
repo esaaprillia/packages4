@@ -72,7 +72,7 @@ CMAKE_OPTIONS += \
 	-Donnxruntime_BUILD_SHARED_LIB=ON \
 	-Donnxruntime_BUILD_UNIT_TESTS=ON \
 	-Donnxruntime_ENABLE_PYTHON=ON \
-	-DPython_NumPy_INCLUDE_DIRS="$(STAGING_DIR)/$(PYTHON3_PKG_DIR)/numpy/_core/include"
+	-DPython_NumPy_INCLUDE_DIRS="$(STAGING_DIR)$(PYTHON3_PKG_DIR)/numpy/_core/include"
 
 define Build/InstallDev
 	$(call Build/InstallDev/cmake,$(1))
