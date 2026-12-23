@@ -14,7 +14,7 @@ PKG_LICENSE_FILES:=LICENSE
 
 CMAKE_SOURCE_SUBDIR:= cmake
 
-PKG_BUILD_DEPENDS:=numpy/host
+PKG_BUILD_DEPENDS:=numpy/host icu
 PYTHON3_PKG_BUILD:=0
 
 include $(INCLUDE_DIR)/package.mk
@@ -47,6 +47,8 @@ endef
 define Package/python3-onnxruntime/description
 	ONNX Runtime is a performance-focused scoring engine for Open Neural Network Exchange (ONNX) models.
 endef
+
+export CMAKE_POLICY_VERSION_MINIMUM=3.5
 
 TARGET_CFLAGS := $(filter-out -Os -pipe -mcpu=generic,$(TARGET_CFLAGS))
 TARGET_CCFLAGS := $(filter-out -Os -pipe -mcpu=generic,$(TARGET_CCFLAGS))
