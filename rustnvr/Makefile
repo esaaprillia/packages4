@@ -49,7 +49,7 @@ define Package/rustnvr/install
 	$(INSTALL_DIR) $(1)/etc/rustnvr
 	$(CP) $(PKG_BUILD_DIR)/config.example.toml $(1)/etc/rustnvr/config.toml
 	$(INSTALL_DIR) $(1)/usr/bin
-	$(INSTALL_BIN) $(PKG_BUILD_DIR)/target/$(RUSTUP_TARGET_ARCH)/$(CARGO_PKG_PROFILE)/rustnvr $(1)/usr/bin/
+	$(INSTALL_BIN) $(PKG_BUILD_DIR)/target/$(RUSTC_TARGET_ARCH)/$(CARGO_PKG_PROFILE)/rustnvr $(1)/usr/bin/
 	$(INSTALL_DIR) $(1)/etc/init.d
 	$(INSTALL_BIN) ./files/rustnvr.init $(1)/etc/init.d/rustnvr
 	$(INSTALL_DIR) $(1)/var/lib/rustnvr/web
