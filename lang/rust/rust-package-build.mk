@@ -41,12 +41,11 @@ endif
 # $(2) additional arguments to cargo (optional)
 define Build/Compile/Cargo
 	+$(CARGO_PKG_VARS) \
-	cargo install -v \
+	cargo build -v \
 		--profile $(CARGO_PKG_PROFILE) \
 		--target $(RUSTC_TARGET_ARCH) \
 		$(if $(strip $(RUST_PKG_FEATURES)),--features "$(strip $(RUST_PKG_FEATURES))") \
-		--root $(PKG_INSTALL_DIR) \
-		--path "$(PKG_BUILD_DIR)/$(if $(strip $(1)),$(strip $(1)),$(strip $(MAKE_PATH)))" \
+		--manifest-path "$(PKG_BUILD_DIR)/$(if $(strip $(1)),$(strip $(1)),$(strip $(MAKE_PATH)))/Cargo.toml" \
 		$(if $(filter --jobserver%,$(PKG_JOBS)),,-j1) \
 		$(CARGO_PKG_ARGS) \
 		$(2)
@@ -56,7 +55,7 @@ define RustBinPackage
   ifndef Package/$(1)/install
     define Package/$(1)/install
 	$$(INSTALL_DIR) $$(1)/usr/bin/
-	$$(INSTALL_BIN) $$(PKG_INSTALL_DIR)/bin/* $$(1)/usr/bin/
+	$$(INSTALL_BIN) $$(PKG_BUILD_DIR)/target/$(RUSTC_TARGET_ARCH)/$(CARGO_PKG_PROFILE)/* $$(1)/usr/bin/
     endef
   endif
 endef
