@@ -14,7 +14,7 @@ PKG_LICENSE_FILES:=LICENSE
 
 CMAKE_SOURCE_SUBDIR:= cmake
 
-PKG_BUILD_DEPENDS:=numpy/host icu
+#PKG_BUILD_DEPENDS:=numpy/host icu
 PYTHON3_PKG_BUILD:=0
 
 include $(INCLUDE_DIR)/package.mk
@@ -41,7 +41,7 @@ define Package/python3-onnxruntime
   TITLE:=onnxruntime (python3 bindings)
   URL:=https://onnxruntime.ai/
   #DEPENDS:=+libstdcpp +re2 +zlib +python3-light +python3-protobuf +python3-ml-dtypes +python3-flatbuffers +python3-numpy +python3-packaging +python3-sympy
-  DEPENDS:=+onnxruntime +python3-light
+  #DEPENDS:=+onnxruntime +python3-light
 endef
 
 define Package/python3-onnxruntime/description
@@ -72,7 +72,7 @@ CMAKE_OPTIONS += \
 	-DONNX_BUILD_PYTHON=ON \
 	-Donnxruntime_BUILD_SHARED_LIB=ON \
 	-Donnxruntime_BUILD_UNIT_TESTS=ON \
-	-Donnxruntime_ENABLE_PYTHON=ON \
+	-Donnxruntime_ENABLE_PYTHON=OFF \
 	-DPython_NumPy_INCLUDE_DIRS="$(HOST_PYTHON3_PKG_DIR)/numpy/_core/include"
 
 define Build/InstallDev
@@ -87,6 +87,6 @@ define Package/onnxruntime/install
 endef
 
 $(eval $(call BuildPackage,onnxruntime))
-$(eval $(call Py3Package,python3-onnxruntime))
-$(eval $(call BuildPackage,python3-onnxruntime))
-$(eval $(call BuildPackage,python3-onnxruntime-src))
+#$(eval $(call Py3Package,python3-onnxruntime))
+#$(eval $(call BuildPackage,python3-onnxruntime))
+#$(eval $(call BuildPackage,python3-onnxruntime-src))
