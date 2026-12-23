@@ -14,7 +14,7 @@ PKG_LICENSE_FILES:=LICENSE
 
 CMAKE_SOURCE_SUBDIR:= cmake
 
-#PKG_BUILD_DEPENDS:=numpy/host icu
+PKG_BUILD_DEPENDS:=python3
 PYTHON3_PKG_BUILD:=0
 
 include $(INCLUDE_DIR)/package.mk
@@ -71,8 +71,7 @@ endef
 CMAKE_OPTIONS += \
 	-Donnxruntime_BUILD_SHARED_LIB=ON \
 	-Donnxruntime_BUILD_UNIT_TESTS=ON \
-	-Donnxruntime_ENABLE_PYTHON=OFF \
-	-DPython_NumPy_INCLUDE_DIRS="$(HOST_PYTHON3_PKG_DIR)/numpy/_core/include"
+	-Donnxruntime_ENABLE_PYTHON=OFF
 
 define Build/InstallDev
 	$(call Build/InstallDev/cmake,$(1))
