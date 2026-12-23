@@ -51,6 +51,7 @@ define Build/InstallDev
 	$(LN) ../../usr/bin/numpy-config $(2)/bin/numpy-config
 	$(INSTALL_DIR) $(1)/$(PYTHON3_PKG_DIR)
 	$(CP) $(PKG_INSTALL_DIR)/$(PYTHON3_PKG_DIR)/* $(1)/$(PYTHON3_PKG_DIR)/
+	ls $(STAGING_DIR)/$(PYTHON3_PKG_DIR)/numpy/*
 endef
 
 $(eval $(call HostBuild))
