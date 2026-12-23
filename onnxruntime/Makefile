@@ -14,7 +14,7 @@ PKG_LICENSE_FILES:=LICENSE
 
 CMAKE_SOURCE_SUBDIR:= cmake
 
-PKG_BUILD_DEPENDS:=eigen flatbuffers nlohmannjson icu boost googletest flatbuffers/host protobuf/host python-pybind11 numpy/host python-nanobind/host
+PKG_BUILD_DEPENDS:=numpy/host
 PYTHON3_PKG_BUILD:=0
 
 include $(INCLUDE_DIR)/package.mk
@@ -26,7 +26,7 @@ define Package/onnxruntime
 	SECTION:=libs
 	CATEGORY:=Libraries
 	TITLE:=ONNX Runtime is a cross-platform inference and training machine-learning accelerator.
-	DEPENDS:=+libstdcpp +abseil-cpp +cpuinfo +protobuf +re2 +zlib $(ICONV_DEPENDS)
+	DEPENDS:=+libstdcpp +re2 +zlib $(ICONV_DEPENDS)
 	URL:=https://onnxruntime.ai/
 endef
 
@@ -40,7 +40,8 @@ define Package/python3-onnxruntime
   SUBMENU:=Python
   TITLE:=onnxruntime (python3 bindings)
   URL:=https://onnxruntime.ai/
-  DEPENDS:=+libstdcpp +abseil-cpp +cpuinfo +protobuf +re2 +zlib +python3-light +python3-protobuf +python3-ml-dtypes +python3-flatbuffers +python3-numpy +python3-packaging +python3-sympy
+  #DEPENDS:=+libstdcpp +re2 +zlib +python3-light +python3-protobuf +python3-ml-dtypes +python3-flatbuffers +python3-numpy +python3-packaging +python3-sympy
+  DEPENDS:=+onnxruntime +python3-light
 endef
 
 define Package/python3-onnxruntime/description
@@ -53,7 +54,7 @@ TARGET_CXXFLAGS := $(filter-out -Os -pipe -mcpu=generic,$(TARGET_CXXFLAGS))
 
 TARGET_CFLAGS += -Os -pipe -march=armv8-a
 TARGET_CCFLAGS += -Os -pipe -march=armv8-a
-TARGET_CXXFLAGS += -Os -pipe -march=armv8-a -Wno-error=unused-variable -Wno-error=unused-result -Wno-error=deprecated-declarations
+TARGET_CXXFLAGS += -Os -pipe -march=armv8-a
 
 define Build/Compile
 	$(call Build/Compile/Default)
@@ -69,11 +70,7 @@ CMAKE_OPTIONS += \
 	-DONNX_BUILD_PYTHON=ON \
 	-Donnxruntime_BUILD_SHARED_LIB=ON \
 	-Donnxruntime_BUILD_UNIT_TESTS=ON \
-	-Donnxruntime_ENABLE_PYTHON=ON \
-	-DCMAKE_DISABLE_FIND_PACKAGE_onnx=ON \
-	-DCMAKE_FIND_ROOT_PATH="$(CMAKE_FIND_ROOT_PATH);$(CMAKE_HOST_FIND_ROOT_PATH)" \
-	-DFLATBUFFERS_FLATC_EXECUTABLE="$(STAGING_DIR_HOSTPKG)/bin/flatc" \
-	-DONNX_CUSTOM_PROTOC_EXECUTABLE="$(STAGING_DIR_HOSTPKG)/bin/protoc"
+	-Donnxruntime_ENABLE_PYTHON=ON
 
 define Build/InstallDev
 	$(call Build/InstallDev/cmake,$(1))
