@@ -14,17 +14,18 @@ PKG_LICENSE_FILES:=LICENSE LICENSE-libopus
 
 PKG_BUILD_DIR:=$(BUILD_DIR)/RustNVR-$(PKG_VERSION)
 
-PKG_BUILD_DEPENDS:=rustup/host node/host
+PKG_BUILD_DEPENDS:=rust/host node/host
 PKG_BUILD_PARALLEL:=1
 
 include $(INCLUDE_DIR)/package.mk
-include $(TOPDIR)/feeds/python/lang/rustup/rust-values.mk
+include $(TOPDIR)/feeds/python/lang/rust/rust-package-build.mk
 
 define Package/rustnvr
   SECTION:=net
   CATEGORY:=Network
   TITLE:=Open-source network video recorder (NVR) written in Rust
-  DEPENDS:=$(RUST_ARCH_DEPENDS) +ffmpeg +onnxruntime
+  #DEPENDS:=$(RUST_ARCH_DEPENDS) +ffmpeg +onnxruntime
+  DEPENDS:=$(RUST_ARCH_DEPENDS)
   URL:=https://github.com/Guiyomee/RustNVR
 endef
 
@@ -41,20 +42,14 @@ define Build/Compile
 	$(MAKE_VARS) \
 	$(MAKE_FLAGS) \
 	npm run build
-	cd $(PKG_BUILD_DIR); \
-	$(CARGO_PKG_CONFIG_VARS) \
-	$(CARGO) build -v \
-	$(CARGO_PKG_CONFIG_ARGS) \
-	--target "$(RUSTUP_TARGET_ARCH)" \
-	--profile $(CARGO_PKG_PROFILE) \
-	--manifest-path "$(PKG_BUILD_DIR)/$(MAKE_PATH)/Cargo.toml" --locked
+	$(call Build/Compile/Cargo)
 endef
 
 define Package/rustnvr/install
 	$(INSTALL_DIR) $(1)/etc/rustnvr
 	$(CP) $(PKG_BUILD_DIR)/config.example.toml $(1)/etc/rustnvr/config.toml
 	$(INSTALL_DIR) $(1)/usr/bin
-	$(INSTALL_BIN) $(PKG_BUILD_DIR)/target/$(RUSTUP_TARGET_ARCH)/release/rustnvr $(1)/usr/bin/
+	$(INSTALL_BIN) $(PKG_BUILD_DIR)/target/$(RUSTUP_TARGET_ARCH)/$(CARGO_PKG_PROFILE)/rustnvr $(1)/usr/bin/
 	$(INSTALL_DIR) $(1)/etc/init.d
 	$(INSTALL_BIN) ./files/rustnvr.init $(1)/etc/init.d/rustnvr
 	$(INSTALL_DIR) $(1)/var/lib/rustnvr/web
