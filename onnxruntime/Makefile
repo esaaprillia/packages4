@@ -41,7 +41,7 @@ define Package/python3-onnxruntime
   TITLE:=onnxruntime (python3 bindings)
   URL:=https://onnxruntime.ai/
   #DEPENDS:=+libstdcpp +re2 +zlib +python3-light +python3-protobuf +python3-ml-dtypes +python3-flatbuffers +python3-numpy +python3-packaging +python3-sympy
-  #DEPENDS:=+onnxruntime +python3-light
+  DEPENDS:=+onnxruntime +python3-light
 endef
 
 define Package/python3-onnxruntime/description
