@@ -26,7 +26,7 @@ define Package/onnxruntime
 	SECTION:=libs
 	CATEGORY:=Libraries
 	TITLE:=ONNX Runtime is a cross-platform inference and training machine-learning accelerator.
-	DEPENDS:=+libstdcpp +re2 +zlib $(ICONV_DEPENDS)
+	DEPENDS:=+libstdcpp +zlib $(ICONV_DEPENDS)
 	URL:=https://onnxruntime.ai/
 endef
 
@@ -73,7 +73,7 @@ CMAKE_OPTIONS += \
 	-Donnxruntime_BUILD_SHARED_LIB=ON \
 	-Donnxruntime_BUILD_UNIT_TESTS=ON \
 	-Donnxruntime_ENABLE_PYTHON=ON \
-	-DCMAKE_FIND_ROOT_PATH="$(CMAKE_FIND_ROOT_PATH);$(STAGING_DIR_HOSTPKG)/bin"
+	-DPython_NumPy_INCLUDE_DIRS="$(HOST_PYTHON3_PKG_DIR)/numpy/_core/include"
 
 define Build/InstallDev
 	$(call Build/InstallDev/cmake,$(1))
