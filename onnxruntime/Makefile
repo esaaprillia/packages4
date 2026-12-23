@@ -70,7 +70,8 @@ CMAKE_OPTIONS += \
 	-DONNX_BUILD_PYTHON=ON \
 	-Donnxruntime_BUILD_SHARED_LIB=ON \
 	-Donnxruntime_BUILD_UNIT_TESTS=ON \
-	-Donnxruntime_ENABLE_PYTHON=ON
+	-Donnxruntime_ENABLE_PYTHON=ON \
+	-DCMAKE_FIND_ROOT_PATH="$(CMAKE_FIND_ROOT_PATH);$(STAGING_DIR_HOSTPKG)/bin"
 
 define Build/InstallDev
 	$(call Build/InstallDev/cmake,$(1))
