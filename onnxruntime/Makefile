@@ -14,7 +14,7 @@ PKG_LICENSE_FILES:=LICENSE
 
 CMAKE_SOURCE_SUBDIR:= cmake
 
-PKG_BUILD_DEPENDS:=python3 numpy
+PKG_BUILD_DEPENDS:=python3 numpy/host
 PYTHON3_PKG_BUILD:=0
 
 include $(INCLUDE_DIR)/package.mk
@@ -73,7 +73,7 @@ CMAKE_OPTIONS += \
 	-Donnxruntime_BUILD_UNIT_TESTS=ON \
 	-Donnxruntime_ENABLE_PYTHON=ON \
 	-DCMAKE_FIND_ROOT_PATH="$(CMAKE_FIND_ROOT_PATH);$(PYTHON3_LIB_DIR);$(STAGING_DIR)$(PYTHON3_PKG_DIR)" \
-	-DPython_NumPy_INCLUDE_DIRS="$(STAGING_DIR)$(PYTHON3_PKG_DIR)/numpy/_core/include"
+	-DPython_NumPy_INCLUDE_DIRS="$(HOST_PYTHON3_PKG_DIR)/numpy/_core/include"
 
 define Build/InstallDev
 	$(call Build/InstallDev/cmake,$(1))
