@@ -14,7 +14,7 @@ PKG_LICENSE_FILES:=LICENSE
 
 CMAKE_SOURCE_SUBDIR:= cmake
 
-PKG_BUILD_DEPENDS:=python3 numpy/host
+PKG_BUILD_DEPENDS:=python3
 PYTHON3_PKG_BUILD:=0
 
 include $(INCLUDE_DIR)/package.mk
@@ -58,22 +58,20 @@ TARGET_CFLAGS += -Os -pipe -march=armv8-a
 TARGET_CCFLAGS += -Os -pipe -march=armv8-a
 TARGET_CXXFLAGS += -Os -pipe -march=armv8-a
 
-define Build/Compile
-	$(call Build/Compile/Default)
-	$(call Py3Build/Compile)
-endef
+#define Build/Compile
+#	$(call Build/Compile/Default)
+#	$(call Py3Build/Compile)
+#endef
 
-define Build/Install
-	$(call Build/Install/Default)
-	$(call Py3Build/Install)
-endef
+#define Build/Install
+#	$(call Build/Install/Default)
+#	$(call Py3Build/Install)
+#endef
 
 CMAKE_OPTIONS += \
 	-Donnxruntime_BUILD_SHARED_LIB=ON \
 	-Donnxruntime_BUILD_UNIT_TESTS=ON \
-	-Donnxruntime_ENABLE_PYTHON=ON \
-	-DCMAKE_FIND_ROOT_PATH="$(CMAKE_FIND_ROOT_PATH);$(PYTHON3_LIB_DIR);$(STAGING_DIR)$(PYTHON3_PKG_DIR)" \
-	-DPython_NumPy_INCLUDE_DIRS="$(HOST_PYTHON3_PKG_DIR)/numpy/_core/include"
+	-Donnxruntime_ENABLE_PYTHON=OFF
 
 define Build/InstallDev
 	$(call Build/InstallDev/cmake,$(1))
@@ -87,6 +85,6 @@ define Package/onnxruntime/install
 endef
 
 $(eval $(call BuildPackage,onnxruntime))
-$(eval $(call Py3Package,python3-onnxruntime))
-$(eval $(call BuildPackage,python3-onnxruntime))
-$(eval $(call BuildPackage,python3-onnxruntime-src))
+#$(eval $(call Py3Package,python3-onnxruntime))
+#$(eval $(call BuildPackage,python3-onnxruntime))
+#$(eval $(call BuildPackage,python3-onnxruntime-src))
