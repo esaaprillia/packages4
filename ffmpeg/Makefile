@@ -230,11 +230,10 @@ CONFIGURE_ARGS = \
 	--cross-prefix="$(TARGET_CROSS)" \
 	--arch="$(ARCH)" \
 	--target-os=linux \
-	--ld="$(TARGET_CC)" \
 	--pkg-config="pkg-config" \
 	--prefix=/usr \
 	--enable-shared \
-	--disable-static \
+	--enable-static \
 	--disable-debug \
 	--disable-doc \
 	--disable-stripping \
@@ -311,7 +310,7 @@ define Build/InstallDev
 	$(INSTALL_DIR) $(1)/usr/include 
 	$(CP) $(PKG_INSTALL_DIR)/usr/include/* $(1)/usr/include/
 	$(INSTALL_DIR) $(1)/usr/lib
-	$(CP) $(PKG_INSTALL_DIR)/usr/lib/*.so* $(1)/usr/lib/
+	$(CP) $(PKG_INSTALL_DIR)/usr/lib/{*.so*,*.a} $(1)/usr/lib/
 	$(INSTALL_DIR) $(1)/usr/lib/pkgconfig
 	$(CP) $(PKG_INSTALL_DIR)/usr/lib/pkgconfig/libav*.pc $(1)/usr/lib/pkgconfig/
 	$(CP) $(PKG_INSTALL_DIR)/usr/lib/pkgconfig/libsw*.pc $(1)/usr/lib/pkgconfig/
