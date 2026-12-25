@@ -24,7 +24,7 @@ define Package/ambersight
   SECTION:=net
   CATEGORY:=Network
   TITLE:=Self-hosted camera recording and AI detection server in Rust for Windows, Linux and macOS
-  DEPENDS:=$(RUST_ARCH_DEPENDS)
+  DEPENDS:=$(RUST_ARCH_DEPENDS) +libstdcpp
   URL:=https://github.com/HuskerMinion/AmberSight
 endef
 
