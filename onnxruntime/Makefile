@@ -75,7 +75,8 @@ TARGET_LDFLAGS += -Wl,--copy-dt-needed-entries
 CMAKE_OPTIONS += \
 	-Donnxruntime_BUILD_SHARED_LIB=ON \
 	-Donnxruntime_BUILD_UNIT_TESTS=ON \
-	-Donnxruntime_ENABLE_PYTHON=OFF
+	-Donnxruntime_ENABLE_PYTHON=OFF \
+	-Donnxruntime_USE_NEURAL_SPEED=OFF
 
 define Build/InstallDev
 	$(call Build/InstallDev/cmake,$(1))
