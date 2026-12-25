@@ -50,7 +50,7 @@ RUSTUP_ARGS = \
 	--profile complete \
 	--no-modify-path \
 	--default-host $(RUSTUP_HOST_ARCH) \
-	--default-toolchain nightly
+	--default-toolchain stable
 
 define Host/Uninstall
 	$(RM) -r $(CARGO_HOME)
