@@ -54,9 +54,13 @@ TARGET_CFLAGS := $(filter-out -Os -pipe -mcpu=generic,$(TARGET_CFLAGS))
 TARGET_CCFLAGS := $(filter-out -Os -pipe -mcpu=generic,$(TARGET_CCFLAGS))
 TARGET_CXXFLAGS := $(filter-out -Os -pipe -mcpu=generic,$(TARGET_CXXFLAGS))
 
-TARGET_CFLAGS += -Os -pipe -march=armv8-a
-TARGET_CCFLAGS += -Os -pipe -march=armv8-a
-TARGET_CXXFLAGS += -Os -pipe -march=armv8-a
+TARGET_CFLAGS += -Os -pipe -march=armv8-a -O2 -flto=auto
+TARGET_CCFLAGS += -Os -pipe -march=armv8-a -O2 -flto=auto
+TARGET_CXXFLAGS += -Os -pipe -march=armv8-a -O2 -Wno-deprecated-declarations -Wno-error=template-id-cdtor -flto=auto -U_FORTIFY_SOURCE
+
+#TARGET_CFLAGS += -O2 -flto=auto
+#TARGET_CXXFLAGS += -O2 -Wno-deprecated-declarations -Wno-error=template-id-cdtor -flto=auto -U_FORTIFY_SOURCE
+TARGET_LDFLAGS += -Wl,--copy-dt-needed-entries
 
 #define Build/Compile
 #	$(call Build/Compile/Default)
