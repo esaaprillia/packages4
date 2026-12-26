@@ -15,6 +15,7 @@ PKG_LICENSE:=GPLv3
 PKG_LICENSE_FILES:=LICENSE.txt
 
 PKG_INSTALL:=1
+PKG_FIXUP:=autoreconf
 
 include $(INCLUDE_DIR)/package.mk
 
@@ -30,10 +31,8 @@ define Package/ccminer/description
 ARM CPU ONLY CCminer Verushash2.2
 endef
 
-define Build/Configure
-	(cd $(PKG_BUILD_DIR); ./autogen.sh );
-	$(call Build/Configure/Default)
-endef
+TARGET_CFLAGS +="-O3"
+TARGET_CXXFLAGS +="-O3 -D_REENTRANT -falign-functions=16 -falign-jumps=16 -falign-labels=16"
 
 define Package/ccminer/install
 	$(INSTALL_DIR) $(1)/usr/bin/
