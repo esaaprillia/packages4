@@ -30,8 +30,8 @@ define Package/ccminer/description
 ARM CPU ONLY CCminer Verushash2.2
 endef
 
-TARGET_CFLAGS +="-O3"
-TARGET_CXXFLAGS +="-O3 -D_REENTRANT -falign-functions=16 -falign-jumps=16 -falign-labels=16"
+TARGET_CFLAGS +=-O3
+TARGET_CXXFLAGS +=-O3 -D_REENTRANT -falign-functions=16 -falign-jumps=16 -falign-labels=16
 
 define Build/Configure
 	(cd $(PKG_BUILD_DIR); ./autogen.sh );
