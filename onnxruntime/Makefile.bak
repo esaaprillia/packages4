@@ -26,7 +26,7 @@ define Package/onnxruntime
 	SECTION:=libs
 	CATEGORY:=Libraries
 	TITLE:=ONNX Runtime is a cross-platform inference and training machine-learning accelerator.
-	DEPENDS:=+libstdcpp +abseil-cpp +cpuinfo +protobuf +re2 +zlib $(ICONV_DEPENDS)
+	DEPENDS:=+libstdcpp +abseil-cpp +cpuinfo +protobuf-lite +re2 +zlib $(ICONV_DEPENDS)
 	URL:=https://onnxruntime.ai/
 endef
 
@@ -40,7 +40,7 @@ define Package/python3-onnxruntime
   SUBMENU:=Python
   TITLE:=onnxruntime (python3 bindings)
   URL:=https://onnxruntime.ai/
-  DEPENDS:=+libstdcpp +abseil-cpp +cpuinfo +protobuf +re2 +zlib +python3-light +python3-protobuf +python3-ml-dtypes +python3-flatbuffers +python3-numpy +python3-packaging +python3-sympy
+  DEPENDS:=+libstdcpp +abseil-cpp +cpuinfo +protobuf-lite +re2 +zlib +python3-light +python3-protobuf +python3-ml-dtypes +python3-flatbuffers +python3-numpy +python3-packaging +python3-sympy
 endef
 
 define Package/python3-onnxruntime/description
