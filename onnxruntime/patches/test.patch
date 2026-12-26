@@ -1,18 +1,5 @@
-Build against the system flatbuffers instead of the bundled 23.5.26 snapshot.
-Two changes:
-  * widen ONNX Runtime's find_package name list (newer flatbuffers ships its
-    CMake config under the name "FlatBuffers"); the 23.5.9 floor is kept and
-    accepts openSUSE's 25.x.
-  * when flatbuffers is taken from the system, its CMake config only exports the
-    shared target flatbuffers::flatbuffers_shared, while ORT links the
-    unsuffixed flatbuffers::flatbuffers -- add that alias.
-The in-tree generated *.fbs.h schemas are regenerated with the system flatc at
-build time (see the spec %build section).
-
-Index: onnxruntime-1.27.0/cmake/external/onnxruntime_external_deps.cmake
-===================================================================
---- onnxruntime-1.27.0.orig/cmake/external/onnxruntime_external_deps.cmake
-+++ onnxruntime-1.27.0/cmake/external/onnxruntime_external_deps.cmake
+--- a/cmake/external/onnxruntime_external_deps.cmake
++++ b/cmake/external/onnxruntime_external_deps.cmake
 @@ -459,7 +459,7 @@ onnxruntime_fetchcontent_declare(
      URL_HASH SHA1=${DEP_SHA1_flatbuffers}
      PATCH_COMMAND ${ONNXRUNTIME_FLATBUFFERS_PATCH_COMMAND}
