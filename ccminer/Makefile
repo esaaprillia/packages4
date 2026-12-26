@@ -31,6 +31,11 @@ define Package/ccminer/description
 ARM CPU ONLY CCminer Verushash2.2
 endef
 
+define Build/Prepare
+	$(call Build/Prepare/Default)
+	$(RM) $(PKG_BUILD_DIR)/{Makefile.in,config.status}
+endef
+
 TARGET_CFLAGS +="-O3"
 TARGET_CXXFLAGS +="-O3 -D_REENTRANT -falign-functions=16 -falign-jumps=16 -falign-labels=16"
 
