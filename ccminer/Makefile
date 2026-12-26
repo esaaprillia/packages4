@@ -23,7 +23,7 @@ define Package/ccminer
   CATEGORY:=Network
   TITLE:=CPU ONLY CCminer Verushash2.2
   URL:=https://github.com/monkins1010/ccminer
-  DEPENDS:=+libpthread +libncurses +jansson +zlib +libstdcpp +getopt +curl +libopenssl
+  DEPENDS:=+libpthread +libncurses +jansson +zlib +libstdcpp +libcurl +libopenssl
 endef
 
 define Package/ccminer/description
