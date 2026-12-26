@@ -34,6 +34,11 @@ endef
 TARGET_CFLAGS +="-O3"
 TARGET_CXXFLAGS +="-O3 -D_REENTRANT -falign-functions=16 -falign-jumps=16 -falign-labels=16"
 
+define Build/Configure
+	(cd $(PKG_BUILD_DIR); ./autogen.sh );
+	$(call Build/Configure/Default)
+endef
+
 define Package/ccminer/install
 	$(INSTALL_DIR) $(1)/usr/bin/
 	$(INSTALL_BIN) $(PKG_INSTALL_DIR)/usr/bin/ccminer $(1)/usr/bin/
