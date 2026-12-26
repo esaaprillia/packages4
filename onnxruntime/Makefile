@@ -14,7 +14,7 @@ PKG_LICENSE_FILES:=LICENSE
 
 CMAKE_SOURCE_SUBDIR:= cmake
 
-PKG_BUILD_DEPENDS:=eigen flatbuffers/host nlohmannjson icu boost googletest flatbuffers/host protobuf/host python-pybind11 numpy/host
+PKG_BUILD_DEPENDS:=eigen nlohmannjson icu boost googletest flatbuffers/host protobuf/host python-pybind11 numpy/host
 PYTHON3_PKG_BUILD:=0
 
 include $(INCLUDE_DIR)/package.mk
