@@ -9,17 +9,7 @@ Origin: https://src.fedoraproject.org/rpms/onnxruntime/blob/f40/f/system-flatbuf
      PATCH_COMMAND ${ONNXRUNTIME_FLATBUFFERS_PATCH_COMMAND}
      EXCLUDE_FROM_ALL
 -    FIND_PACKAGE_ARGS 23.5.9 NAMES Flatbuffers flatbuffers
-+    FIND_PACKAGE_ARGS 23.5.9 NAMES Flatbuffers flatbuffers FlatBuffers
++    FIND_PACKAGE_ARGS 23.5.9 NAMES FlatBuffers
  )
  
  onnxruntime_fetchcontent_makeavailable(flatbuffers)
-@@ -556,7 +556,8 @@
-   FIND_PACKAGE_ARGS NAMES ONNX onnx
- )
- 
--onnxruntime_fetchcontent_makeavailable(onnx)
-+# onnxruntime_fetchcontent_makeavailable(onnx)
-+find_package(ONNX REQUIRED)
- 
- if(TARGET ONNX::onnx AND NOT TARGET onnx)
-   message(STATUS "Aliasing ONNX::onnx to onnx")
