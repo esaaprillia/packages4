@@ -16,7 +16,7 @@ index cd07d234717..f54f9c0e684 100644
  if(NOT flatbuffers_FOUND)
    if(NOT TARGET flatbuffers::flatbuffers)
 -    add_library(flatbuffers::flatbuffers ALIAS flatbuffers)
-+    add_library(flatbuffers::flatbuffers ALIAS flatbuffers::flatbuffers_shared)
++    add_library(flatbuffers::flatbuffers ALIAS flatbuffers_shared)
    endif()
    if(TARGET flatc AND NOT TARGET flatbuffers::flatc)
      add_executable(flatbuffers::flatc ALIAS flatc)
