@@ -1,14 +1,25 @@
-diff --git a/cmake/external/onnxruntime_external_deps.cmake b/cmake/external/onnxruntime_external_deps.cmake
-index 0c41945778..39e3fc89e7 100644
+Description: Use system flatbuffers lib (libflatbuffers-dev)
+Forwarded: not-needed
+Origin: https://src.fedoraproject.org/rpms/onnxruntime/blob/f40/f/system-flatbuffers.patch
+
 --- a/cmake/external/onnxruntime_external_deps.cmake
 +++ b/cmake/external/onnxruntime_external_deps.cmake
-@@ -289,6 +289,9 @@ namespace std { using ::getenv; }
-       target_compile_options(flatc PRIVATE /FI${CMAKE_BINARY_DIR}/gdk_cstdlib_wrapper.h)
-     endif()
-   endif()
-+else()
-+  add_executable(flatc ALIAS flatbuffers::flatc)
-+  add_library(flatbuffers::flatbuffers ALIAS flatbuffers::flatbuffers_shared)
- endif()
+@@ -488,7 +488,7 @@
+     URL_HASH SHA1=${DEP_SHA1_flatbuffers}
+     PATCH_COMMAND ${ONNXRUNTIME_FLATBUFFERS_PATCH_COMMAND}
+     EXCLUDE_FROM_ALL
+-    FIND_PACKAGE_ARGS 23.5.9 NAMES Flatbuffers flatbuffers
++    FIND_PACKAGE_ARGS 23.5.9 NAMES Flatbuffers flatbuffers FlatBuffers
+ )
  
- if (onnxruntime_BUILD_UNIT_TESTS)
+ onnxruntime_fetchcontent_makeavailable(flatbuffers)
+@@ -556,7 +556,8 @@
+   FIND_PACKAGE_ARGS NAMES ONNX onnx
+ )
+ 
+-onnxruntime_fetchcontent_makeavailable(onnx)
++# onnxruntime_fetchcontent_makeavailable(onnx)
++find_package(ONNX REQUIRED)
+ 
+ if(TARGET ONNX::onnx AND NOT TARGET onnx)
+   message(STATUS "Aliasing ONNX::onnx to onnx")
