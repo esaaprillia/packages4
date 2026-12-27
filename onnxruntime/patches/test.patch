@@ -17,8 +17,8 @@
 +  # Downstream (openSUSE): system flatbuffers' CMake config exports only the
 +  # shared target flatbuffers::flatbuffers_shared; ORT links the unsuffixed
 +  # flatbuffers::flatbuffers, so alias it.
-+  if(TARGET flatbuffers::flatbuffers_shared AND NOT TARGET flatbuffers::flatbuffers)
-+    add_library(flatbuffers::flatbuffers ALIAS flatbuffers::flatbuffers_shared)
++  add_executable(flatc ALIAS flatbuffers::flatc)
++  add_library(flatbuffers::flatbuffers ALIAS flatbuffers::flatbuffers_shared)
 +  endif()
  endif()
  endif()
