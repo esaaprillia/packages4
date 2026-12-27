@@ -24,7 +24,7 @@ define Package/rustnvr
   SECTION:=net
   CATEGORY:=Network
   TITLE:=Open-source network video recorder (NVR) written in Rust
-  DEPENDS:=$(RUST_ARCH_DEPENDS)
+  DEPENDS:=$(RUST_ARCH_DEPENDS) +ffmpeg
   URL:=https://github.com/Guiyomee/RustNVR
 endef
 
