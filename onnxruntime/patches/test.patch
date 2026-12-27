@@ -1,22 +1,14 @@
-From 9fdd172344337d4d933c7847ae07ad75f97c851a Mon Sep 17 00:00:00 2001
-From: esaaprillia <esaapriliasalsabila@gmail.com>
-Date: Sun, 27 Dec 2026 05:30:15 +0000
-Subject: [PATCH] Update onnxruntime_external_deps.cmake
-
----
- cmake/external/onnxruntime_external_deps.cmake | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
 diff --git a/cmake/external/onnxruntime_external_deps.cmake b/cmake/external/onnxruntime_external_deps.cmake
-index cd07d234717..f54f9c0e684 100644
+index 0c41945778..39e3fc89e7 100644
 --- a/cmake/external/onnxruntime_external_deps.cmake
 +++ b/cmake/external/onnxruntime_external_deps.cmake
-@@ -494,7 +494,7 @@ onnxruntime_fetchcontent_declare(
- onnxruntime_fetchcontent_makeavailable(flatbuffers)
- if(NOT flatbuffers_FOUND)
-   if(NOT TARGET flatbuffers::flatbuffers)
--    add_library(flatbuffers::flatbuffers ALIAS flatbuffers)
-+    add_library(flatbuffers::flatbuffers ALIAS flatbuffers_shared)
+@@ -289,6 +289,9 @@ namespace std { using ::getenv; }
+       target_compile_options(flatc PRIVATE /FI${CMAKE_BINARY_DIR}/gdk_cstdlib_wrapper.h)
+     endif()
    endif()
-   if(TARGET flatc AND NOT TARGET flatbuffers::flatc)
-     add_executable(flatbuffers::flatc ALIAS flatc)
++else()
++  add_executable(flatc ALIAS flatbuffers::flatc)
++  add_library(flatbuffers::flatbuffers ALIAS flatbuffers::flatbuffers_shared)
+ endif()
+ 
+ if (onnxruntime_BUILD_UNIT_TESTS)
