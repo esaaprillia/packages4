@@ -1,7 +1,7 @@
 include $(TOPDIR)/rules.mk
 
 PKG_NAME:=date
-PKG_VERSION:=3.0.4
+PKG_VERSION:=3.0.6
 PKG_RELEASE:=1
 
 PKG_SOURCE:=$(PKG_NAME)-$(PKG_VERSION).tar.gz
@@ -33,8 +33,7 @@ CMAKE_OPTIONS += \
 	-DBUILD_SHARED_LIBS=true \
 	-DBUILD_TZ_LIB=true \
 	-DUSE_SYSTEM_TZ_DB=true \
-	-DENABLE_DATE_TESTING=true \
-	-Wno-dev
+	-DENABLE_DATE_TESTING=true
 
 define Build/InstallDev
 	$(call Build/InstallDev/cmake,$(1))
