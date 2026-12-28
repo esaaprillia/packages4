@@ -31,6 +31,9 @@ define Package/safeint/description
 	SafeInt is a class library for C++ that manages integer overflows.
 endef
 
+CMAKE_OPTIONS += \
+	-DSAFEINT_BUILD_TESTING=OFF
+
 define Build/InstallDev
 	$(call Build/InstallDev/cmake,$(1))
 endef
