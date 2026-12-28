@@ -1,15 +1,27 @@
-Description: Use system flatbuffers lib (libflatbuffers-dev)
-Forwarded: not-needed
-Origin: https://src.fedoraproject.org/rpms/onnxruntime/blob/f40/f/system-flatbuffers.patch
+From 003d7976fb6dd8ce81a892cc6df86c02c0d617df Mon Sep 17 00:00:00 2001
+From: esaaprillia <esaapriliasalsabila@gmail.com>
+Date: Mon, 28 Dec 2026 00:16:33 +0000
+Subject: [PATCH] Update onnxruntime_external_deps.cmake
 
+---
+ cmake/external/onnxruntime_external_deps.cmake | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/cmake/external/onnxruntime_external_deps.cmake b/cmake/external/onnxruntime_external_deps.cmake
+index cd07d234717..be8a445b3a8 100644
 --- a/cmake/external/onnxruntime_external_deps.cmake
 +++ b/cmake/external/onnxruntime_external_deps.cmake
-@@ -488,7 +488,7 @@
-     URL_HASH SHA1=${DEP_SHA1_flatbuffers}
-     PATCH_COMMAND ${ONNXRUNTIME_FLATBUFFERS_PATCH_COMMAND}
-     EXCLUDE_FROM_ALL
--    FIND_PACKAGE_ARGS 23.5.9 NAMES Flatbuffers flatbuffers
-+    FIND_PACKAGE_ARGS 23.5.9 NAMES FlatBuffers
- )
+@@ -516,6 +516,13 @@ namespace std { using ::getenv; }
+       target_compile_options(flatc PRIVATE /FI${CMAKE_BINARY_DIR}/gdk_cstdlib_wrapper.h)
+     endif()
+   endif()
++else()
++if(TARGET flatbuffers::flatbuffers_shared AND NOT TARGET flatbuffers::flatbuffers)
++  add_library(flatbuffers::flatbuffers INTERFACE IMPORTED)
++  set_target_properties(flatbuffers::flatbuffers PROPERTIES
++    INTERFACE_LINK_LIBRARIES "flatbuffers::flatbuffers_shared"
++  )
++endif()
+ endif()
+ endif()
  
- onnxruntime_fetchcontent_makeavailable(flatbuffers)
