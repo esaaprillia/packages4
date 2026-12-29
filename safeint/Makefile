@@ -13,7 +13,7 @@ PKG_LICENSE:=MIT
 PKG_LICENSE_FILES:=LICENSE
 
 PKG_BUILD_DIR:=$(BUILD_DIR)/SafeInt-$(PKG_VERSION)
-#CMAKE_BINARY_SUBDIR := build
+CMAKE_BINARY_SUBDIR := build
 
 PKG_BUILD_PARALLEL:=1
 
@@ -32,7 +32,7 @@ define Package/safeint/description
 endef
 
 CMAKE_OPTIONS += \
-	-DSAFEINT_BUILD_TESTING=ON
+	-DSAFEINT_BUILD_TESTING=OFF
 
 define Build/InstallDev
 	$(call Build/InstallDev/cmake,$(1))
