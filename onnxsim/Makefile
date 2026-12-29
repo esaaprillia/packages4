@@ -48,7 +48,14 @@ define Package/python3-onnxsim/description
 endef
 
 CMAKE_OPTIONS += \
-	-DONNXSIM_PYTHON=ON -DONNXSIM_BUILTIN_ORT=OFF
+	-DONNXSIM_PYTHON=ON \
+	-DONNXSIM_BUILTIN_ORT=OFF \
+	-DONNXSIM_PREBUILT_ORT=ON \
+	-DONNX_OPT_USE_SYSTEM_PROTOBUF=ON \
+	-DONNXSIM_ORT_HOME="$(STAGING_DIR)/usr" \
+	-DONNXRUNTIME_LIB_DIR="$(STAGING_DIR)/usr/lib" \
+	-DONNXRUNTIME_INCLUDE_DIR="$(STAGING_DIR)/usr/include/onnxruntime" \
+	-DONNX_CUSTOM_PROTOC_EXECUTABLE="$(STAGING_DIR_HOSTPKG)/bin/protoc"
 
 define Build/InstallDev
 	$(call Build/InstallDev/cmake,$(1))
