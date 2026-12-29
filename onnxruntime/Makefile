@@ -14,7 +14,7 @@ PKG_LICENSE_FILES:=LICENSE
 
 CMAKE_SOURCE_SUBDIR:= cmake
 
-PKG_BUILD_DEPENDS:=eigen flatbuffers nlohmannjson boost googletest flatbuffers/host protobuf/host python-pybind11 numpy/host python-nanobind/host
+PKG_BUILD_DEPENDS:=date microsoft-gsl safeint dlpack cpuinfo eigen flatbuffers nlohmannjson boost googletest flatbuffers/host protobuf/host python-pybind11 numpy/host python-nanobind/host
 PYTHON3_PKG_BUILD:=0
 
 include $(INCLUDE_DIR)/package.mk
@@ -26,7 +26,7 @@ define Package/onnxruntime
 	SECTION:=libs
 	CATEGORY:=Libraries
 	TITLE:=ONNX Runtime is a cross-platform inference and training machine-learning accelerator.
-	DEPENDS:=+libstdcpp +abseil-cpp +cpuinfo +protobuf-lite +re2 +zlib $(ICONV_DEPENDS)
+	DEPENDS:=+libstdcpp +abseil-cpp +protobuf-lite +re2 +zlib $(ICONV_DEPENDS)
 	URL:=https://onnxruntime.ai/
 endef
 
@@ -40,7 +40,7 @@ define Package/python3-onnxruntime
   SUBMENU:=Python
   TITLE:=onnxruntime (python3 bindings)
   URL:=https://onnxruntime.ai/
-  DEPENDS:=+libstdcpp +abseil-cpp +cpuinfo +protobuf-lite +re2 +zlib +python3-light +python3-protobuf +python3-ml-dtypes +python3-flatbuffers +python3-numpy +python3-packaging +python3-sympy
+  DEPENDS:=+libstdcpp +abseil-cpp +protobuf-lite +re2 +zlib +python3-light +python3-protobuf +python3-ml-dtypes +python3-flatbuffers +python3-numpy +python3-packaging +python3-sympy
 endef
 
 define Package/python3-onnxruntime/description
