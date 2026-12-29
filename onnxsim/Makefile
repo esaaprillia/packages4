@@ -26,7 +26,7 @@ define Package/onnxsim
 	SECTION:=libs
 	CATEGORY:=Libraries
 	TITLE:=Simplify your onnx model
-	DEPENDS:=+libstdcpp
+	DEPENDS:=+libstdcpp +onnxruntime
 	URL:=https://github.com/onnxsim/onnxsim
 endef
 
@@ -48,7 +48,7 @@ define Package/python3-onnxsim/description
 endef
 
 CMAKE_OPTIONS += \
-	-DONNXSIM_PYTHON=ON
+	-DONNXSIM_PYTHON=ON -DONNXSIM_BUILTIN_ORT=OFF
 
 define Build/InstallDev
 	$(call Build/InstallDev/cmake,$(1))
