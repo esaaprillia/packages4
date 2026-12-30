@@ -66,7 +66,6 @@ define Build/Install
 endef
 
 CMAKE_OPTIONS += \
-	-DONNX_BUILD_PYTHON=ON \
 	-Donnxruntime_BUILD_SHARED_LIB=ON \
 	-Donnxruntime_BUILD_UNIT_TESTS=ON \
 	-Donnxruntime_ENABLE_PYTHON=ON \
