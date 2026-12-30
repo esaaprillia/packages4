@@ -55,6 +55,7 @@ CMAKE_OPTIONS += \
 	-DProtobuf_INCLUDE_DIR="$(STAGING_DIR)/usr/include" \
 	-DProtobuf_LIBRARIES="$(STAGING_DIR)/usr/lib/libprotobuf.so" \
 	-DProtobuf_LITE_LIBRARY="$(STAGING_DIR)/usr/lib/libprotobuf-lite.so" \
+	-DONNX_USE_PROTOBUF_SHARED_LIBS=ON \
 	-DONNXSIM_ORT_HOME="$(STAGING_DIR)/usr" \
 	-DONNXRUNTIME_LIB_DIR="$(STAGING_DIR)/usr/lib" \
 	-DONNXRUNTIME_INCLUDE_DIR="$(STAGING_DIR)/usr/include/onnxruntime" \
