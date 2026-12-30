@@ -39,7 +39,8 @@ CMAKE_OPTIONS += \
 	-DLLAMA_USE_PREBUILT_UI=OFF \
 	-DLLAMA_LIB_INSTALL_DIR=/usr/lib \
 	-DLLAMA_BUILD_UI=ON \
-	-DWORK_DIR="$(PKG_BUILD_DIR)/ui/apps/chat" \
+	-DSTAGE_DIR="$(PKG_BUILD_DIR)/ui/ui-src" \
+	-DWORK_DIR="$(PKG_BUILD_DIR)/ui/ui-src/apps/chat" \
 	-DNPM_EXECUTABLE="$(STAGING_DIR_HOSTPKG)/bin/npm"
 
 define Package/llama.cpp/install
