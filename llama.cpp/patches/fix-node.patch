@@ -1,22 +1,22 @@
-From 0c2e6278957a3cb20cca530aaa8a3bbca78e547f Mon Sep 17 00:00:00 2001
+From 76407bff668482ab2fe5b04a3073085bf95a5789 Mon Sep 17 00:00:00 2001
 From: esaaprillia <esaapriliasalsabila@gmail.com>
-Date: Mon, 14 Sep 2026 09:13:35 +0800
+Date: Thu, 31 Dec 2026 03:50:29 +0800
 Subject: [PATCH] Update package.json
 
 ---
- tools/ui/package.json | 2 +-
+ ui/apps/chat/package.json | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/tools/ui/package.json b/tools/ui/package.json
-index 3c1528997341..d55e16b3fccd 100644
---- a/tools/ui/package.json
-+++ b/tools/ui/package.json
-@@ -4,7 +4,7 @@
- 	"version": "1.0.0",
- 	"type": "module",
+diff --git a/ui/apps/chat/package.json b/ui/apps/chat/package.json
+index 0264e238e16e..865f38b7337e 100644
+--- a/ui/apps/chat/package.json
++++ b/ui/apps/chat/package.json
+@@ -40,7 +40,7 @@
+ 		"access": "public"
+ 	},
  	"scripts": {
 -		"build": "npm run build-pwa-assets && vite build",
 +		"build": "npm run build-pwa-assets && svelte-kit sync && vite build",
  		"build-pwa-assets": "pwa-assets-generator --root . --config pwa-assets.config.ts && pwa-assets-generator --root . --config pwa-assets-dark.config.ts && node scripts/make-icons-circular.js",
  		"dev": "bash scripts/dev.sh",
- 		"preview": "vite preview",
+ 		"dev:chat-only": "VITE_PUBLIC_AGENTIC=false bash scripts/dev.sh",
