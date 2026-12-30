@@ -61,6 +61,7 @@ CMAKE_OPTIONS += \
 	-DONNXRUNTIME_INCLUDE_DIR="$(STAGING_DIR)/usr/include/onnxruntime" \
 	-DProtobuf_DIR="$(STAGING_DIR)/usr/lib/cmake/protobuf" \
 	-DProtobuf_PROTOC_EXECUTABLE="$(STAGING_DIR_HOSTPKG)/bin/protoc" \
+	-DONNX_BUILD_CUSTOM_PROTOBUF=OFF \
 	-DONNX_CUSTOM_PROTOC_EXECUTABLE="$(STAGING_DIR_HOSTPKG)/bin/protoc"
 
 define Build/InstallDev
