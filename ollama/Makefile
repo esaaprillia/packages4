@@ -39,6 +39,9 @@ GO_PKG_LDFLAGS_X:= \
 	$(GO_PKG)/server.mode=release \
 	$(GO_PKG)/version.Version=$(PKG_VERSION)
 
+CMAKE_OPTIONS += \
+	-DOLLAMA_LLAMA_BACKENDS="vulkan"
+
 define Build/Compile
 	$(call GoPackage/Build/Configure)
 	$(call GoPackage/Build/Compile)
