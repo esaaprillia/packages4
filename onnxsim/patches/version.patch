@@ -1,0 +1,57 @@
+From 455ec685301d5383e15bdc9533a9fcaca2f997d0 Mon Sep 17 00:00:00 2001
+From: "github-actions[bot]" <github-actions[bot]@users.noreply.github.com>
+Date: Fri, 18 Dec 2026 23:13:03 +0000
+Subject: [PATCH] chore: bump binding versions to 0.9.0
+
+---
+ VERSION                  | 2 +-
+ npm/onnxsim/package.json | 2 +-
+ rust/Cargo.toml          | 2 +-
+ rust/onnxsim/Cargo.toml  | 2 +-
+ 4 files changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/VERSION b/VERSION
+index 6f4eebdf6..ac39a106c 100644
+--- a/VERSION
++++ b/VERSION
+@@ -1 +1 @@
+-0.8.1
++0.9.0
+diff --git a/npm/onnxsim/package.json b/npm/onnxsim/package.json
+index c524b3d41..b77adbf6a 100644
+--- a/npm/onnxsim/package.json
++++ b/npm/onnxsim/package.json
+@@ -1,6 +1,6 @@
+ {
+   "name": "onnxsim",
+-  "version": "0.8.1",
++  "version": "0.9.0",
+   "description": "Simplify ONNX models — WebAssembly build, with constant folding delegated to onnxruntime-web",
+   "type": "module",
+   "main": "index.mjs",
+diff --git a/rust/Cargo.toml b/rust/Cargo.toml
+index 70d3d0c23..61884b3fc 100644
+--- a/rust/Cargo.toml
++++ b/rust/Cargo.toml
+@@ -3,7 +3,7 @@ resolver = "2"
+ members = ["onnxsim-sys", "onnxsim"]
+ 
+ [workspace.package]
+-version = "0.8.1"
++version = "0.9.0"
+ edition = "2021"
+ license = "Apache-2.0"
+ repository = "https://github.com/onnxsim/onnxsim"
+diff --git a/rust/onnxsim/Cargo.toml b/rust/onnxsim/Cargo.toml
+index e60a60cde..35b0b6998 100644
+--- a/rust/onnxsim/Cargo.toml
++++ b/rust/onnxsim/Cargo.toml
+@@ -13,7 +13,7 @@ categories = ["api-bindings", "science"]
+ keywords = ["onnx", "onnxsim", "simplifier", "machine-learning", "inference"]
+ 
+ [dependencies]
+-onnxsim-sys = { path = "../onnxsim-sys", version = "0.8.1" }
++onnxsim-sys = { path = "../onnxsim-sys", version = "0.9.0" }
+ 
+ [package.metadata.docs.rs]
+ # docs.rs cannot build the native ONNX Runtime stack; skip it and just render docs.
