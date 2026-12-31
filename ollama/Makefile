@@ -53,6 +53,8 @@ define Package/ollama/install
 	$(CP) $(PKG_INSTALL_DIR)/usr/bin/ollama $(1)/usr/bin/
 	$(INSTALL_DIR) $(1)/usr/lib/ollama
 	$(CP) $(PKG_INSTALL_DIR)/usr/lib/ollama/* $(1)/usr/lib/ollama/
+	$(INSTALL_DIR) $(1)/etc/init.d
+	$(INSTALL_BIN) ./files/ollama.init $(1)/etc/init.d/ollama
 endef
 
 $(eval $(call BuildPackage,ollama))
