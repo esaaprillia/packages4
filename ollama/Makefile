@@ -16,7 +16,7 @@ CMAKE_BINARY_SUBDIR := build
 CMAKE_SOURCE_SUBDIR := llama/server
 PKG_BUILD_PARALLEL:=1
 
-PKG_BUILD_DEPENDS:= golang/host
+PKG_BUILD_DEPENDS:= golang/host node/host
 
 include $(INCLUDE_DIR)/package.mk
 include $(INCLUDE_DIR)/cmake.mk
@@ -38,6 +38,11 @@ GO_PKG:=github.com/ollama/ollama
 GO_PKG_LDFLAGS_X:= \
 	$(GO_PKG)/server.mode=release \
 	$(GO_PKG)/version.Version=$(PKG_VERSION)
+
+CMAKE_OPTIONS += \
+	-DLLAMA_USE_PREBUILT_UI=OFF \
+	-DLLAMA_BUILD_UI=ON \
+	-DNPM_EXECUTABLE="$(STAGING_DIR_HOSTPKG)/bin/npm"
 
 define Build/Compile
 	$(call GoPackage/Build/Configure)
