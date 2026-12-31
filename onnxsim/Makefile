@@ -47,7 +47,6 @@ CMAKE_OPTIONS += \
 	-DONNX_CUSTOM_PROTOC_EXECUTABLE="$(STAGING_DIR_HOSTPKG)/bin/protoc"
 
 define Build/Compile
-	$(call Build/Compile/Default)
 	$(call Py3Build/Compile)
 endef
 
