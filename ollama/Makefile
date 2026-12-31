@@ -40,7 +40,7 @@ GO_PKG_LDFLAGS_X:= \
 	$(GO_PKG)/version.Version=$(PKG_VERSION)
 
 CMAKE_OPTIONS += \
-	-DOLLAMA_LLAMA_BACKENDS="vulkan"
+	-DGGML_VULKAN=ON
 
 define Build/Compile
 	$(call GoPackage/Build/Configure)
