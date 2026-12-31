@@ -13,7 +13,7 @@ PKG_LICENSE:=MIT
 PKG_LICENSE_FILES:=LICENSE
 
 CMAKE_BINARY_SUBDIR := build
-CMAKE_SOURCE_SUBDIR := cmake
+CMAKE_SOURCE_SUBDIR := llama/server
 PKG_BUILD_PARALLEL:=1
 
 PKG_BUILD_DEPENDS:= golang/host
@@ -38,9 +38,6 @@ GO_PKG:=github.com/ollama/ollama
 GO_PKG_LDFLAGS_X:= \
 	$(GO_PKG)/server.mode=release \
 	$(GO_PKG)/version.Version=$(PKG_VERSION)
-
-CMAKE_OPTIONS += \
-	-DOLLAMA_HAVE_LLAMA_SERVER=FALSE
 
 define Build/Compile
 	$(call GoPackage/Build/Configure)
