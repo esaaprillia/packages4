@@ -9,7 +9,7 @@ PROG=/usr/bin/ollama
 start_service() {
         mkdir -p /var/lib/ollama
         procd_open_instance
-        procd_set_param env HOME=/var/lib/ollama OLLAMA_MODELS=/var/lib/ollama
+        procd_set_param env OLLAMA_HOST=0.0.0.0:11434 HOME=/var/lib/ollama OLLAMA_MODELS=/var/lib/ollama
         procd_set_param command "$PROG" serve
         procd_set_param respawn
         procd_set_param stdout 1
