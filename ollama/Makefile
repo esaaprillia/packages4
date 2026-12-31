@@ -16,7 +16,7 @@ CMAKE_BINARY_SUBDIR := build
 CMAKE_SOURCE_SUBDIR := llama/server
 PKG_BUILD_PARALLEL:=1
 
-PKG_BUILD_DEPENDS:= golang/host
+PKG_BUILD_DEPENDS:= golang/host shaderc shaderc/host
 
 include $(INCLUDE_DIR)/package.mk
 include $(INCLUDE_DIR)/cmake.mk
@@ -26,7 +26,7 @@ define Package/ollama
 	SECTION:=libs
 	CATEGORY:=Libraries
 	TITLE:=Get up and running with large language models.
-	DEPENDS:=+libstdcpp +libgomp $(GO_ARCH_DEPENDS)
+	DEPENDS:=+libstdcpp +libgomp +vulkan-loader $(GO_ARCH_DEPENDS)
 	URL:=https://github.com/ollama/ollama
 endef
 
