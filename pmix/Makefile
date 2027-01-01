@@ -21,7 +21,7 @@ define Package/pmix
 	SECTION:=libs
 	CATEGORY:=Libraries
 	TITLE:=OpenPMIx Project Repository
-	DEPENDS:=+libstdcpp +libevent2-core +libevent2-pthreads +zlib
+	DEPENDS:=+libstdcpp +libhwloc +libevent2-core +libevent2-pthreads +zlib
 	URL:=https://openpmix.org/
 endef
 
