@@ -21,7 +21,7 @@ define Package/openmpi
 	SECTION:=libs
 	CATEGORY:=Libraries
 	TITLE:=A High Performance Message Passing Library
-	DEPENDS:=+INSTALL_GFORTRAN:libgfortran +libatomic +libhwloc +libevent2-core +libevent2-pthreads +zlib
+	DEPENDS:=+libgfortran +libhwloc +libevent2-core +libevent2-pthreads +libfabric +pmix +ucx +prrte +zlib
 	URL:=https://www.open-mpi.org/
 endef
 
