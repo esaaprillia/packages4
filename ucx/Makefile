@@ -29,6 +29,9 @@ define Package/ucx/description
 	Unified Communication X (UCX) is an award winning, optimized production proven-communication framework for modern, high-bandwidth and low-latency networks.
 endef
 
+CONFIGURE_VARS += ZE_ROOT="$(STAGING_DIR)/usr"
+MAKE_VARS += ZE_ROOT="$(STAGING_DIR)/usr"
+
 CONFIGURE_ARGS += \
 	--prefix=/usr \
 	--sysconfdir=/etc \
@@ -39,8 +42,7 @@ CONFIGURE_ARGS += \
 	--with-ud \
 	--with-dc \
 	--with-mlx5-dv \
-	--enable-mt \
-	--with-ze="$(STAGING_DIR)/usr"
+	--enable-mt
 
 define Build/InstallDev
 	$(INSTALL_DIR) $(1)/usr/include
