@@ -10,7 +10,7 @@ PKG_VERSION:=2.16.0
 PKG_RELEASE:=1
 
 PKG_SOURCE:=$(PKG_NAME)-$(PKG_VERSION).tar.bz2
-PKG_SOURCE_URL:=https://download.open-mpi.org/release/$(PKG_NAME)/v2.13
+PKG_SOURCE_URL:=https://download.open-mpi.org/release/$(PKG_NAME)/v2.16
 PKG_HASH:=skip
 
 PKG_MAINTAINER:=W. Michael Petullo <mike@flyn.org>
