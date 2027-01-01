@@ -21,7 +21,7 @@ define Package/ucx
 	SECTION:=libs
 	CATEGORY:=Libraries
 	TITLE:=Unified Communication X
-	DEPENDS:=+libstdcpp +binutils +zlib +libzstd +libgomp
+	DEPENDS:=+libstdcpp +binutils +zlib +libzstd +libgomp +level-zero
 	URL:=http://www.openucx.org/
 endef
 
@@ -39,7 +39,8 @@ CONFIGURE_ARGS += \
 	--with-ud \
 	--with-dc \
 	--with-mlx5-dv \
-	--enable-mt
+	--enable-mt \
+	--with-ze="$(STAGING_DIR)/usr"
 
 define Build/InstallDev
 	$(INSTALL_DIR) $(1)/usr/include
