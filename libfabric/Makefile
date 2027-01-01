@@ -20,7 +20,7 @@ define Package/libfabric
 	SECTION:=libs
 	CATEGORY:=Libraries
 	TITLE:=Open Fabric Interfaces
-	DEPENDS:=+libstdcpp +numactl
+	DEPENDS:=+libstdcpp +numactl +level-zero
 	URL:=http://libfabric.org/
 endef
 
