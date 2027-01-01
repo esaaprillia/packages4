@@ -26,7 +26,7 @@ define Package/opencv-python
   CATEGORY:=Languages
   SUBMENU:=Python
   TITLE:= Wrapper package for OpenCV python bindings.
-  URL:=https://pypi.org/project/opencv-python/
+  URL:=https://github.com/opencv/opencv-python
   DEPENDS:=+python3 +python3-numpy +ffmpeg +libavif
 endef
 
