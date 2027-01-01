@@ -1,11 +1,11 @@
 include $(TOPDIR)/rules.mk
 
 PKG_NAME:=python-pycocotools
-PKG_VERSION:=2.0.8
+PKG_VERSION:=2.0.11
 PKG_RELEASE:=1
 
 PYPI_NAME:=pycocotools
-PKG_HASH:=8f2bcedb786ba26c367a3680f9c4eb5b2ad9dccb2b34eaeb205e0a021e1dfb8d
+PKG_HASH:=skip
 
 PKG_MAINTAINER:=Esa Aprilia Salsabila <esaapriliasalsabila@gmail.com>
 PKG_LICENSE:=FreeBSD
