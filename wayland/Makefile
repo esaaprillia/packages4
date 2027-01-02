@@ -23,8 +23,8 @@ include $(INCLUDE_DIR)/meson.mk
 define Package/libwayland
   SECTION:=libs
   CATEGORY:=Video
-  SUBMENU:=A computer display server protocol
-  TITLE:=wayland
+  SUBMENU:=Frameworks and Toolkits
+  TITLE:=A computer display server protocol
   URL:=https://wayland.freedesktop.org/
   DEPENDS:=+libexpat +libffi
 endef
@@ -35,13 +35,14 @@ endef
 define Package/wayland-scanner
   SECTION:=libs
   CATEGORY:=Video
-  SUBMENU:=A computer display server protocol
-  TITLE:=wayland
+  SUBMENU:=Frameworks and Toolkits
+  TITLE:=A computer display server protocol
   URL:=https://wayland.freedesktop.org/
   DEPENDS:=+libxml2 +libexpat
 endef
 
 define Package/wayland-scanner/description
+Wayland is a project to define a protocol for a compositor to talk to its clients as well as a library implementation of the protocol.
 endef
 
 MESON_HOST_ARGS += \
