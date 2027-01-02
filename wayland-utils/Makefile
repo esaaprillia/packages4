@@ -36,7 +36,7 @@ MESON_ARGS += \
 
 define Package/wayland-utils/install
 	$(INSTALL_DIR) $(1)/usr/bin
-	$(INSTALL_BIN) $(PKG_INSTALL_DIR)/usr/bin/wayland-info $(1)/usr/bin
+	$(INSTALL_BIN) $(PKG_INSTALL_DIR)/usr/bin/wayland-info $(1)/usr/bin/
 endef
 
 $(eval $(call BuildPackage,wayland-utils))
