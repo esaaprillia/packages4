@@ -52,4 +52,4 @@ define Package/ucc/install
 	$(CP) $(PKG_INSTALL_DIR)/usr/lib/ucc $(1)/usr/lib/
 endef
 
-$(eval $(call BuildPackage,pmix))
+$(eval $(call BuildPackage,ucc))
