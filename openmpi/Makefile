@@ -177,7 +177,6 @@ define Package/openmpi/install
 	$(CP) $(PKG_INSTALL_DIR)/usr/lib/*.so* $(1)/usr/lib/
 	$(CP) $(PKG_INSTALL_DIR)/usr/lib/*.mod $(1)/usr/lib/
 	$(CP) $(PKG_INSTALL_DIR)/usr/lib/openmpi $(1)/usr/lib/
-	$(CP) $(PKG_INSTALL_DIR)/usr/lib/pmix $(1)/usr/lib/
 	$(INSTALL_DIR) $(1)/usr/share
 	$(CP) $(PKG_INSTALL_DIR)/usr/share/* $(1)/usr/share/
 endef
