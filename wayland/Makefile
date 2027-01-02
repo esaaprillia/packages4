@@ -71,6 +71,13 @@ define Build/InstallDev
 	$(foreach BIN,wayland_scanner,$(SED) 's/^$(BIN)=$$$${bindir}\/\(.*\)/$(BIN)=$$$${prefix_hostpkg}\/bin\/\1/' $(1)/usr/lib/pkgconfig/wayland-scanner.pc)
 endef
 
+define Host/Install
+	$(call Host/Install/Meson)
+	$(INSTALL_DIR) $(STAGING_DIR)/usr/lib/pkgconfig
+	$(CP) $(STAGING_DIR_HOSTPKG)/lib/pkgconfig/wayland-scanner.pc $(STAGING_DIR)/usr/lib/pkgconfig/
+	$(foreach BIN,wayland_scanner,$(SED) 's/^$(BIN)=$$$${bindir}\/\(.*\)/$(BIN)=$$$${prefix_hostpkg}\/bin\/\1/' $(STAGING_DIR)/usr/lib/pkgconfig/wayland-scanner.pc)
+endef
+
 define Package/libwayland/install
 	$(INSTALL_DIR) $(1)/usr/lib
 	$(CP) $(PKG_INSTALL_DIR)/usr/lib/lib*.so.* $(1)/usr/lib/
