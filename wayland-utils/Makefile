@@ -1,35 +1,42 @@
 include $(TOPDIR)/rules.mk
 
-PKG_NAME:=python-yolox
-PKG_VERSION:=0.3.0
+PKG_NAME:=wayland-utils
+PKG_VERSION:=1.3.0
 PKG_RELEASE:=1
 
-PKG_MAINTAINER:=Andy Syam <privasisource@gmail.com>
-PKG_LICENSE:=Apache-2.0
-PKG_LICENSE_FILES:=LICENSE
-
-PYPI_NAME:=yolox
+PKG_SOURCE:=$(PKG_NAME)-$(PKG_VERSION).tar.xz
+PKG_SOURCE_URL:=https://gitlab.freedesktop.org/wayland/wayland-utils/-/releases/$(PKG_VERSION)/downloads/
 PKG_HASH:=skip
 
-#PKG_BUILD_DEPENDS:=python-cython/host numpy/host
+PKG_MAINTAINER:=Daniel Golle <daniel@makrotopia.org>
+PKG_LICENSE:=MIT
+PKG_LICENSE_FILES:=COPYING
 
-include ../pypi.mk
+PKG_BUILD_DEPENDS:=wayland/host wayland-protocols
+PKG_BUILD_PARALLEL:=1
+
 include $(INCLUDE_DIR)/package.mk
-include ../python3-package.mk
+include $(INCLUDE_DIR)/meson.mk
 
-define Package/python3-yolox
-  SUBMENU:=Python
-  SECTION:=lang
-  CATEGORY:=Languages
-  TITLE:=YOLOX is a high-performance anchor-free YOLO, exceeding yolov3~v5 with MegEngine, ONNX, TensorRT, ncnn, and OpenVINO supported.
-  URL:=https://github.com/Megvii-BaseDetection/YOLOX
-  DEPENDS:=+python3
+define Package/wayland-utils
+  SECTION:=libs
+  CATEGORY:=Libraries
+  SUBMENU:=Video
+  TITLE:=Wayland tools to display information about current compositor
+  URL:=https://wayland.freedesktop.org/
+  DEPENDS:=+libdrm +libwayland
 endef
 
-define Package/python3-yolox/description
-YOLOX is an anchor-free version of YOLO, with a simpler design but better performance! It aims to bridge the gap between research and industrial communities.
+define Package/wayland-utils/description
+wayland-info is a utility for displaying information about the Wayland protocols supported by a Wayland compositor.
 endef
 
-$(eval $(call Py3Package,python3-yolox))
-$(eval $(call BuildPackage,python3-yolox))
-$(eval $(call BuildPackage,python3-yolox-src))
+MESON_ARGS += \
+	-Dscanner_bin="$(STAGING_DIR_HOSTPKG)/bin/wayland-scanner"
+
+define Package/wayland-utils/install
+	$(INSTALL_DIR) $(1)/usr/bin
+	$(INSTALL_BIN) $(PKG_INSTALL_DIR)/usr/bin/wayland-info $(1)/usr/bin
+endef
+
+$(eval $(call BuildPackage,wayland-utils))
