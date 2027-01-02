@@ -28,7 +28,7 @@ define Package/python3-yolox
   CATEGORY:=Languages
   TITLE:=YOLOX is a high-performance anchor-free YOLO, exceeding yolov3~v5 with MegEngine, ONNX, TensorRT, ncnn, and OpenVINO supported.
   URL:=https://github.com/Megvii-BaseDetection/YOLOX
-  DEPENDS:=+python3
+  DEPENDS:=+python3 +python3-torchvision
 endef
 
 define Package/python3-yolox/description
