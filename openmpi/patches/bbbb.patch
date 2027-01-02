@@ -1,0 +1,22 @@
+From 8e8fdd0340d93c55629352460507c4939124d607 Mon Sep 17 00:00:00 2001
+From: esaaprillia <esaapriliasalsabila@gmail.com>
+Date: Sat, 2 Jan 2027 02:19:14 +0000
+Subject: [PATCH] Update mpi.h.in
+
+Signed-off-by: esaaprillia <esaapriliasalsabila@gmail.com>
+---
+ ompi/include/mpi.h.in | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/ompi/include/mpi.h.in b/ompi/include/mpi.h.in
+index 23114892560..5f4931f674f 100644
+--- a/ompi/include/mpi.h.in
++++ b/ompi/include/mpi.h.in
+@@ -275,6 +275,7 @@
+ #    endif
+ 
+ #    include "mpi_portable_platform.h"
++#    include <stdint.h>
+ 
+ #if OMPI_CLEANUP_SIZEOF_VOID_P
+ #undef SIZEOF_VOID_P
