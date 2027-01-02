@@ -145,7 +145,7 @@ CONFIGURE_ARGS += \
 	--sysconfdir=/etc/openmpi \
 	--with-hwloc="$(STAGING_DIR)/usr" \
 	--enable-script-wrapper-compilers \
-	--disable-static
+	--disable-static --disable-io-romio
 
 define Build/InstallDev
 	$(INSTALL_DIR) $(1)/usr/include
