@@ -1,7 +1,7 @@
 include $(TOPDIR)/rules.mk
 
 PKG_NAME:=wayland-protocols
-PKG_VERSION:=1.49
+PKG_VERSION:=1.50
 PKG_RELEASE:=1
 
 PKG_SOURCE:=$(PKG_NAME)-$(PKG_VERSION).tar.xz
@@ -26,7 +26,7 @@ define Package/wayland-protocols
   SECTION:=libs
   CATEGORY:=Video
   SUBMENU:=Frameworks and Toolkits
-  TITLE:=wayland-protocols
+  TITLE:=Specifications of extended Wayland protocols
   URL:=https://wayland.freedesktop.org/
   PKGARCH:=all
 endef
