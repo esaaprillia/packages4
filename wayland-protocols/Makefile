@@ -13,7 +13,6 @@ PKG_LICENSE:=MIT
 PKG_LICENSE_FILES:=COPYING
 
 PKG_BUILD_DEPENDS:=wayland
-HOST_BUILD_DEPENDS:=wayland/host
 PKG_BUILD_PARALLEL:=1
 
 include $(INCLUDE_DIR)/package.mk
@@ -32,6 +31,8 @@ define Package/wayland-protocols
 endef
 
 define Package/wayland-protocols/description
+wayland-protocols contains Wayland protocols that add functionality notavailable in the Wayland core protocol.
+Such protocols either add completely new functionality, or extend the functionality of some other protocol either in Wayland core, or some other protocol inwayland-protocols.
 endef
 
 define Build/InstallDev
