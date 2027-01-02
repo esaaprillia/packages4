@@ -1,35 +1,84 @@
 include $(TOPDIR)/rules.mk
 
-PKG_NAME:=python-yolox
-PKG_VERSION:=0.3.0
+PKG_NAME:=wayland
+PKG_VERSION:=1.26.0
 PKG_RELEASE:=1
 
-PKG_MAINTAINER:=Andy Syam <privasisource@gmail.com>
-PKG_LICENSE:=Apache-2.0
-PKG_LICENSE_FILES:=LICENSE
-
-PYPI_NAME:=yolox
+PKG_SOURCE:=$(PKG_NAME)-$(PKG_VERSION).tar.xz
+PKG_SOURCE_URL:=https://gitlab.freedesktop.org/wayland/wayland/-/releases/$(PKG_VERSION)/downloads/
 PKG_HASH:=skip
 
-#PKG_BUILD_DEPENDS:=python-cython/host numpy/host
+PKG_MAINTAINER:=Daniel Golle <daniel@makrotopia.org>
+PKG_LICENSE:=MIT
+PKG_LICENSE_FILES:=COPYING
 
-include ../pypi.mk
+PKG_BUILD_DEPENDS:=wayland/host
+HOST_BUILD_DEPENDS:=libffi/host libxml2/host
+PKG_BUILD_PARALLEL:=1
+
 include $(INCLUDE_DIR)/package.mk
-include ../python3-package.mk
+include $(INCLUDE_DIR)/host-build.mk
+include $(INCLUDE_DIR)/meson.mk
 
-define Package/python3-yolox
-  SUBMENU:=Python
-  SECTION:=lang
-  CATEGORY:=Languages
-  TITLE:=YOLOX is a high-performance anchor-free YOLO, exceeding yolov3~v5 with MegEngine, ONNX, TensorRT, ncnn, and OpenVINO supported.
-  URL:=https://github.com/Megvii-BaseDetection/YOLOX
-  DEPENDS:=+python3
+define Package/libwayland
+  SECTION:=libs
+  CATEGORY:=Video
+  SUBMENU:=A computer display server protocol
+  TITLE:=wayland
+  URL:=https://wayland.freedesktop.org/
+  DEPENDS:=+libexpat +libffi
 endef
 
-define Package/python3-yolox/description
-YOLOX is an anchor-free version of YOLO, with a simpler design but better performance! It aims to bridge the gap between research and industrial communities.
+define Package/libwayland/description
 endef
 
-$(eval $(call Py3Package,python3-yolox))
-$(eval $(call BuildPackage,python3-yolox))
-$(eval $(call BuildPackage,python3-yolox-src))
+define Package/wayland-scanner
+  SECTION:=libs
+  CATEGORY:=Video
+  SUBMENU:=A computer display server protocol
+  TITLE:=wayland
+  URL:=https://wayland.freedesktop.org/
+  DEPENDS:=+libxml2 +libexpat
+endef
+
+define Package/wayland-scanner/description
+endef
+
+MESON_HOST_ARGS += \
+	-Dscanner=true \
+	-Dlibraries=false \
+	-Dtests=false \
+	-Ddocumentation=false \
+	-Ddtd_validation=true
+
+HOST_LDFLAGS += $(STAGING_DIR_HOST)/lib/libz.a -lm
+
+MESON_ARGS += \
+	-Dscanner=true \
+	-Dlibraries=true \
+	-Ddocumentation=false \
+	-Ddtd_validation=true
+
+define Build/InstallDev
+	$(INSTALL_DIR) $(1)/usr/include
+	$(CP) $(PKG_INSTALL_DIR)/usr/include/* $(1)/usr/include/
+	$(INSTALL_DIR) $(1)/usr/lib
+	$(CP) $(PKG_INSTALL_DIR)/usr/lib/lib*.so* $(1)/usr/lib/
+	$(INSTALL_DIR) $(1)/usr/lib/pkgconfig
+	$(CP) $(PKG_INSTALL_DIR)/usr/lib/pkgconfig/*.pc $(1)/usr/lib/pkgconfig
+	$(foreach BIN,wayland_scanner,$(SED) 's/^$(BIN)=$$$${bindir}\/\(.*\)/$(BIN)=$$$${prefix_hostpkg}\/bin\/\1/' $(1)/usr/lib/pkgconfig/wayland-scanner.pc)
+endef
+
+define Package/libwayland/install
+	$(INSTALL_DIR) $(1)/usr/lib
+	$(CP) $(PKG_INSTALL_DIR)/usr/lib/lib*.so.* $(1)/usr/lib/
+endef
+
+define Package/wayland-scanner/install
+	$(INSTALL_DIR) $(1)/usr/bin
+	$(INSTALL_BIN) $(PKG_INSTALL_DIR)/usr/bin/wayland-scanner $(1)/usr/bin/
+endef
+
+$(eval $(call HostBuild))
+$(eval $(call BuildPackage,libwayland))
+$(eval $(call BuildPackage,wayland-scanner))
