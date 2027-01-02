@@ -1,0 +1,32 @@
+From a1d80736e2207d8c2f371d75bd67b2f64debb75e Mon Sep 17 00:00:00 2001
+From: esaaprillia <esaapriliasalsabila@gmail.com>
+Date: Sat, 2 Jan 2027 16:34:29 +0800
+Subject: [PATCH] Update requirements.txt
+
+---
+ requirements.txt | 17 -----------------
+ 1 file changed, 17 deletions(-)
+
+diff --git a/requirements.txt b/requirements.txt
+index 80f6d17556..8b13789179 100644
+--- a/requirements.txt
++++ b/requirements.txt
+@@ -1,18 +1 @@
+-# TODO: Update with exact module version
+-numpy
+-torch>=1.7
+-opencv_python
+-loguru
+-tqdm
+-torchvision
+-thop
+-ninja
+-tabulate
+-psutil
+-tensorboard
+ 
+-# verified versions
+-# pycocotools corresponds to https://github.com/ppwwyyxx/cocoapi
+-pycocotools>=2.0.2
+-onnx>=1.13.0
+-onnx-simplifier==0.4.10
