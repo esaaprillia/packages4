@@ -1,11 +1,10 @@
 include $(TOPDIR)/rules.mk
 
 PKG_NAME:=python-flatbuffers
-PKG_VERSION:=25.9.23
+PKG_VERSION:=26.12.11
 PKG_RELEASE:=1
 
 PYPI_NAME:=flatbuffers
-PKG_SOURCE_URL:=https://github.com/google/flatbuffers/archive/v$(PKG_VERSION)
 PKG_HASH:=skip
 
 PKG_MAINTAINER:=Esa Aprilia Salsabila <esaapriliasalsabila@gmail.com>
@@ -17,8 +16,6 @@ include $(INCLUDE_DIR)/package.mk
 include $(INCLUDE_DIR)/host-build.mk
 include ../python3-package.mk
 include ../python3-host-build.mk
-
-PYTHON3_PKG_SETUP_DIR:=python
 
 define Package/python3-flatbuffers
   SUBMENU:=Python
