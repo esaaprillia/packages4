@@ -8,8 +8,13 @@ PKG_MAINTAINER:=Andy Syam <privasisource@gmail.com>
 PKG_LICENSE:=Apache-2.0
 PKG_LICENSE_FILES:=LICENSE
 
-PYPI_NAME:=yolox
-PKG_HASH:=skip
+#PYPI_NAME:=yolox
+#PKG_HASH:=skip
+
+PKG_SOURCE_URL:=https://github.com/Megvii-BaseDetection/YOLOX.git
+PKG_SOURCE_PROTO:=git
+PKG_SOURCE_VERSION:=6ddff4824372906469a7fae2dc3206c7aa4bbaee
+PKG_MIRROR_HASH:=skip
 
 #PKG_BUILD_DEPENDS:=python-cython/host numpy/host
 
