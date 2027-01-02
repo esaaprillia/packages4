@@ -1,35 +1,49 @@
 include $(TOPDIR)/rules.mk
 
-PKG_NAME:=python-yolox
-PKG_VERSION:=0.3.0
+PKG_NAME:=wayland-protocols
+PKG_VERSION:=1.49
 PKG_RELEASE:=1
 
-PKG_MAINTAINER:=Andy Syam <privasisource@gmail.com>
-PKG_LICENSE:=Apache-2.0
-PKG_LICENSE_FILES:=LICENSE
-
-PYPI_NAME:=yolox
+PKG_SOURCE:=$(PKG_NAME)-$(PKG_VERSION).tar.xz
+PKG_SOURCE_URL:=https://gitlab.freedesktop.org/wayland/wayland-protocols/-/releases/$(PKG_VERSION)/downloads/
 PKG_HASH:=skip
 
-#PKG_BUILD_DEPENDS:=python-cython/host numpy/host
+PKG_MAINTAINER:=Daniel Golle <daniel@makrotopia.org>
+PKG_LICENSE:=MIT
+PKG_LICENSE_FILES:=COPYING
 
-include ../pypi.mk
+PKG_BUILD_DEPENDS:=wayland
+HOST_BUILD_DEPENDS:=wayland/host
+PKG_BUILD_PARALLEL:=1
+
 include $(INCLUDE_DIR)/package.mk
-include ../python3-package.mk
+include $(INCLUDE_DIR)/meson.mk
 
-define Package/python3-yolox
-  SUBMENU:=Python
-  SECTION:=lang
-  CATEGORY:=Languages
-  TITLE:=YOLOX is a high-performance anchor-free YOLO, exceeding yolov3~v5 with MegEngine, ONNX, TensorRT, ncnn, and OpenVINO supported.
-  URL:=https://github.com/Megvii-BaseDetection/YOLOX
-  DEPENDS:=+python3
+MESON_ARGS += \
+	-Dtests=false
+
+define Package/wayland-protocols
+  SECTION:=libs
+  CATEGORY:=Video
+  SUBMENU:=Frameworks and Toolkits
+  TITLE:=wayland-protocols
+  URL:=https://wayland.freedesktop.org/
+  PKGARCH:=all
 endef
 
-define Package/python3-yolox/description
-YOLOX is an anchor-free version of YOLO, with a simpler design but better performance! It aims to bridge the gap between research and industrial communities.
+define Package/wayland-protocols/description
 endef
 
-$(eval $(call Py3Package,python3-yolox))
-$(eval $(call BuildPackage,python3-yolox))
-$(eval $(call BuildPackage,python3-yolox-src))
+define Build/InstallDev
+	$(INSTALL_DIR) $(1)/usr/share/wayland-protocols
+	$(CP) $(PKG_INSTALL_DIR)/usr/share/wayland-protocols/* $(1)/usr/share/wayland-protocols
+	$(INSTALL_DIR) $(1)/usr/lib/pkgconfig
+	$(CP) $(PKG_INSTALL_DIR)/usr/share/pkgconfig/*.pc $(1)/usr/lib/pkgconfig
+endef
+
+define Package/wayland-protocols/install
+	$(INSTALL_DIR) $(1)/usr/share/wayland-protocols
+	$(CP) $(PKG_INSTALL_DIR)/usr/share/wayland-protocols/* $(1)/usr/share/wayland-protocols
+endef
+
+$(eval $(call BuildPackage,wayland-protocols))
